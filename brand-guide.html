@@ -30,6 +30,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 body{margin:0;background:var(--powder-white);color:var(--obsidian-peak);font:400 1.0625rem/1.6 var(--text)}
 img,svg{display:block;max-width:100%}
 img{height:auto}
+[hidden]{display:none!important}
 h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0}
 ul{list-style:none}
 fieldset{border:0;min-width:0}
@@ -59,12 +60,12 @@ h3{font:700 clamp(1.375rem,2.2vw,1.75rem)/1.15 var(--display);font-stretch:87%;l
 .top{position:sticky;top:0;z-index:20;background:var(--powder-white);border-bottom:1px solid var(--birch-frost)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;font:700 1.125rem/1 var(--display);font-stretch:85%;text-decoration:none;white-space:nowrap}
-.brand img{width:44px;height:44px}
+.brand img{width:44px;height:auto}
 .top nav{display:none;gap:24px;margin-left:auto;font-size:.9688rem;font-weight:500}
 .top nav a{text-decoration:none;padding-block:12px}
 .top nav a:hover{text-decoration:underline;text-decoration-color:var(--glacier-bluebird);text-decoration-thickness:2px}
 .back{margin-left:auto;font-size:.9688rem;font-weight:600;padding-block:12px;white-space:nowrap}
-@media(max-width:479px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:480px){.brand img{width:212px}}
 @media(min-width:1040px){.top nav{display:flex}.back{margin-left:0}}
 
 /* hero */
@@ -115,15 +116,37 @@ h3{font:700 clamp(1.375rem,2.2vw,1.75rem)/1.15 var(--display);font-stretch:87%;l
 .family figcaption p{color:var(--alpine-slate);margin-top:8px}
 .family .lead .plate{min-height:340px}
 @media(min-width:900px){
-  .family{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+  .family{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
   .family .lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:end}
   .family .lead .plate{min-height:440px}
 }
 
+/* logo system */
+.system{display:grid;gap:44px 24px;margin-top:48px}
+.system figcaption{padding-top:16px}
+.system figcaption p{color:var(--alpine-slate);margin-top:8px;max-width:62ch}
+.halves{display:grid;border-radius:6px;overflow:hidden;border:1px solid var(--birch-frost)}
+.halves .plate{border:0;border-radius:0;min-height:200px;padding:clamp(28px,4vw,56px)}
+.halves .plate img{width:min(100%,470px)}
+.halves.tall .plate img{width:min(100%,360px)}
+.system .round{width:min(100%,230px)}
+.system figure:not(.wide) .plate,.bands{min-height:310px}
+.bands{display:grid;grid-template-rows:1fr 1fr;border-radius:6px;overflow:hidden;border:1px solid var(--birch-frost)}
+.bands i{background:var(--morning-snow) url("./assets/love-of-powder-tracks-frost.svg") center/auto 112px repeat-x}
+.bands .dusk{background-color:var(--hokkaido-night);background-image:url("./assets/love-of-powder-tracks-bluebird.svg")}
+@media(min-width:720px){.halves{grid-template-columns:1fr 1fr}.halves .plate{min-height:260px}}
+@media(min-width:900px){.system{grid-template-columns:repeat(3,minmax(0,1fr))}.system .wide{grid-column:1/-1}.system .two{grid-column:span 2}}
+.build{margin-top:36px}
+.build svg{width:100%;height:auto;padding:clamp(0px,2vw,28px);border:1px solid var(--birch-frost);border-radius:6px;background:var(--powder-white)}
+.build ol{display:grid;gap:0 40px;margin:24px 0 0;padding:0 0 0 1.2em}
+.build li{padding-left:6px}
+.build li::marker{font-weight:700}
+@media(min-width:800px){.build ol{grid-template-columns:1fr 1fr}}
+
 /* tester */
 .tester{display:grid;margin-top:36px;border:1px solid var(--birch-frost);border-radius:6px;overflow:hidden;background:var(--powder-white)}
 .stage{display:grid;place-items:center;height:340px;padding:24px;background:var(--hokkaido-night);transition:background-color .25s}
-.stage img{width:200px;max-width:100%;max-height:100%}
+.stage img{width:200px;max-width:100%}
 .controls{display:grid;gap:26px;padding:clamp(20px,3vw,36px);min-width:0}
 legend,.ctl-label{font-weight:600;margin-bottom:10px;padding:0}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
@@ -263,15 +286,14 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 .m-film span{font-size:clamp(.8125rem,1.2vw,1rem);color:var(--spray-cyan)}
 .m-post{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;padding:clamp(24px,3vw,36px);background:var(--morning-snow)}
 .m-post b{position:relative;font:800 clamp(2.25rem,9.5vw,3.25rem)/.94 var(--display);font-stretch:75%;letter-spacing:-.012em;text-transform:uppercase;text-wrap:balance}
-.m-post svg{position:absolute;inset:auto 0 0 0;width:100%;height:48%;max-width:none}
-.m-post svg path{fill:none;stroke:var(--birch-frost);stroke-width:13;stroke-linecap:round}
+.m-post i{position:absolute;inset:auto 0 17%;height:36%;background:url("./assets/love-of-powder-tracks-frost.svg") 38% 50%/auto 100% repeat-x}
 .m-post span{position:relative;font-weight:600}
 .m-prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:28px 24px}
 .m-prof .av{width:92px;height:92px;border-radius:50%;border:1px solid var(--birch-frost)}
 .m-prof b{display:block;font-size:1.125rem}
 .m-prof p{line-height:1.45;font-size:1rem}
-.m-head{display:flex;align-items:center;gap:10px;padding:18px 20px;font:700 1.25rem/1 var(--display);font-stretch:85%}
-.m-head img{width:56px}
+.m-head{display:grid;place-items:center;padding:28px 24px}
+.m-head img{width:min(100%,320px)}
 .m-stick{display:grid;place-items:center;padding:36px;background:var(--glacier-bluebird);border-color:var(--glacier-bluebird)}
 .m-stick img{width:min(100%,210px)}
 @media(min-width:900px){
@@ -280,7 +302,6 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
   .u1 .mock{height:calc(100% - 40px);width:100%;aspect-ratio:auto}
   .m-post b{font-size:clamp(2rem,3.5vw,3.125rem)}
   .u3 .mock,.u4 .mock,.u5 .mock{min-height:220px}
-  .m-head{align-content:center}
 }
 
 /* files */
@@ -290,7 +311,9 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 .files .th.night{background:var(--hokkaido-night)}
 .files strong{display:block}
 .files a{grid-column:2;font-weight:600;padding-block:8px;justify-self:start}
-@media(min-width:760px){.files li{grid-template-columns:64px minmax(0,1fr) auto}.files a{grid-column:auto}}
+.files .dl{grid-column:2;display:flex;gap:20px}
+.files .dl a{padding:8px 4px}
+@media(min-width:760px){.files li{grid-template-columns:64px minmax(0,1fr) auto}.files a,.files .dl{grid-column:auto}}
 .files-foot{margin-top:28px}
 
 footer{background:var(--obsidian-peak)!important}
@@ -313,7 +336,7 @@ footer .row a{font-weight:600;padding-block:10px}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./index.html"><img src="./assets/love-of-powder-mark-dark.png" width="44" height="44" alt=""><span>Love of Powder</span></a>
+    <a class="brand" href="./index.html"><picture><source media="(min-width:480px)" srcset="./assets/love-of-powder-lockup-dark.svg"><img src="./assets/love-of-powder-mark-dark.png" alt="Love of Powder"></picture></a>
     <nav aria-label="Brand guide sections">
       <a href="#story">Story</a><a href="#mark">Mark</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#pictures">Pictures</a><a href="#files">Files</a>
     </nav>
@@ -372,15 +395,15 @@ footer .row a{font-weight:600;padding-block:10px}
         <h3>What was already ours</h3>
         <ul>
           <li>The black and white mark on Instagram</li>
-          <li>The Facebook badge, with its bluebird sky and snowflake</li>
+          <li>Bluebird skies and winter snow, all across @loveofpowder</li>
           <li>The story, the bio and the way we talk about people first</li>
         </ul>
       </div>
       <div>
         <h3>What this guide adds</h3>
         <ul>
-          <li>Named colours, with the blues drawn from the badge</li>
-          <li>Two typefaces for the website and everything after it</li>
+          <li>A full logo family, built around the official mark</li>
+          <li>Named colours and two typefaces for everything we make</li>
           <li>Clear rules, so other people can help without guessing</li>
         </ul>
       </div>
@@ -394,20 +417,66 @@ footer .row a{font-weight:600;padding-block:10px}
     <div class="family">
       <figure class="lead">
         <div class="plate night"><img src="./assets/love-of-powder-logo.png" width="340" height="340" alt="White circular crest with the black peaks and tracks inside"></div>
-        <figcaption><h3>The crest</h3><p>Our official mark, straight from Instagram. Use it for profile pictures, stickers and anywhere it sits on a dark or blue background. This is the first choice whenever people need to recognise us quickly.</p></figcaption>
+        <figcaption><h3>The crest</h3><p>Our official mark, straight from Instagram. Use it for profile pictures and anywhere it sits on a dark or blue background. This is the first choice whenever people need to recognise us quickly.</p></figcaption>
       </figure>
       <figure>
         <div class="plate"><img src="./assets/love-of-powder-mark-dark.png" width="190" height="190" alt="Dark ink emblem on white"></div>
-        <figcaption><h3>Dark emblem</h3><p>The same drawing with no circle. For white and snow backgrounds, including the website header.</p></figcaption>
+        <figcaption><h3>Dark emblem</h3><p>The same drawing with no circle. For white and snow backgrounds.</p></figcaption>
       </figure>
       <figure>
         <div class="plate night"><img src="./assets/love-of-powder-mark-light.png" width="190" height="190" alt="White emblem on Deep Hokkaido Night"></div>
         <figcaption><h3>Light emblem</h3><p>White ink for night, obsidian and film. The snowcaps let the background show through.</p></figcaption>
       </figure>
-      <figure>
-        <div class="plate"><img src="./assets/love-of-powder-heritage-badge.jpg" width="200" height="200" alt="Heritage badge: white peaks under a blue sky, with Love of Powder on two black blocks and a snowflake for the O"></div>
-        <figcaption><h3>Heritage badge</h3><p>The Facebook original. Keep it for anniversaries, throwbacks and special runs. White backgrounds only.</p></figcaption>
-      </figure>
+    </div>
+
+    <div class="sub">
+      <h2>One mark, a whole mountain</h2>
+      <p class="lede">Every piece below is built around the official peaks and tracks. The drawing never changes. What sits around it does.</p>
+      <div class="system">
+        <figure class="wide">
+          <div class="halves">
+            <div class="plate"><img src="./assets/love-of-powder-lockup-dark.svg" width="1988" height="361" alt="Horizontal lockup in dark ink: the peaks and tracks beside the words Love of Powder"></div>
+            <div class="plate night"><img src="./assets/love-of-powder-lockup-light.svg" width="1988" height="361" alt="The same lockup in white ink on Deep Hokkaido Night"></div>
+          </div>
+          <figcaption><h3>Horizontal lockup</h3><p>The emblem with our name in Saira ExtraBold. For website headers, film credits and event banners, wherever people need to read the name as well as spot the mountain.</p></figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="halves tall">
+            <div class="plate night"><img src="./assets/love-of-powder-seal-snow.svg" width="1000" height="1000" alt="Community seal, snow: black peaks on white inside a black ring, reading Love of Powder, Global Snow Community, Est. 2018"></div>
+            <div class="plate"><img src="./assets/love-of-powder-seal-midnight.svg" width="1000" height="1000" alt="Community seal, midnight bluebird: white peaks on night blue inside a bluebird ring with the same words"></div>
+          </div>
+          <figcaption><h3>Alpine Community Seal</h3><p>Our stamp for the people. Ski stickers, hoodies, patches and film end cards. The snow seal is first choice on dark or blue. The midnight seal is first choice on white or snow.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="plate"><img class="round" src="./assets/love-of-powder-film-badge.svg" width="1000" height="1000" alt="Midnight badge: white peaks and tracks on night blue, framed by a bluebird ring with altimeter ticks"></div>
+          <figcaption><h3>Midnight film badge</h3><p>No words, so it works small. For the corner of our own films, thumbnails and helmet stickers. The ticks come from an altimeter dial.</p></figcaption>
+        </figure>
+        <figure class="two">
+          <div class="bands" aria-hidden="true"><i class="day"></i><i class="dusk"></i></div>
+          <figcaption><h3>Twin powder tracks</h3><p>Two parallel S-turns that swell through the bend and thin out between, just like the pair in the mark. A pattern for sections, stickers and mountain graphics. It repeats end to end without a seam.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>How the lockup lines up</h3>
+      <p class="lede">The name stands on the same ground as the mountain. Use the finished file and all of this is done for you.</p>
+      <div class="build">
+        <svg viewBox="-190 -150 2350 702" role="img" aria-label="Lockup construction: letters stand on the mountain's ground line, reach the height of the small peak and start half an X from the tracks">
+          <rect x="-105.5" y="-105.5" width="2199" height="572" fill="none" stroke="#1496D4" stroke-width="5" stroke-dasharray="20 15"/>
+          <rect x="424" y="-40" width="53" height="440" fill="#E2EEF7"/>
+          <path d="M-60 223H2048M250 64H2048" stroke="#1496D4" stroke-width="5" fill="none"/>
+          <image href="./assets/love-of-powder-lockup-dark.svg" x="0" y="0" width="1988" height="361"/>
+          <g fill="#1496D4"><circle cx="-105.5" cy="223" r="56"/><circle cx="2093.5" cy="64" r="56"/><circle cx="450.5" cy="400" r="56"/><circle cx="1240" cy="466.5" r="56"/></g>
+          <g fill="#0B1017" font-family="Saira, Arial Narrow, sans-serif" font-weight="700" font-size="82" text-anchor="middle"><text x="-105.5" y="252">1</text><text x="2093.5" y="93">2</text><text x="450.5" y="429">3</text><text x="1240" y="495.5">4</text></g>
+        </svg>
+        <ol class="rules">
+          <li><strong>Ground line.</strong> Letters stand level with the base of the mountain. The tracks run on below.</li>
+          <li><strong>Letter height.</strong> Capitals reach the tip of the small peak.</li>
+          <li><strong>Gap.</strong> Half an X between the tracks and the L.</li>
+          <li><strong>Clear space.</strong> One full X on every side.</li>
+        </ol>
+      </div>
     </div>
 
     <div class="sub">
@@ -420,7 +489,12 @@ footer .row a{font-weight:600;padding-block:10px}
             <label class="pick"><input type="radio" name="art" value="crest" checked><span>Crest</span></label>
             <label class="pick"><input type="radio" name="art" value="dark"><span>Dark emblem</span></label>
             <label class="pick"><input type="radio" name="art" value="light"><span>Light emblem</span></label>
-            <label class="pick"><input type="radio" name="art" value="badge"><span>Heritage badge</span></label>
+            <label class="pick"><input type="radio" name="art" value="lockDark"><span>Dark lockup</span></label>
+            <label class="pick"><input type="radio" name="art" value="lockLight"><span>Light lockup</span></label>
+            <label class="pick"><input type="radio" name="art" value="sealSnow"><span>Snow seal</span></label>
+            <label class="pick"><input type="radio" name="art" value="sealNight"><span>Midnight seal</span></label>
+            <label class="pick"><input type="radio" name="art" value="film"><span>Film badge</span></label>
+            <label class="pick"><input type="radio" name="art" value="tracks"><span>Twin tracks</span></label>
           </div></fieldset>
           <fieldset><legend>Background: <span id="bg-name">Deep Hokkaido Night</span></legend><div class="chips" id="chips"></div></fieldset>
           <div>
@@ -462,11 +536,13 @@ footer .row a{font-weight:600;padding-block:10px}
 
     <div class="sub">
       <h3>Smallest sizes</h3>
-      <p class="lede">Shown here at actual size. Any smaller and the snowcaps close up.</p>
+      <p class="lede">Shown here at actual size. Any smaller and the snowcaps close up or the words stop reading.</p>
       <ul class="minis">
         <li><div class="box"><img src="./assets/love-of-powder-mark-dark.png" width="32" height="32" alt=""></div><span>Emblem<br><strong>32px, or 10mm in print</strong></span></li>
         <li><div class="box onnight"><img src="./assets/love-of-powder-logo.png" width="40" height="40" alt=""></div><span>Crest<br><strong>40px, or 12mm in print</strong></span></li>
-        <li><div class="box"><img src="./assets/love-of-powder-heritage-badge.jpg" width="160" height="160" alt=""></div><span>Heritage badge<br><strong>160px, or 40mm in print</strong></span></li>
+        <li><div class="box"><img src="./assets/love-of-powder-film-badge.svg" width="56" height="56" alt=""></div><span>Film badge<br><strong>56px, or 18mm in print</strong></span></li>
+        <li><div class="box"><img src="./assets/love-of-powder-lockup-dark.svg" width="150" height="27" alt=""></div><span>Lockup<br><strong>150px, or 48mm in print</strong></span></li>
+        <li><div class="box"><img src="./assets/love-of-powder-seal-midnight.svg" width="140" height="140" alt=""></div><span>Community seal<br><strong>140px, or 35mm in print</strong></span></li>
       </ul>
     </div>
 
@@ -476,11 +552,11 @@ footer .row a{font-weight:600;padding-block:10px}
         <li><div class="bad"><img src="./assets/love-of-powder-mark-dark.png" alt="" style="transform:scale(1.35,.68)"></div><p>Stretch or squash it</p></li>
         <li><div class="bad"><img src="./assets/love-of-powder-mark-dark.png" alt="" style="transform:rotate(-24deg)"></div><p>Tilt it. The mountain sits level.</p></li>
         <li><div class="bad" style="background:var(--birch-frost)"><img src="./assets/love-of-powder-mark-light.png" alt=""></div><p>Use white ink on pale snow</p></li>
-        <li><div class="bad" style="background:var(--hokkaido-night)"><img src="./assets/love-of-powder-heritage-badge.jpg" alt=""></div><p>Drop the badge's white box onto colour</p></li>
+        <li><div class="bad"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tint" color-interpolation-filters="sRGB"><feFlood flood-color="#1496D4"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg><img src="./assets/love-of-powder-mark-dark.png" alt="" style="filter:url(#tint)"></div><p>Tint it blue, or any other colour</p></li>
         <li><div class="bad"><img src="./assets/love-of-powder-mark-dark.png" alt="" style="clip-path:inset(0 0 44% 0);transform:translateY(20%)"></div><p>Split the peaks from the tracks</p></li>
         <li><div class="bad"><img src="./assets/love-of-powder-mark-dark.png" alt="" style="filter:drop-shadow(8px 10px 5px #475B70)"></div><p>Add shadows, glows or outlines</p></li>
       </ul>
-      <p class="lede">The mark is black or white. It is never blue, never a gradient and never filled with a photo.</p>
+      <p class="lede">The mark is black or white. It is never a gradient and never filled with a photo. Bluebird belongs to the rings and the tracks pattern around it.</p>
     </div>
   </div>
 </section>
@@ -488,7 +564,7 @@ footer .row a{font-weight:600;padding-block:10px}
 <section class="section snow" id="colour" aria-labelledby="colour-h">
   <div class="wrap">
     <h2 id="colour-h">Dig a pit, find the palette</h2>
-    <p class="lede">Fresh snow on top, dark rock at the bottom, a thin band of bluebird in between. Each layer is as deep as its share of a typical page. Tap one to copy it.</p>
+    <p class="lede">Fresh snow on top, dark rock at the bottom, a thin band of bluebird in between. The blues come from the bluebird alpine skies and winter snow photography across @loveofpowder. Each layer is as deep as its share of a typical page. Tap one to copy it.</p>
     <div class="pit-grid">
       <div class="pit" id="pit"></div>
       <div class="probe"><div class="probe-in">
@@ -505,7 +581,7 @@ footer .row a{font-weight:600;padding-block:10px}
       <div class="pairs">
         <div class="pair" style="background:#FFFFFF;color:#0B1017"><b>Obsidian on white</b>19.1 to 1. Headlines and text.</div>
         <div class="pair" style="background:#F3F7FB;color:#475B70"><b>Slate on snow</b>6.5 to 1. Supporting text.</div>
-        <div class="pair" style="background:#1496D4;color:#0B1017"><b>Obsidian on bluebird</b>5.8 to 1. Buttons and badges.</div>
+        <div class="pair" style="background:#1496D4;color:#0B1017"><b>Obsidian on bluebird</b>5.8 to 1. Buttons and labels.</div>
         <div class="pair" style="background:#0D1E31;color:#FFFFFF"><b>White on night</b>16.8 to 1. Film and story sections.</div>
         <div class="pair" style="background:#0D1E31;color:#5CC8F2"><b>Cyan on night</b>8.8 to 1. Highlights after dark.</div>
         <div class="pair big" style="background:#FFFFFF;color:#0B1017"><b style="color:#1496D4">Bluebird on white</b>3.3 to 1. Large type and icons only, never paragraphs.</div>
@@ -517,8 +593,8 @@ footer .row a{font-weight:600;padding-block:10px}
 
 <section class="section" id="type" aria-labelledby="type-h">
   <div class="wrap">
-    <h2 id="type-h">Built like the badge, easy to read</h2>
-    <p class="lede">The lettering on our Facebook badge is tall, bold and squared at the corners. Saira carries that shape into headlines. Hanken Grotesk keeps everything else calm.</p>
+    <h2 id="type-h">Built like the peaks, easy to read</h2>
+    <p class="lede">The official mark is steep sides, hard angles and clean cuts. Saira's bold, condensed letters echo those sharp peaks in our headlines. Hanken Grotesk keeps everything else calm.</p>
     <div class="faces">
       <div class="face-d">
         <p class="big" aria-hidden="true">Pow</p>
@@ -611,13 +687,13 @@ Shared with permission</pre>
       <h2>Out in the world</h2>
       <p class="lede">Examples to work from, using the real files.</p>
       <div class="uses">
-        <figure class="u1"><div class="mock m-film"><img src="./assets/love-of-powder-mark-light.png" alt=""><b>Filmed by Blaize Kelly</b><span>@BlaizeKelly on YouTube</span></div><figcaption>Film end card. The filmmaker gets top billing.</figcaption></figure>
-        <figure class="u2"><div class="mock m-post"><svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><path d="M420 24C250 20 170 60 206 104S320 150 210 190S90 220 70 260"/><path d="M420 58C300 50 226 74 248 104S372 166 262 210S140 240 124 268"/></svg><b>There's a story worth sharing</b><span>@loveofpowder</span></div><figcaption>Quote post, with the twin track behind.</figcaption></figure>
+        <figure class="u1"><div class="mock m-film"><img src="./assets/love-of-powder-film-badge.svg" alt=""><b>Filmed by Blaize Kelly</b><span>@BlaizeKelly on YouTube</span></div><figcaption>Film end card with the midnight badge. The filmmaker gets top billing.</figcaption></figure>
+        <figure class="u2"><div class="mock m-post"><i aria-hidden="true"></i><b>There's a story worth sharing</b><span>@loveofpowder</span></div><figcaption>Quote post, with the twin tracks running off the edge.</figcaption></figure>
         <figure class="u3"><div class="mock m-prof"><img class="av" src="./assets/love-of-powder-logo.png" width="92" height="92" alt=""><div><b>Love Of Powder Official</b><p>Snow obsessed content curators, genuine enthusiasts bringing powder to the people</p></div></div><figcaption>Social profile. Always the crest.</figcaption></figure>
-        <figure class="u4"><div class="mock m-head"><img src="./assets/love-of-powder-mark-dark.png" width="56" height="56" alt="">Love of Powder</div><figcaption>Website header, with the name set in Saira.</figcaption></figure>
-        <figure class="u5"><div class="mock m-stick"><img src="./assets/love-of-powder-logo.png" width="210" height="210" alt=""></div><figcaption>Sticker or patch.</figcaption></figure>
+        <figure class="u4"><div class="mock m-head"><img src="./assets/love-of-powder-lockup-dark.svg" width="1988" height="361" alt=""></div><figcaption>Website header or event banner, with the horizontal lockup.</figcaption></figure>
+        <figure class="u5"><div class="mock m-stick"><img src="./assets/love-of-powder-seal-snow.svg" width="1000" height="1000" alt=""></div><figcaption>Sticker or patch, with the snow seal.</figcaption></figure>
       </div>
-      <p class="lede">The twin track is our only pattern. Use it once per layout, in Birch Frost on white or snow, keep it outside the mark's clear space, and never use it in place of the mark.</p>
+      <p class="lede">The twin tracks are our only pattern. Use them once per layout, in Birch Frost on white or snow, or Glacier Bluebird on night. Keep them outside the mark's clear space, and never use them in place of the mark.</p>
     </div>
   </div>
 </section>
@@ -625,12 +701,18 @@ Shared with permission</pre>
 <section class="section snow" id="files" aria-labelledby="files-h">
   <div class="wrap">
     <h2 id="files-h">Take the real files</h2>
-    <p class="lede">Please use these rather than a screenshot or a redraw. For anything printed large, ask us for artwork first. These files are made for screens.</p>
+    <p class="lede">Please use these rather than a screenshot or a redraw. SVG is best for websites and print shops. PNG is best for phones and social posts. For anything printed large, ask us for artwork first, because the peaks and tracks come from a 512px original.</p>
     <ul class="files">
       <li><div class="th night"><img src="./assets/love-of-powder-logo.png" width="52" height="52" alt=""></div><div><strong>Crest</strong><span class="muted">PNG, 512 by 512, clear outside the circle</span></div><a href="./assets/love-of-powder-logo.png" download>Download crest</a></li>
       <li><div class="th" style="background:#FFFFFF"><img src="./assets/love-of-powder-mark-dark.png" width="52" height="52" alt=""></div><div><strong>Dark emblem</strong><span class="muted">PNG, 512 by 512, transparent</span></div><a href="./assets/love-of-powder-mark-dark.png" download>Download dark emblem</a></li>
       <li><div class="th night"><img src="./assets/love-of-powder-mark-light.png" width="52" height="52" alt=""></div><div><strong>Light emblem</strong><span class="muted">PNG, 512 by 512, transparent</span></div><a href="./assets/love-of-powder-mark-light.png" download>Download light emblem</a></li>
-      <li><div class="th" style="background:#FFFFFF"><img src="./assets/love-of-powder-heritage-badge.jpg" width="64" height="64" alt=""></div><div><strong>Heritage badge</strong><span class="muted">JPG, 720 by 720, white background</span></div><a href="./assets/love-of-powder-heritage-badge.jpg" download>Download heritage badge</a></li>
+      <li><div class="th"><img src="./assets/love-of-powder-lockup-dark.svg" width="52" height="52" alt=""></div><div><strong>Horizontal lockup, dark</strong><span class="muted">SVG or PNG, 1988 by 361, transparent</span></div><div class="dl"><a href="./assets/love-of-powder-lockup-dark.svg" download aria-label="Download Horizontal lockup, dark as SVG">SVG</a><a href="./assets/love-of-powder-lockup-dark.png" download aria-label="Download Horizontal lockup, dark as PNG">PNG</a></div></li>
+      <li><div class="th night"><img src="./assets/love-of-powder-lockup-light.svg" width="52" height="52" alt=""></div><div><strong>Horizontal lockup, light</strong><span class="muted">SVG or PNG, 1988 by 361, transparent</span></div><div class="dl"><a href="./assets/love-of-powder-lockup-light.svg" download aria-label="Download Horizontal lockup, light as SVG">SVG</a><a href="./assets/love-of-powder-lockup-light.png" download aria-label="Download Horizontal lockup, light as PNG">PNG</a></div></li>
+      <li><div class="th night"><img src="./assets/love-of-powder-seal-snow.svg" width="52" height="52" alt=""></div><div><strong>Community seal, snow</strong><span class="muted">SVG, or PNG at 1200 by 1200</span></div><div class="dl"><a href="./assets/love-of-powder-seal-snow.svg" download aria-label="Download Community seal, snow as SVG">SVG</a><a href="./assets/love-of-powder-seal-snow.png" download aria-label="Download Community seal, snow as PNG">PNG</a></div></li>
+      <li><div class="th"><img src="./assets/love-of-powder-seal-midnight.svg" width="52" height="52" alt=""></div><div><strong>Community seal, midnight bluebird</strong><span class="muted">SVG, or PNG at 1200 by 1200</span></div><div class="dl"><a href="./assets/love-of-powder-seal-midnight.svg" download aria-label="Download Community seal, midnight bluebird as SVG">SVG</a><a href="./assets/love-of-powder-seal-midnight.png" download aria-label="Download Community seal, midnight bluebird as PNG">PNG</a></div></li>
+      <li><div class="th"><img src="./assets/love-of-powder-film-badge.svg" width="52" height="52" alt=""></div><div><strong>Midnight film badge</strong><span class="muted">SVG, or PNG at 1200 by 1200</span></div><div class="dl"><a href="./assets/love-of-powder-film-badge.svg" download aria-label="Download Midnight film badge as SVG">SVG</a><a href="./assets/love-of-powder-film-badge.png" download aria-label="Download Midnight film badge as PNG">PNG</a></div></li>
+      <li><div class="th night"><img src="./assets/love-of-powder-tracks-frost.svg" width="52" height="52" alt=""></div><div><strong>Twin tracks, Birch Frost</strong><span class="muted">SVG, repeats end to end</span></div><div class="dl"><a href="./assets/love-of-powder-tracks-frost.svg" download aria-label="Download Twin tracks, Birch Frost as SVG">SVG</a></div></li>
+      <li><div class="th night"><img src="./assets/love-of-powder-tracks-bluebird.svg" width="52" height="52" alt=""></div><div><strong>Twin tracks, Glacier Bluebird</strong><span class="muted">SVG, repeats end to end</span></div><div class="dl"><a href="./assets/love-of-powder-tracks-bluebird.svg" download aria-label="Download Twin tracks, Glacier Bluebird as SVG">SVG</a></div></li>
     </ul>
     <button class="btn files-foot" type="button" id="css-copy">Copy all colours as CSS</button>
   </div>
@@ -662,20 +744,26 @@ Shared with permission</pre>
   var PALETTE=[
     {name:"Fresh Powder White",hex:"#FFFFFF",v:"--powder-white",share:38,on:"#0B1017",role:"The snow everything sits on. Most of any page should be this. When in doubt, leave it empty."},
     {name:"Cold Morning Snow",hex:"#F3F7FB",v:"--morning-snow",share:15,on:"#0B1017",role:"A soft lift for cards and alternate sections. It gives shape to a page without adding a colour."},
-    {name:"Birch Frost",hex:"#E2EEF7",v:"--birch-frost",share:6,on:"#0B1017",role:"Hairlines, borders and the twin track pattern. Also works as quiet text on night backgrounds."},
-    {name:"Powder Spray Cyan",hex:"#5CC8F2",v:"--spray-cyan",share:4,on:"#0B1017",role:"The bright highlight after dark. Links and small accents on night or obsidian. Too pale for text on white."},
-    {name:"Glacier Bluebird",hex:"#1496D4",v:"--glacier-bluebird",share:6,on:"#0B1017",role:"The bluebird sky from the Facebook badge. One accent per view: a button, an underline, an icon. Put obsidian text on it."},
+    {name:"Birch Frost",hex:"#E2EEF7",v:"--birch-frost",share:6,on:"#0B1017",role:"Hairlines, borders and the twin tracks pattern. Also works as quiet text on night backgrounds."},
+    {name:"Powder Spray Cyan",hex:"#5CC8F2",v:"--spray-cyan",share:4,on:"#0B1017",role:"Sunlight through powder spray, from our winter snow photography. The bright highlight after dark. Links and small accents on night or obsidian. Too pale for text on white."},
+    {name:"Glacier Bluebird",hex:"#1496D4",v:"--glacier-bluebird",share:6,on:"#0B1017",role:"The deep blue of a clear alpine sky, seen all over @loveofpowder. One accent per view: a button, an underline, an icon. Put obsidian text on it."},
     {name:"Alpine Slate",hex:"#475B70",v:"--alpine-slate",share:7,on:"#FFFFFF",role:"Calm supporting text on white and snow. Not for text on dark backgrounds, where it disappears."},
     {name:"Deep Hokkaido Night",hex:"#0D1E31",v:"--hokkaido-night",share:11,on:"#FFFFFF",role:"Night skiing, films and big story moments. One or two sections per page, with plenty of white around them."},
     {name:"Obsidian Peak",hex:"#0B1017",v:"--obsidian-peak",share:13,on:"#FFFFFF",role:"Our ink. Headlines, body text and buttons, matched by eye to the black of the mark."}
   ];
   var A="./assets/love-of-powder-";
   var ARTS={
-    crest:{label:"The crest",src:A+"logo.png",ink:"#FFFFFF",min:40},
-    dark:{label:"The dark emblem",src:A+"mark-dark.png",ink:"#0B1017",min:32},
-    light:{label:"The light emblem",src:A+"mark-light.png",ink:"#FFFFFF",min:32},
-    badge:{label:"The heritage badge",src:A+"heritage-badge.jpg",min:160}
+    crest:{label:"The crest",src:A+"logo.png",ink:"#FFFFFF",min:40,instead:"the dark emblem"},
+    dark:{label:"The dark emblem",src:A+"mark-dark.png",ink:"#0B1017",min:32,instead:"the light emblem or the crest"},
+    light:{label:"The light emblem",src:A+"mark-light.png",ink:"#FFFFFF",min:32,wide:64,instead:"the dark emblem"},
+    lockDark:{label:"The dark lockup",src:A+"lockup-dark.svg",ink:"#0B1017",min:150,ratio:1988/361,instead:"the light lockup"},
+    lockLight:{label:"The light lockup",src:A+"lockup-light.svg",ink:"#FFFFFF",min:150,wide:300,ratio:1988/361,instead:"the dark lockup"},
+    sealSnow:{label:"The snow seal",src:A+"seal-snow.svg",min:140,best:"dark",first:"First choice on dark and blue. The white face stands clear and the words stay sharp.",also:"It works, because the black ring holds the edge. The midnight seal has more punch on a pale background."},
+    sealNight:{label:"The midnight seal",src:A+"seal-midnight.svg",min:140,best:"light",first:"First choice on white and snow. The night face gives the page an anchor.",also:"It works, because the seal carries its own background. The snow seal stands out more here."},
+    film:{label:"The film badge",src:A+"film-badge.svg",min:56,best:"dark",first:"Made for film and night backgrounds. The bluebird ring frames it.",also:"It works, because the badge carries its own night sky."},
+    tracks:{label:"The twin tracks",min:40}
   };
+  var LIGHT=["#FFFFFF","#F3F7FB","#E2EEF7","#5CC8F2"],NIGHTS=["#0D1E31","#0B1017"];
 
   function rgb(hex){return [1,3,5].map(function(i){return parseInt(hex.slice(i,i+2),16)})}
   function lum(hex){
@@ -733,23 +821,29 @@ Shared with permission</pre>
   /* logo tester */
   var state={art:"crest",bg:PALETTE[6],size:200};
   function judge(s){
-    var a=ARTS[s.art],white=s.bg.hex==="#FFFFFF";
-    if(s.art==="badge"&&!white)return [false,"White backgrounds only","The badge file has a white box around it, so it needs Fresh Powder White behind it."];
-    if(s.size<a.min)return [false,"Too small",a.label+" needs at least "+a.min+"px. Below that the detail fills in."];
-    if(s.art==="badge")return [true,"Good to go","Best kept for throwbacks and special editions. Use the crest or an emblem day to day."];
+    var a=ARTS[s.art];
+    if(s.size<a.min)return [false,"Too small",a.label+(s.art==="tracks"?" need":" needs")+" at least "+a.min+"px. Below that the detail fills in."];
+    if(s.art==="tracks"){
+      if(s.bg.hex==="#E2EEF7")return [false,"The tracks melt away","Birch Frost can't show up on Birch Frost. Use white or Cold Morning Snow."];
+      return [true,"Good to go",NIGHTS.indexOf(s.bg.hex)>-1?"Glacier Bluebird ink after dark. Run them off both edges, once per layout.":"Birch Frost ink here. Run them off both edges, once per layout, and keep them clear of the mark."];
+    }
+    if(a.best)return [true,"Good to go",(LIGHT.indexOf(s.bg.hex)>-1?"light":"dark")===a.best?a.first:a.also];
     var r=contrast(a.ink,s.bg.hex),shown=r.toFixed(1)+" to 1";
     if(r<3){
-      if(s.art==="crest")return [false,"The circle gets lost","The white edge is only "+shown+" here. Use the dark emblem instead."];
-      return [false,"Not enough contrast","This pair is "+shown+". Use "+(s.art==="dark"?"the light emblem or the crest":"the dark emblem")+" instead."];
+      if(s.art==="crest")return [false,"The circle gets lost","The white edge is only "+shown+" here. Use "+a.instead+" instead."];
+      return [false,"Not enough contrast","This pair is "+shown+". Use "+a.instead+" instead."];
     }
-    if(s.art==="light"&&r<4.5&&s.size<64)return [false,"A little bigger, please","White on bluebird is "+shown+", so keep the light emblem at 64px or more."];
+    if(a.wide&&r<4.5&&s.size<a.wide)return [false,"A little bigger, please","White on bluebird is "+shown+", so keep "+a.label.toLowerCase()+" at "+a.wide+"px or more."];
     return [true,"Good to go",s.art==="crest"?"The circle stands clear of the background and the peaks stay crisp inside it.":"The ink and background are "+shown+", above the 3 to 1 minimum."];
   }
   function drawTester(){
-    var a=ARTS[state.art],v=judge(state),box=$("verdict"),d=el("div");
-    var img=$("stage-img");if(img.getAttribute("src")!==a.src)img.src=a.src;
-    img.alt=a.label+" on "+state.bg.name;img.style.width=state.size+"px";
-    $("stage").style.backgroundColor=state.bg.hex;$("bg-name").textContent=state.bg.name;$("size-out").textContent=state.size+"px";
+    var a=ARTS[state.art],stage=$("stage"),img=$("stage-img"),z=$("size"),v,box=$("verdict"),d=el("div"),pattern=state.art==="tracks";
+    var max=pattern?280:Math.floor(Math.min(420,stage.clientWidth-48,(stage.clientHeight-48)*(a.ratio||1)));
+    z.max=max;z.value=state.size;state.size=+z.value;v=judge(state);
+    img.hidden=pattern;
+    stage.style.background=pattern?state.bg.hex+' url("'+A+"tracks-"+(NIGHTS.indexOf(state.bg.hex)>-1?"bluebird":"frost")+'.svg") center/auto '+state.size+"px repeat-x":state.bg.hex;
+    if(!pattern){if(img.getAttribute("src")!==a.src)img.src=a.src;img.alt=a.label+" on "+state.bg.name;img.style.width=state.size+"px"}
+    $("bg-name").textContent=state.bg.name;$("size-out").textContent=state.size+"px";
     box.dataset.ok=v[0];box.textContent="";box.appendChild(icon(v[0]));
     d.appendChild(el("strong","",v[1]));d.appendChild(el("p","",v[2]));box.appendChild(d);
   }
@@ -760,6 +854,7 @@ Shared with permission</pre>
   });
   $("arts").addEventListener("change",function(e){state.art=e.target.value;drawTester()});
   $("size").addEventListener("input",function(e){state.size=+e.target.value;drawTester()});
+  addEventListener("resize",drawTester);
 
   /* clearspace */
   function drawClear(){

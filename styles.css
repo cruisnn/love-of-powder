@@ -294,7 +294,10 @@ input[type="range"]::-moz-range-thumb{width:20px; height:20px; border:3px solid 
 .community{padding-block:clamp(64px,10vw,128px)}
 .community-grid{display:grid; gap:32px; align-items:center}
 .community .btn-big{margin-top:26px}
-.heritage{width:min(100%,360px); height:auto; margin-inline:auto; border-radius:6px; background:var(--white)}
+.community-seal{width:min(100%,340px); margin-inline:auto}
+.community-seal img{width:100%; height:auto}
+.community-seal .for-night,[data-atmo="midnight"] .community-seal .for-day{display:none}
+[data-atmo="midnight"] .community-seal .for-night{display:block}
 .links{margin-top:48px; border-top:2px solid var(--ink)}
 .links a{display:grid; gap:2px 24px; padding:16px 4px; border-bottom:1px solid var(--line); text-decoration:none}
 .links strong{font:700 1.625rem/1.1 var(--display); font-stretch:85%}
@@ -302,12 +305,13 @@ input[type="range"]::-moz-range-thumb{width:20px; height:20px; border:3px solid 
 @media (hover:hover){.links a:hover{background:var(--soft)} .links a:hover strong{text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:5px}}
 @media (min-width:800px){
   .community-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:64px}
-  .heritage{width:100%}
+  .community-seal{width:min(100%,430px)}
   .links a{grid-template-columns:240px 1fr; align-items:baseline; padding:20px 8px}
 }
 
 /* Footer */
-.foot{padding-block:56px 110px; background:var(--obsidian); color:var(--white)}
+.foot{padding-block:0 110px; background:var(--obsidian); color:var(--white)}
+.foot::before{content:""; display:block; height:clamp(56px,7vw,92px); margin-bottom:clamp(36px,5vw,64px); background:var(--night) url("./assets/love-of-powder-tracks-bluebird.svg") center/auto 78% repeat-x}
 .foot-grid{display:grid; gap:26px}
 .foot-line{font:800 clamp(2.75rem,8vw,5.5rem)/.92 var(--display); font-stretch:75%; text-transform:uppercase; letter-spacing:-.02em; text-wrap:balance}
 .foot-small{max-width:52ch; margin-top:16px; color:var(--frost)}

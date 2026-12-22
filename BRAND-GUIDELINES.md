@@ -44,37 +44,50 @@ This is the approved story. Quote it as written. If you need less, use whole sen
 | Facebook | [Love Of Powder](https://www.facebook.com/loveofpowder) |
 | Original films | Blaize Kelly, [@BlaizeKelly](https://www.youtube.com/@BlaizeKelly) on YouTube |
 
-**What was already ours:** the black and white Instagram mark, the Facebook badge, the story, the bio and the habit of putting people first.
+**What was already ours:** the black and white Instagram mark, the bluebird skies and winter snow across @loveofpowder, the story, the bio and the habit of putting people first.
 
-**What this guide adds:** named colours, two typefaces, the twin track pattern and clear rules, so other people can help without guessing.
+**What this guide adds:** a full logo family built around the official mark, named colours, two typefaces and clear rules, so other people can help without guessing.
 
-## 2. The mark
+## 2. The mark and its family
 
 A tall peak and a smaller one, both snow-capped, with a pair of carved turns running out below. The mountain and the people who ski it, in one shape.
 
-### Which file to use
+### Core mark
 
 | Mark | File | Use it for |
 |---|---|---|
-| **Crest**, the official mark. Black peaks and tracks in a white circle. | `assets/love-of-powder-logo.png` | Profile pictures, stickers, patches, and dark or blue backgrounds |
-| **Dark emblem**. The same drawing with no circle. | `assets/love-of-powder-mark-dark.png` | White, Cold Morning Snow and Birch Frost. The website header. |
+| **Crest**, the official mark. Black peaks and tracks in a white circle. | `assets/love-of-powder-logo.png` | Profile pictures, and dark or blue backgrounds |
+| **Dark emblem**. The same drawing with no circle. | `assets/love-of-powder-mark-dark.png` | White, Cold Morning Snow and Birch Frost |
 | **Light emblem**. White ink on a clear background. | `assets/love-of-powder-mark-light.png` | Deep Hokkaido Night, Obsidian Peak and film |
-| **Heritage badge**. White peaks under a sky that fades from white to blue, with the name on two black blocks and a snowflake for the O in "of". | `assets/love-of-powder-heritage-badge.jpg` | Anniversaries, throwbacks and special runs. White backgrounds only. |
 
-The crest comes first whenever people need to recognise us quickly. Use one mark per layout.
+### The expanded family
+
+Every piece is built around the official peaks and tracks. The drawing never changes. What sits around it does.
+
+| Piece | Files in `assets/` | Use it for |
+|---|---|---|
+| **Horizontal lockup**. The emblem beside LOVE OF POWDER in Saira ExtraBold. | `love-of-powder-lockup-dark` and `love-of-powder-lockup-light`, SVG and PNG | Website headers, film credits and event banners |
+| **Alpine Community Seal, snow**. Black peaks on white in a black ring, with "Love of Powder", "Global Snow Community" and "Est. 2018". | `love-of-powder-seal-snow`, SVG and PNG | Stickers, hoodies and patches. First choice on dark or blue. |
+| **Alpine Community Seal, midnight bluebird**. The same seal with white peaks on Deep Hokkaido Night and a Glacier Bluebird ring. | `love-of-powder-seal-midnight`, SVG and PNG | Stickers, hoodies and film end cards. First choice on white or snow. |
+| **Midnight film badge**. White peaks on Deep Hokkaido Night, framed by a Glacier Bluebird ring with altimeter ticks. No words. | `love-of-powder-film-badge`, SVG and PNG | Our own films, thumbnails and small stickers |
+| **Twin powder tracks**. The pattern. See section 7. | `love-of-powder-tracks-frost` and `love-of-powder-tracks-bluebird`, SVG | Section bands, stickers and mountain graphics |
+
+The crest comes first whenever people need to recognise us quickly. Use one piece per layout. A seal and an emblem side by side is one mountain too many.
 
 ### Which background works
 
-| Background | Crest | Dark emblem | Light emblem | Heritage badge |
-|---|---|---|---|---|
-| Fresh Powder White | No, the circle disappears | Yes | No | Yes |
-| Cold Morning Snow | No | Yes | No | No |
-| Birch Frost | No | Yes | No | No |
-| Powder Spray Cyan | No | Yes | No | No |
-| Glacier Bluebird | Yes | Yes | Yes, at 64px and up | No |
-| Alpine Slate | Yes | No | Yes | No |
-| Deep Hokkaido Night | Yes | No | Yes | No |
-| Obsidian Peak | Yes | No | Yes | No |
+| Background | Crest | Dark emblem or lockup | Light emblem or lockup |
+|---|---|---|---|
+| Fresh Powder White | No, the circle disappears | Yes | No |
+| Cold Morning Snow | No | Yes | No |
+| Birch Frost | No | Yes | No |
+| Powder Spray Cyan | No | Yes | No |
+| Glacier Bluebird | Yes | Yes | Yes, emblem at 64px and up, lockup at 300px and up |
+| Alpine Slate | Yes | No | Yes |
+| Deep Hokkaido Night | Yes | No | Yes |
+| Obsidian Peak | Yes | No | Yes |
+
+The seals and the film badge carry their own background, so they work on every colour here. Pick the seal that contrasts with the page: midnight on pale, snow on dark or blue.
 
 On social platforms the crest may sit on a white screen. That's fine, because the platform draws the frame.
 
@@ -86,7 +99,16 @@ On a photo or film, place the light emblem over calm, dark areas or use the cres
 - Keep at least one X clear on all four sides of an emblem. Measure from the ink, not the edge of the file.
 - The crest carries its own white space. Leave a further eighth of its width around the circle.
 - Beside a partner logo, keep one X between the two and match them by eye for weight.
-- In a website header, the name may sit closer to the emblem because the two are read together.
+- The lockup needs one X on every side. The seals and film badge need an eighth of their width.
+
+### How the lockup lines up
+
+- **Ground line:** the letters stand level with the base of the mountain. The tracks run on below.
+- **Letter height:** capitals reach the tip of the small peak.
+- **Gap:** half an X between the tracks and the L.
+- **Type:** Saira ExtraBold, 75% width, capitals, one line. The letters are the same ink as the mark.
+
+Use the finished file rather than typing the name out again.
 
 ### Smallest sizes
 
@@ -94,7 +116,9 @@ On a photo or film, place the light emblem over calm, dark areas or use the cres
 |---|---|---|
 | Emblem | 32px wide | 10mm |
 | Crest | 40px wide | 12mm |
-| Heritage badge | 160px wide | 40mm |
+| Film badge | 56px wide | 18mm |
+| Horizontal lockup | 150px wide | 48mm |
+| Community seal | 140px wide | 35mm |
 
 Sizes refer to the full width of the file. The browser tab icon is the only exception.
 
@@ -102,38 +126,40 @@ Sizes refer to the full width of the file. The browser tab icon is the only exce
 
 - Stretch, squash, tilt or crop it
 - Split the peaks from the tracks, or use either alone
-- Recolour it. The mark is black or white, never blue and never a gradient.
+- Recolour it. The mark is black or white, never blue and never a gradient. Bluebird belongs to the rings and the pattern.
 - Fill it with a photo
-- Add shadows, glows, outlines or new shapes around it
+- Add shadows, glows or outlines, or invent new shapes around it. The seals and film badge are the only frames.
 - Put white ink on pale snow, or dark ink on night
-- Place the heritage badge on colour, where its white box shows
+- Change the words, the order or the spacing in a seal or lockup
 
 ### The name in type
 
-The heritage badge stacks our name on two lines, and you can do the same in Saira capitals:
+In a headline, our name can stack on two lines in Saira capitals:
 
 ```text
 LOVE OF
 POWDER
 ```
 
-This is a headline, not a new logo. Don't lock it to the mark, add a snowflake or place it in black blocks. That treatment belongs to the badge.
+This is a headline, not a logo. When the name needs to sit with the mark, use the horizontal lockup.
 
 ### Files for print
 
-The current files are 512px, or 720px for the badge, and made for screens. At 300 dots per inch, 512px prints cleanly at about 43mm wide. Commission a faithful vector version of the mark before making banners, clothing or signs.
+The rings, lettering and tracks pattern are vector, so they stay sharp at any size. The peaks and tracks inside every file come from the 512px official original. At 300 dots per inch that mark prints cleanly at about 43mm wide, which makes a seal of about 75mm and a lockup of about 165mm. Commission a faithful vector version of the mark before making large banners, clothing or signs.
 
 ## 3. Colour
 
 Think of a snow pit. Fresh snow on top, dark rock at the bottom, a thin band of bluebird in between.
 
+Glacier Bluebird and Powder Spray Cyan come from the bluebird alpine skies and winter snow photography across @loveofpowder.
+
 | Colour | Hex | RGB | Share of a page | Job |
 |---|---|---|---|---|
 | Fresh Powder White | `#FFFFFF` | 255, 255, 255 | 38% | The main canvas |
 | Cold Morning Snow | `#F3F7FB` | 243, 247, 251 | 15% | Cards and alternate sections |
-| Birch Frost | `#E2EEF7` | 226, 238, 247 | 6% | Borders, hairlines and the twin track |
-| Powder Spray Cyan | `#5CC8F2` | 92, 200, 242 | 4% | Highlights on dark backgrounds |
-| Glacier Bluebird | `#1496D4` | 20, 150, 212 | 6% | The accent, drawn from the badge sky and snowflake |
+| Birch Frost | `#E2EEF7` | 226, 238, 247 | 6% | Borders, hairlines and the twin tracks |
+| Powder Spray Cyan | `#5CC8F2` | 92, 200, 242 | 4% | Highlights on dark backgrounds, from sunlit powder spray |
+| Glacier Bluebird | `#1496D4` | 20, 150, 212 | 6% | The accent, from clear alpine skies |
 | Alpine Slate | `#475B70` | 71, 91, 112 | 7% | Supporting text on light backgrounds |
 | Deep Hokkaido Night | `#0D1E31` | 13, 30, 49 | 11% | Film, story and night-skiing sections |
 | Obsidian Peak | `#0B1017` | 11, 16, 23 | 13% | Headlines, text and buttons, matched by eye to the mark |
@@ -151,7 +177,7 @@ Small text needs a contrast ratio of at least 4.5 to 1. Headlines of 24px and up
 | Alpine Slate | Cold Morning Snow | 6.5 | Anything |
 | Fresh Powder White | Deep Hokkaido Night | 16.8 | Anything |
 | Powder Spray Cyan | Deep Hokkaido Night | 8.8 | Anything |
-| Obsidian Peak | Glacier Bluebird | 5.8 | Buttons and badges |
+| Obsidian Peak | Glacier Bluebird | 5.8 | Buttons and labels |
 | Glacier Bluebird | Fresh Powder White | 3.3 | Large headlines and icons only |
 | Fresh Powder White | Glacier Bluebird | 3.3 | Large headlines and icons only |
 
@@ -182,7 +208,7 @@ No warm orange, terracotta, apricot, cream or neon green in layouts, graphics or
 
 ## 4. Type
 
-The lettering on the Facebook badge is tall, bold and squared at the corners. **Saira** carries that shape into headlines. **Hanken Grotesk** keeps everything else calm. Both are free on Google Fonts and open licensed.
+The official mark is steep sides, hard angles and clean cuts. **Saira**'s bold, condensed letters echo those sharp peaks in our headlines. **Hanken Grotesk** keeps everything else calm. Both are free on Google Fonts and open licensed.
 
 | Style | Typeface | Phone | Desktop | Line height |
 |---|---|---|---|---|
@@ -256,14 +282,15 @@ Shared with permission
 
 ### Films by Blaize Kelly
 
-Credit them as "Filmed by Blaize Kelly" with @BlaizeKelly on YouTube, and link to the original. On an end card, the filmmaker's name is the largest line of type.
+Credit them as "Filmed by Blaize Kelly" with @BlaizeKelly on YouTube, and link to the original. On an end card, the filmmaker's name is the largest line of type, below the film badge or the midnight seal.
 
-## 7. The twin track
+## 7. Twin powder tracks
 
-Two parallel curves, taken from the tracks in the mark. It is our only pattern.
+Two parallel S-turns, taken from the tracks in the mark. Both lines swell through the turn and thin out between, the way a ski presses into snow. It is our only pattern.
 
-- Use it once per layout, in Birch Frost on white or Cold Morning Snow.
-- Keep the two lines parallel and the same weight. They never touch or cross.
+- Use it once per layout, in Birch Frost on white or Cold Morning Snow, or in Glacier Bluebird on Deep Hokkaido Night or Obsidian Peak.
+- The files repeat end to end without a seam. Scale them, but don't stretch them.
+- Keep the two lines parallel. They never touch or cross.
 - Let it run off the edge of the page, as if the skier has just gone past.
 - Keep it outside the clear space of the mark.
 - Never use it in place of the mark.
@@ -273,10 +300,10 @@ Two parallel curves, taken from the tracks in the mark. It is our only pattern.
 | Where | What to do |
 |---|---|
 | Social profile | The crest, always. Same picture on every platform. |
-| Quote post, 4 by 5 | Cold Morning Snow, a Saira headline, the twin track, @loveofpowder in the corner |
-| Website header | Dark emblem and the name in Saira Bold on white |
-| Film end card | Deep Hokkaido Night, light emblem, filmmaker's name, channel in cyan |
-| Sticker or patch | The crest on Glacier Bluebird or Obsidian Peak |
+| Quote post, 4 by 5 | Cold Morning Snow, a Saira headline, the twin tracks, @loveofpowder in the corner |
+| Website header or event banner | Horizontal lockup. Dark on white, light on night. |
+| Film end card | Deep Hokkaido Night, film badge, filmmaker's name, channel in cyan |
+| Sticker, hoodie or patch | Community seal. Snow on dark or blue, midnight on pale. |
 | Partner page | Our mark and theirs at equal weight, one X apart, with the relationship stated in plain words |
 
 ### On screen
