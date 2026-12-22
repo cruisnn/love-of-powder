@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-atmo="crisp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love of Powder | Bringing powder to the people</title>
+<meta name="description" content="Carve first tracks, stamp your resorts, build your own trail sign and watch deep Hokkaido ski films. Snow obsessed since 2018.">
+<meta name="theme-color" content="#1496D4">
+
+<meta property="og:site_name" content="Love of Powder">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Love of Powder: the slope is untouched. Go carve it.">
+<meta property="og:description" content="Carve first tracks, stamp your resorts, build your own trail sign and watch deep Hokkaido ski films. Snow obsessed since 2018.">
+<meta property="og:url" content="https://cruisnn.github.io/love-of-powder/">
+<meta property="og:image" content="https://cruisnn.github.io/love-of-powder/assets/love-of-powder-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Love of Powder logo: twin snow-capped peaks with two carved ski tracks">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" type="image/png" href="./assets/love-of-powder-logo.png">
+<link rel="apple-touch-icon" href="./assets/love-of-powder-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@75..100,500..800&display=swap">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#slope" aria-label="Love of Powder, back to the top">
+    <img src="./assets/love-of-powder-logo.png" width="44" height="44" alt="">
+    <span>Love of Powder</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#story">Our story</a>
+    <a href="#resorts">Resorts</a>
+    <a href="#signs">Trail signs</a>
+    <a href="#films">Films</a>
+    <a href="#community">Community</a>
+    <a href="./brand-guide.html">Brand guide</a>
+  </nav>
+  <button class="btn btn-ink top-note" type="button" data-open="notebook">Marlene's notebook</button>
+  <button class="btn btn-line top-menu" type="button" data-open="menu">Menu</button>
+</header>
+
+<main id="main">
+
+<!-- The slope -->
+<section class="hero" id="slope" data-weather="bluebird" aria-labelledby="hero-title">
+  <div class="stage" id="stage">
+    <canvas id="cv-back" aria-hidden="true"></canvas>
+    <canvas id="cv-tracks" aria-hidden="true"></canvas>
+    <canvas id="cv-front" aria-hidden="true"></canvas>
+    <canvas id="cv-fx" aria-hidden="true"></canvas>
+  </div>
+  <div class="hero-copy">
+    <h1 id="hero-title">Powder to the people.</h1>
+    <p id="hero-sub"><span id="hero-lead">Nobody has skied this slope yet.</span> <span class="for-mouse">Move across the snow to carve it.</span><span class="for-touch">Tap the snow and a skier drops in.</span></p>
+  </div>
+  <div class="hero-tally" aria-live="off">
+    <output id="turns" class="hero-count">0</output>
+    <span class="hero-count-label" id="turns-label">fresh turns carved</span>
+    <span class="hero-call" id="turn-call" role="status"></span>
+  </div>
+  <div class="hero-controls">
+    <div class="hero-actions">
+      <button class="btn btn-ink" type="button" id="drop-in">Drop in</button>
+      <button class="btn btn-snow for-touch" type="button" id="carve-mode" aria-pressed="false">Carve by hand</button>
+      <button class="btn btn-snow" type="button" id="groom">Fresh groom</button>
+    </div>
+    <fieldset class="seg" id="weather">
+      <legend class="sr">Weather on the slope</legend>
+      <label><input type="radio" name="weather" value="bluebird" checked><span>Bluebird</span></label>
+      <label><input type="radio" name="weather" value="storm"><span>Hokkaido storm</span></label>
+      <label><input type="radio" name="weather" value="night"><span>Night skiing</span></label>
+    </fieldset>
+  </div>
+</section>
+
+<!-- Our story -->
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <h2 id="story-title">Born from a love of skiing. Connected by a love of powder.</h2>
+  </div>
+  <div class="wrap story-grid">
+    <div class="ridge" id="ridge">
+      <div class="ridge-stage">
+        <svg viewBox="0 -12 600 342" id="ridge-svg" aria-hidden="true" focusable="false">
+          <g class="contours" fill="none">
+            <path d="M-10 92C70 60 120 98 190 66S330 14 420 34 540 6 620 -8"/>
+            <path d="M-10 132C80 98 130 140 205 104S340 48 420 70 540 40 620 28"/>
+            <path d="M-10 174C80 140 140 182 220 142S330 92 410 108"/>
+            <path d="M-10 218C70 186 140 220 210 186S290 150 340 152"/>
+            <path d="M-10 262C60 236 110 256 170 232"/>
+          </g>
+          <path class="far" d="M-10 330L70 262 118 296 190 222 246 268 330 176 392 226 470 120 520 168 620 92V400H-10Z"/>
+          <path class="rock" d="M-10 352L62 330 118 300 150 306 214 252 250 264 332 196 366 210 446 132 474 148 540 78 610 156V400H-10Z"/>
+          <g class="cap">
+            <path d="M540 92L586 146 566 140 548 160 528 140 500 146 484 152Z"/>
+            <path d="M446 147L470 160 458 172 440 164 420 178 408 186Z"/>
+            <path d="M332 211L356 218 342 230 326 224 304 238Z"/>
+            <path d="M214 266L238 270 222 282 206 276 188 290Z"/>
+          </g>
+          <g class="towers" id="ridge-towers"></g>
+          <path class="cable" id="ridge-cable" d="M44 292C120 262 150 246 206 214S290 168 330 152 410 96 446 84 500 42 540 34"/>
+          <path class="cable-lit" id="ridge-lit" d="M44 292C120 262 150 246 206 214S290 168 330 152 410 96 446 84 500 42 540 34"/>
+          <g id="gondola">
+            <path class="g-hang" d="M0 0V13M-8 0H8"/>
+            <rect class="g-body" x="-17" y="13" width="34" height="29" rx="7"/>
+            <path class="g-glass" d="M-12 18H-2V29H-12ZM2 18H12V29H2Z"/>
+            <path class="g-skis" d="M20 14V41M24 14V41"/>
+          </g>
+        </svg>
+        <div class="stops" id="ridge-stops"></div>
+        <p class="alti"><output id="alti">300 m</output><span>climbing to Yotei height, 1,898 m</span></p>
+      </div>
+      <label class="glide"><span>Ride the ridge</span><input type="range" id="ridge-slider" min="0" max="100" step="0.5" value="0" aria-label="Ride the gondola up the ridge" aria-valuetext="Base, 2018"></label>
+    </div>
+    <div class="chapters" id="chapters">
+      <div class="chapter is-lit" data-stop="0">
+        <h3>Base, 2018</h3>
+        <p>Love of Powder began in 2018 with a simple idea: share the extraordinary feeling of powder snow and celebrate the people, places and experiences that make skiing and snowboarding so addictive.</p>
+      </div>
+      <div class="chapter" data-stop="1">
+        <h3>50+ resorts</h3>
+        <p>Founded by Marlene Kelly, an avid skier with more than 50 resorts around the world behind her, Love of Powder grew from a small Instagram community into an international gathering place for people who share a passion for the mountains.</p>
+      </div>
+      <div class="chapter" data-stop="2">
+        <h3>Creators everywhere</h3>
+        <p>From the beginning, the vision has been about more than spectacular skiing footage. It's about recognising the talent, creativity and adventures of the people behind it, giving creators a wider audience and celebrating the global snow community.</p>
+      </div>
+      <div class="chapter" data-stop="3">
+        <h3>Hokkaido on film</h3>
+        <p>That vision has since expanded to include original mountain storytelling and video content, with Blaize Kelly bringing his own passion for powder skiing and experiences in Japan to the Love of Powder platform.</p>
+      </div>
+      <div class="chapter" data-stop="4">
+        <h3>The summit</h3>
+        <p>Today, Love of Powder is evolving into an independent global brand celebrating powder culture in all its forms.</p>
+        <p>From deep mountain lines and unforgettable destinations to the people who live for their next snowfall, we're here to share the moments that remind us why we love it.</p>
+        <p>Wherever there's powder, there's a story worth sharing.</p>
+        <p class="welcome">Welcome to Love of Powder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Resorts -->
+<section class="resorts" id="resorts" aria-labelledby="resorts-title">
+  <div class="wrap resorts-head">
+    <div class="resorts-copy">
+      <h2 id="resorts-title">Marlene's 50+ resorts powder passport</h2>
+      <p class="lede">Here's a starter set of mountains. Stamp the ones you've skied, add the ones we're missing, or let a pair of skis choose the next trip.</p>
+    </div>
+    <div class="compass-box">
+      <div class="compass" id="compass">
+        <svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+          <circle class="c-face" cx="160" cy="160" r="152"/>
+          <circle class="c-ring" cx="160" cy="160" r="142"/>
+          <g id="compass-ticks"></g>
+          <g class="c-topo" fill="none">
+            <path d="M160 92c38 0 70 24 70 64s-26 72-68 72-74-30-74-68 34-68 72-68Z"/>
+            <path d="M160 112c28 0 50 18 50 46s-20 50-48 50-54-22-54-48 24-48 52-48Z"/>
+            <path d="M161 134c16 0 30 10 30 26s-12 28-29 28-32-12-32-27 15-27 31-27Z"/>
+          </g>
+          <g class="c-names">
+            <text x="160" y="50" text-anchor="middle">Japan</text>
+            <text x="160" y="284" text-anchor="middle">Aus + NZ</text>
+            <text transform="translate(281 160) rotate(90)" text-anchor="middle">N. America</text>
+            <text transform="translate(39 160) rotate(-90)" text-anchor="middle">Europe</text>
+          </g>
+          <g class="c-needle" id="needle">
+            <path class="ski-a" d="M147 240V92c0-9 1-15 5-20 4 5 5 11 5 20v148Z"/>
+            <path class="ski-b" d="M173 240V92c0-9-1-15-5-20-4 5-5 11-5 20v148Z"/>
+            <path class="bind" d="M147 108V92c0-9 1-15 5-20 4 5 5 11 5 20v16ZM173 108V92c0-9-1-15-5-20-4 5-5 11-5 20v16ZM145 148h14v24h-14ZM161 148h14v24h-14Z"/>
+          </g>
+          <circle class="c-pin" cx="160" cy="160" r="5"/>
+        </svg>
+      </div>
+      <button class="btn btn-blue btn-big" type="button" id="spin">Spin the powder compass</button>
+    </div>
+    <div class="resorts-panel">
+      <div class="spin-result" id="spin-result" role="status">
+        <p class="spin-idle">The compass needle is a pair of skis. Give it a spin and pack a bag.</p>
+      </div>
+      <div class="tally">
+        <p><strong id="stamp-count">0</strong> of 50+ stamped</p>
+        <div class="stake" id="stake" role="progressbar" aria-label="Resorts stamped" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><i id="stake-fill"></i><b style="left:20%">10</b><b style="left:40%">20</b><b style="left:60%">30</b><b style="left:80%">40</b><b style="left:100%">50</b></div>
+        <p class="tally-note" id="stamp-note">Your stamps are kept on this device.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pills" id="region-pills" role="group" aria-label="Filter resorts by region"></div>
+    <ul class="pages" id="resort-list"></ul>
+    <form class="add" id="add-resort" autocomplete="off">
+      <h3>Add one of my 50+ resorts</h3>
+      <div class="field"><label for="add-name">Resort</label><input id="add-name" name="name" type="text" maxlength="40" required placeholder="Where did you ski?"></div>
+      <div class="field"><label for="add-region">Region</label><select id="add-region" name="region"></select></div>
+      <div class="field wide"><label for="add-memory">What do you remember about it?</label><input id="add-memory" name="memory" type="text" maxlength="120" placeholder="Best run, deepest day"></div>
+      <button class="btn btn-ink" type="submit">Add and stamp it</button>
+      <p class="form-note" id="add-note" role="status"></p>
+    </form>
+    <p class="fine">High points are the top lift or the peak above it, rounded from published figures.</p>
+  </div>
+</section>
+
+<!-- Trail sign studio -->
+<section class="signs" id="signs" aria-labelledby="signs-title">
+  <div class="wrap">
+    <h2 id="signs-title">Name a run. Hang the sign.</h2>
+    <p class="lede">Every good day deserves its own trail sign. Pick a grade, name the run, pile on the snow, then save it and send it to whoever you skied it with.</p>
+    <div class="sign-grid">
+      <figure class="sign-view">
+        <canvas id="sign" width="1080" height="1350" role="img" aria-label="Your trail sign"></canvas>
+      </figure>
+      <form class="sign-form" id="sign-form" autocomplete="off">
+        <fieldset class="grades">
+          <legend>Grade</legend>
+          <label><input type="radio" name="grade" value="green"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="gr" cx="12" cy="12" r="9"/></svg>Green Cruiser</span></label>
+          <label><input type="radio" name="grade" value="blue"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="bl" x="4" y="4" width="16" height="16"/></svg>Blue Groomer</span></label>
+          <label><input type="radio" name="grade" value="black" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bk" d="M12 1L22 12 12 23 2 12Z"/></svg>Black Powder Bowl</span></label>
+          <label><input type="radio" name="grade" value="double"><span><svg viewBox="0 0 40 24" aria-hidden="true"><path class="bk" d="M11 1L20 12 11 23 2 12ZM29 1L38 12 29 23 20 12Z"/></svg>Double-Black Hokkaido Trees</span></label>
+        </fieldset>
+        <div class="field"><label for="sign-run">Run name</label><input id="sign-run" name="run" type="text" maxlength="30" value="Marlene's Mile"></div>
+        <div class="field"><label for="sign-place">Resort or place</label><input id="sign-place" name="place" type="text" maxlength="34" value="Niseko, Japan"></div>
+        <div class="field"><label for="sign-depth">Snow depth <output id="sign-depth-out" for="sign-depth">42 cm</output></label><input id="sign-depth" name="depth" type="range" min="0" max="150" value="42"></div>
+        <div class="field"><label for="sign-when">When it fell</label><select id="sign-when" name="when"><option>Overnight</option><option>In 24 hours</option><option>This week</option><option>And still snowing</option></select></div>
+        <div class="field"><label for="sign-motto">Trail motto</label><select id="sign-motto" name="motto"><option>Powder to the people</option><option>No friends on a powder day</option><option>First chair, last call</option><option>Live for the next snowfall</option><option>Always wait at the bottom</option><option value="own">Write my own</option></select></div>
+        <div class="field" id="own-motto-field" hidden><label for="sign-own">My motto</label><input id="sign-own" name="own" type="text" maxlength="34" placeholder="Say it like you'd say it on the lift"></div>
+        <fieldset class="seg seg-sign">
+          <legend>Sky</legend>
+          <label><input type="radio" name="sky" value="bluebird" checked><span>Bluebird</span></label>
+          <label><input type="radio" name="sky" value="storm"><span>Storm</span></label>
+          <label><input type="radio" name="sky" value="night"><span>Night</span></label>
+        </fieldset>
+        <div class="sign-actions">
+          <button class="btn btn-ink" type="submit">Save my sign</button>
+          <button class="btn btn-line" type="button" id="sign-copy">Copy a caption</button>
+        </div>
+        <p class="form-note" id="sign-note" role="status"></p>
+        <textarea class="fallback" id="sign-caption" rows="4" readonly hidden aria-label="Caption to copy"></textarea>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Films -->
+<section class="films" id="films" aria-labelledby="films-title">
+  <svg class="ridge-cut" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 120V84L120 52 190 74 330 18 420 60 520 40 640 88 770 30 850 58 980 6 1090 66 1180 44 1290 80 1370 58 1440 76V120Z"/></svg>
+  <div class="wrap">
+    <h2 id="films-title">Hokkaido screening room</h2>
+    <p class="lede">Real winters, filmed on snow by Blaize Kelly. Start with the full-length one if you have an hour and something warm to drink.</p>
+    <div class="pills" id="film-pills" role="group" aria-label="Filter films"></div>
+    <div class="reel" id="reel"></div>
+    <p class="films-more"><a class="btn btn-snow" href="https://www.youtube.com/@BlaizeKelly" target="_blank" rel="noopener">More from Blaize on YouTube</a></p>
+  </div>
+</section>
+
+<!-- Community -->
+<section class="community" id="community" aria-labelledby="community-title">
+  <div class="wrap community-grid">
+    <div>
+      <h2 id="community-title">The skier gets the credit. Always.</h2>
+      <p class="lede">Love of Powder runs on other people's best days. If you have a clip, a photo or a story from the snow, tell us who's in it and who was holding the camera. Their names go first.</p>
+      <button class="btn btn-ink btn-big" type="button" data-open="share">Share your powder story</button>
+    </div>
+    <img class="heritage" src="./assets/love-of-powder-heritage-badge.jpg" width="720" height="720" loading="lazy" alt="The heritage Love of Powder badge, with a bluebird sky and a snowflake for the O">
+  </div>
+  <div class="wrap">
+    <ul class="links">
+      <li><a href="https://www.instagram.com/loveofpowder/" target="_blank" rel="noopener"><strong>Instagram</strong><span>21K+ followers and 2,750+ posts of other people's best days</span></a></li>
+      <li><a href="https://www.facebook.com/loveofpowder/" target="_blank" rel="noopener"><strong>Facebook</strong><span>Where the bluebird badge lives</span></a></li>
+      <li><a href="https://www.threads.net/@loveofpowder" target="_blank" rel="noopener"><strong>Threads</strong><span>Chairlift chat</span></a></li>
+      <li><a href="https://www.youtube.com/@BlaizeKelly" target="_blank" rel="noopener"><strong>YouTube</strong><span>Blaize Kelly's Hokkaido films</span></a></li>
+      <li><a href="https://linktr.ee/blaize2k" target="_blank" rel="noopener"><strong>Linktree</strong><span>Everything else from Blaize</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="./assets/love-of-powder-mark-light.png" width="180" height="180" loading="lazy" alt="Love of Powder">
+    <div>
+      <p class="foot-line">See you at the next snowfall.</p>
+      <p class="foot-small">Founded in 2018 by Marlene Kelly. Snow obsessed content curators, genuine enthusiasts bringing powder to the people.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#slope">Back to the slope</a>
+      <a href="./brand-guide.html">Brand guide</a>
+      <button type="button" data-open="notebook">Marlene's notebook</button>
+    </nav>
+  </div>
+</footer>
+
+<button class="btn btn-blue float-note" id="float-note" type="button" data-open="notebook">Marlene's notebook</button>
+
+<!-- Menu -->
+<dialog class="drawer" id="menu" aria-labelledby="menu-title">
+  <div class="drawer-head"><h2 id="menu-title">Trail map</h2><button class="btn btn-line" type="button" data-close>Close</button></div>
+  <nav class="menu-links" aria-label="Mobile">
+    <a href="#slope" data-close>Carve the slope</a>
+    <a href="#story" data-close>Our story</a>
+    <a href="#resorts" data-close>Resorts and compass</a>
+    <a href="#signs" data-close>Make a trail sign</a>
+    <a href="#films" data-close>Hokkaido films</a>
+    <a href="#community" data-close>Community</a>
+    <a href="./brand-guide.html">Brand guide</a>
+  </nav>
+  <button class="btn btn-blue btn-big" type="button" data-open="notebook" data-close>Marlene's notebook</button>
+</dialog>
+
+<!-- Notebook -->
+<dialog class="drawer" id="notebook" aria-labelledby="notebook-title">
+  <div class="drawer-head"><h2 id="notebook-title">Marlene's notebook</h2><button class="btn btn-line" type="button" data-close>Close</button></div>
+  <p>This is your place to play with the site. Change what you like, jot down ideas, then copy the lot into Messenger for Cruise.</p>
+  <fieldset class="moods" id="moods">
+    <legend>Which mood feels like us?</legend>
+    <label><input type="radio" name="atmo" value="crisp" checked><span><i class="sw sw-crisp"></i>Bluebird Crisp</span></label>
+    <label><input type="radio" name="atmo" value="mist"><span><i class="sw sw-mist"></i>Glacier Mist</span></label>
+    <label><input type="radio" name="atmo" value="midnight"><span><i class="sw sw-midnight"></i>Midnight Powder</span></label>
+  </fieldset>
+  <div class="field"><label for="nb-headline">Try your own headline</label><input id="nb-headline" type="text" maxlength="48" placeholder="Powder to the people."></div>
+  <button class="link-btn" type="button" id="nb-reset">Put the original headline back</button>
+  <fieldset class="ideas" id="ideas"><legend>Tap anything you agree with</legend></fieldset>
+  <div class="field"><label for="nb-notes">Notes for Cruise</label><textarea id="nb-notes" rows="4" maxlength="1200" placeholder="Change this, love that, I found an old photo..."></textarea></div>
+  <button class="btn btn-ink btn-big" type="button" id="nb-copy">Copy my reply for Messenger</button>
+  <p class="form-note" id="nb-note" role="status"></p>
+  <textarea class="fallback" id="nb-out" rows="9" readonly hidden aria-label="Your reply, ready to copy"></textarea>
+  <p class="fine">Everything here stays on this device until you send it.</p>
+</dialog>
+
+<!-- Film player -->
+<dialog class="cinema" id="cinema" aria-labelledby="cinema-title">
+  <div class="drawer-head"><h2 id="cinema-title"></h2><button class="btn btn-snow" type="button" data-close>Close</button></div>
+  <div class="screen" id="screen"></div>
+  <div class="cinema-foot"><p id="cinema-meta"></p><a class="btn btn-blue" id="cinema-link" target="_blank" rel="noopener" href="https://www.youtube.com/@BlaizeKelly">Watch on YouTube</a></div>
+</dialog>
+
+<!-- Share a story -->
+<dialog class="sheet" id="share" aria-labelledby="share-title">
+  <div class="drawer-head"><h2 id="share-title">Share your powder story</h2><button class="btn btn-line" type="button" data-close>Close</button></div>
+  <p>Fill in what you know and we'll lay it out as a credit card you can send to @loveofpowder. Nothing is sent from this page.</p>
+  <form id="share-form" autocomplete="off">
+    <div class="field"><label for="sh-skier">Skier or rider</label><input id="sh-skier" name="skier" type="text" maxlength="60" required placeholder="Name or @handle"></div>
+    <div class="field"><label for="sh-camera">Filmed or photographed by</label><input id="sh-camera" name="camera" type="text" maxlength="60" placeholder="Name or @handle"></div>
+    <div class="field wide"><label for="sh-place">Where was it?</label><input id="sh-place" name="place" type="text" maxlength="60" placeholder="Resort, mountain or country"></div>
+    <div class="field wide"><label for="sh-story">What happened?</label><textarea id="sh-story" name="story" rows="3" maxlength="500" required placeholder="How deep, how cold, who fell over first"></textarea></div>
+    <div class="credit wide" aria-live="polite">
+      <p class="credit-names" id="credit-names">Your skier's name goes here, first and biggest</p>
+      <p id="credit-camera"></p>
+      <p id="credit-story"></p>
+    </div>
+    <div class="sign-actions wide">
+      <button class="btn btn-ink" type="submit">Copy the credit card</button>
+      <a class="btn btn-line" href="https://www.instagram.com/loveofpowder/" target="_blank" rel="noopener">Open Instagram</a>
+    </div>
+    <p class="form-note wide" id="share-note" role="status"></p>
+    <textarea class="fallback wide" id="share-out" rows="7" readonly hidden aria-label="Credit card text to copy"></textarea>
+  </form>
+</dialog>
+
+<!-- Save a sign -->
+<dialog class="sheet" id="saver" aria-labelledby="saver-title">
+  <div class="drawer-head"><h2 id="saver-title">Your sign is ready</h2><button class="btn btn-line" type="button" data-close>Close</button></div>
+  <p id="saver-help">Press and hold the picture to save it to your photos.</p>
+  <img id="saver-img" alt="Your finished trail sign">
+  <div class="sign-actions"><a class="btn btn-ink" id="saver-download" download="love-of-powder-trail-sign.png" href="#signs">Download PNG</a><button class="btn btn-line" type="button" id="saver-share" hidden>Share it</button></div>
+</dialog>
+
+<noscript><p class="noscript">Turn on JavaScript to carve the slope, stamp resorts and make trail signs.</p></noscript>
+<script src="./app.js"></script>
+</body>
+</html>

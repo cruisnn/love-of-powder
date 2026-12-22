@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand guide | Love of Powder</title>
+<meta name="description" content="How to use the Love of Powder name, mark, colours, type and voice.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="./assets/love-of-powder-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@75..100,500..800&display=swap">
+<style>
+:root{
+  --powder-white:#FFFFFF;
+  --morning-snow:#F3F7FB;
+  --birch-frost:#E2EEF7;
+  --obsidian-peak:#0B1017;
+  --hokkaido-night:#0D1E31;
+  --glacier-bluebird:#1496D4;
+  --spray-cyan:#5CC8F2;
+  --alpine-slate:#475B70;
+  --display:"Saira","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif-condensed,system-ui,sans-serif;
+  --text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+  --gap-section:clamp(80px,11vw,152px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--powder-white);color:var(--obsidian-peak);font:400 1.0625rem/1.6 var(--text)}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0}
+ul{list-style:none}
+fieldset{border:0;min-width:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration-color:var(--glacier-bluebird);text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--glacier-bluebird);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--spray-cyan)}
+::selection{background:var(--spray-cyan);color:var(--obsidian-peak)}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--gap-section)}
+.snow{background:var(--morning-snow)}
+.dark{background:var(--hokkaido-night);color:var(--powder-white)}
+.skip{position:absolute;left:12px;top:-80px;z-index:30;background:var(--obsidian-peak);color:var(--powder-white);padding:12px 18px}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+h2{font:700 clamp(2.25rem,5.2vw,4.25rem)/1.02 var(--display);font-stretch:85%;letter-spacing:-.018em;text-wrap:balance}
+h3{font:700 clamp(1.375rem,2.2vw,1.75rem)/1.15 var(--display);font-stretch:87%;letter-spacing:-.008em;text-wrap:balance}
+.lede{max-width:58ch;margin-top:20px;font-size:clamp(1.0625rem,1.4vw,1.1875rem);color:var(--alpine-slate);text-wrap:pretty}
+.muted{color:var(--alpine-slate)}
+.dark .muted,.dark .lede{color:var(--birch-frost)}
+.sub{margin-top:clamp(64px,8vw,104px)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--powder-white);border-bottom:1px solid var(--birch-frost)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.125rem/1 var(--display);font-stretch:85%;text-decoration:none;white-space:nowrap}
+.brand img{width:44px;height:44px}
+.top nav{display:none;gap:24px;margin-left:auto;font-size:.9688rem;font-weight:500}
+.top nav a{text-decoration:none;padding-block:12px}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--glacier-bluebird);text-decoration-thickness:2px}
+.back{margin-left:auto;font-size:.9688rem;font-weight:600;padding-block:12px;white-space:nowrap}
+@media(max-width:479px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:1040px){.top nav{display:flex}.back{margin-left:0}}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:clamp(8px,4vw,64px);align-items:center;padding-top:clamp(20px,4vw,56px)}
+.hero h1{font:800 clamp(4.5rem,23vw,13rem)/.82 var(--display);font-stretch:75%;letter-spacing:-.02em;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 .kind{margin-top:.62em;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.1;font-weight:700;font-stretch:85%;letter-spacing:-.01em;text-transform:none}
+.hero-mark{width:min(78vw,400px);justify-self:center}
+.hero-copy .lede{margin-top:12px;max-width:44ch}
+.runs{position:relative;height:clamp(150px,20vw,290px);margin-top:clamp(8px,2vw,24px)}
+.runs svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.track{fill:none;stroke:var(--birch-frost);stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:clamp(7px,1.1vw,16px);stroke-dasharray:1;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){
+  .track{animation:carve 2.6s cubic-bezier(.3,.05,.2,1) both}
+  @keyframes carve{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@media(min-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .hero h1{font-size:clamp(6.5rem,12.8vw,11.75rem)}
+  .hero-mark{width:min(100%,540px);justify-self:end}
+}
+
+/* story */
+.story .wrap{display:grid;gap:56px}
+.story-text p{max-width:62ch;text-wrap:pretty}
+.story-text p+p{margin-top:1.15em}
+.story-text .open{font:700 clamp(2.25rem,4.1vw,3.625rem)/1.08 var(--display);font-stretch:85%;letter-spacing:-.018em;margin-bottom:.7em;text-wrap:balance}
+.story-text .open span{display:block;text-wrap:balance}
+.story-text .close{font-weight:600;font-size:1.1875rem}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+.side img{display:none;margin:-34px 0 0 -22px}
+.facts div{padding-block:16px;border-top:1px solid rgba(226,238,247,.24)}
+.facts dt{font-size:.9375rem;color:var(--spray-cyan)}
+.facts dd{font-weight:600;overflow-wrap:anywhere}
+@media(min-width:960px){.side img{display:block}.story .wrap{grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:96px}}
+.origins{display:grid;gap:40px}
+.origins li{padding-block:14px;border-top:1px solid var(--birch-frost)}
+.origins h3{margin-bottom:18px}
+@media(min-width:800px){.origins{grid-template-columns:1fr 1fr;gap:72px}}
+
+/* mark family */
+.family{display:grid;gap:20px;margin-top:48px}
+.family figure{display:flex;flex-direction:column}
+.plate{display:grid;place-items:center;min-height:270px;padding:32px;border-radius:6px;border:1px solid var(--birch-frost)}
+.plate.night{background:var(--hokkaido-night);border-color:var(--hokkaido-night)}
+.family figcaption{padding-top:16px;max-width:48ch}
+.family figcaption p{color:var(--alpine-slate);margin-top:8px}
+.family .lead .plate{min-height:340px}
+@media(min-width:900px){
+  .family{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+  .family .lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:end}
+  .family .lead .plate{min-height:440px}
+}
+
+/* tester */
+.tester{display:grid;margin-top:36px;border:1px solid var(--birch-frost);border-radius:6px;overflow:hidden;background:var(--powder-white)}
+.stage{display:grid;place-items:center;height:340px;padding:24px;background:var(--hokkaido-night);transition:background-color .25s}
+.stage img{width:200px;max-width:100%;max-height:100%}
+.controls{display:grid;gap:26px;padding:clamp(20px,3vw,36px);min-width:0}
+legend,.ctl-label{font-weight:600;margin-bottom:10px;padding:0}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--alpine-slate);border-radius:4px;font-weight:500;font-size:.9688rem}
+.pick input:checked+span{background:var(--obsidian-peak);border-color:var(--obsidian-peak);color:var(--powder-white)}
+.pick input:focus-visible+span,.chip input:focus-visible+span{outline:3px solid var(--glacier-bluebird);outline-offset:3px}
+.chips{display:grid;grid-template-columns:repeat(8,minmax(0,44px));gap:8px}
+@media(max-width:479px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chip{position:relative;height:44px}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chip span{display:block;height:100%;border-radius:4px;border:1px solid var(--alpine-slate)}
+.chip input:checked+span{box-shadow:0 0 0 3px var(--powder-white),0 0 0 5px var(--obsidian-peak)}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--glacier-bluebird);cursor:pointer}
+.range-head{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.range-head output{font-variant-numeric:tabular-nums}
+.verdict{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;min-height:7.2em;align-content:start;padding-top:22px;border-top:1px solid var(--birch-frost)}
+.verdict strong{display:block;font:700 1.25rem/1.25 var(--display);font-stretch:87%}
+.verdict p{color:var(--alpine-slate)}
+.ico{width:26px;height:26px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.yes{stroke:var(--glacier-bluebird)}
+.ico.no{stroke:var(--obsidian-peak)}
+@media(min-width:960px){.tester{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.stage{height:auto;min-height:560px}}
+
+/* clearspace */
+.clear{display:grid;gap:36px;margin-top:36px;align-items:center}
+.clear svg{width:100%;height:auto;background:var(--powder-white);border:1px solid var(--birch-frost);border-radius:6px}
+.clear .status{margin-top:4px;min-height:3.2em;font-weight:600}
+.clear ul{margin-top:20px}
+.rules li{padding-block:13px;border-top:1px solid var(--birch-frost)}
+@media(min-width:960px){.clear{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px}}
+.minis{display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 64px;margin-top:32px}
+.minis li{display:grid;gap:14px;justify-items:start}
+.minis .box{display:grid;place-items:center;min-height:120px}
+.minis .onnight{background:var(--hokkaido-night);padding:0 40px;border-radius:6px}
+
+/* misuse */
+.misuse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin-top:36px}
+.misuse .bad{display:grid;place-items:center;height:clamp(150px,20vw,230px);overflow:hidden;border-radius:6px;background:var(--powder-white);border:1px solid var(--birch-frost)}
+.misuse .bad img{width:62%;max-width:150px}
+.misuse p{margin-top:12px;font-weight:500;line-height:1.4}
+@media(min-width:800px){.misuse{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}}
+
+/* snow pit */
+.pit-grid{display:grid;gap:36px;margin-top:48px}
+.pit{display:grid;grid-template-columns:minmax(0,1fr);border-radius:6px;overflow:hidden;border:1px solid var(--birch-frost)}
+.layer{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;height:calc(var(--share)*11px);padding:0 clamp(14px,2.4vw,28px);border:0;border-radius:0;text-align:left;background:var(--c);color:var(--on);line-height:1.2}
+.layer b{font:700 1.125rem/1.15 var(--display);font-stretch:87%}
+.layer .num{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font-variant-numeric:tabular-nums;font-size:.9688rem;font-weight:500;white-space:nowrap}
+.layer .pc{min-width:2.6em;text-align:right}
+.layer:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.layer:focus-visible{outline-offset:-6px;outline-color:currentColor}
+.layer.first{align-items:flex-start;padding-block:22px}
+.layer.first b{font-size:clamp(1.75rem,4vw,3rem);font-stretch:80%;max-width:7em;line-height:1}
+.layer.first .num{padding-top:.4em}
+.probe{min-width:0}
+.probe .face{height:120px;border-radius:6px;border:1px solid var(--birch-frost)}
+.probe h3{margin-top:22px}
+.probe #p-role{margin-top:8px;color:var(--alpine-slate);min-height:6.4em}
+.codes{margin-top:20px}
+.codes li{border-top:1px solid var(--birch-frost)}
+.codes button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:52px;align-items:center;padding:0;border:0;background:none;text-align:left}
+.codes button span:first-child{font-weight:600;overflow-wrap:anywhere}
+.codes button span:last-child{color:var(--alpine-slate);text-decoration:underline;text-decoration-color:var(--glacier-bluebird);text-decoration-thickness:2px;text-underline-offset:.22em}
+@media(min-width:960px){.pit-grid{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:64px}.probe-in{position:sticky;top:104px}}
+.pairs{display:grid;gap:12px;margin-top:32px}
+.pair{padding:24px;border-radius:6px;border:1px solid var(--birch-frost)}
+.pair b{display:block;font:700 1.5rem/1.15 var(--display);font-stretch:87%}
+.pair.big b{font-size:2rem}
+@media(min-width:640px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.pairs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* type */
+.faces{display:grid;gap:48px;margin-top:48px}
+.faces .big{font:800 clamp(4.5rem,13vw,10rem)/.86 var(--display);font-stretch:75%;letter-spacing:-.02em;text-transform:uppercase}
+.faces .big.t{font:500 clamp(4rem,11vw,8.5rem)/.98 var(--text);letter-spacing:-.04em;text-transform:none}
+.faces .glyphs{margin-top:18px;font-size:1.25rem;line-height:1.5;overflow-wrap:anywhere}
+.faces .face-d .glyphs{font-family:var(--display);font-stretch:80%;font-weight:600}
+.faces p.muted{margin-top:14px;max-width:46ch}
+@media(min-width:900px){.faces{grid-template-columns:1fr 1fr;gap:72px}}
+.typer{margin-top:36px;border:1px solid var(--birch-frost);border-radius:6px;overflow:hidden;background:var(--powder-white)}
+.typer .bar{display:grid;gap:22px;padding:clamp(20px,3vw,32px)}
+.typer input[type=text]{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--alpine-slate);border-radius:4px;background:var(--powder-white);font-size:1.0625rem}
+.sample{display:grid;align-items:center;min-height:320px;padding:clamp(20px,4vw,56px);background:var(--obsidian-peak);color:var(--powder-white);overflow:hidden}
+.sample p{overflow-wrap:anywhere;min-width:0}
+.spec{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:14px clamp(20px,3vw,32px)}
+@media(min-width:900px){.typer .bar{grid-template-columns:minmax(0,1.2fr) auto minmax(180px,.7fr);align-items:end;gap:32px}}
+.btn{min-height:46px;padding:0 20px;border:0;border-radius:4px;background:var(--obsidian-peak);color:var(--powder-white);font-weight:600}
+.btn:hover{background:var(--hokkaido-night)}
+.dark .btn{background:var(--glacier-bluebird);color:var(--obsidian-peak)}
+.dark .btn:hover{background:var(--spray-cyan)}
+.scale{margin-top:40px;overflow-x:auto}
+.scale table{width:100%;border-collapse:collapse;text-align:left}
+.scale th,.scale td{padding:14px 20px 14px 0;border-top:1px solid var(--birch-frost);vertical-align:top}
+.scale thead th{border-top:0;font-weight:600}
+@media(max-width:639px){
+  .scale thead{display:none}.scale tr{display:block;padding-block:14px;border-top:1px solid var(--birch-frost)}
+  .scale th,.scale td{display:block;border:0;padding:2px 0}
+  .scale td[data-l]::before{content:attr(data-l) ": ";color:var(--alpine-slate)}
+}
+
+/* voice */
+.traits{display:grid;gap:32px;margin-top:48px}
+.traits p{margin-top:8px;color:var(--alpine-slate);max-width:44ch}
+.traits q{display:block;margin-top:12px;font-weight:600;quotes:"\201C" "\201D"}
+@media(min-width:720px){.traits{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}}
+.says{display:grid;gap:20px;margin-top:36px}
+.say{display:grid;grid-template-rows:auto 1fr auto;border-radius:6px;overflow:hidden;background:var(--powder-white);border:1px solid var(--birch-frost)}
+.say h3{padding:22px 24px 0;font-size:1.0625rem;font-family:var(--text);font-weight:600;letter-spacing:0;color:var(--alpine-slate)}
+.say div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:16px 24px 24px}
+.say .ico{width:22px;height:22px;margin-top:3px}
+.say .do p{font:600 1.3125rem/1.35 var(--display);font-stretch:90%}
+.say .dont{background:var(--birch-frost);padding-block:18px}
+.say .dont p{color:var(--alpine-slate)}
+@media(min-width:720px){.says{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.says{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.words{display:grid;gap:40px;margin-top:56px}
+.words p{margin-top:10px;font-size:1.1875rem;max-width:44ch}
+@media(min-width:800px){.words{grid-template-columns:1fr 1fr;gap:72px}}
+
+/* pictures */
+.pics{display:grid;gap:48px;margin-top:44px}
+.pics .rules{align-self:start}
+.pics .rules strong{display:block}
+.credit{padding:clamp(24px,3vw,40px);background:var(--hokkaido-night);border-radius:6px;align-self:start}
+.credit pre{margin:20px 0 24px;font:500 1.0625rem/1.7 var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:960px){.pics{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:80px}}
+
+/* in use */
+.uses{display:grid;gap:36px 24px;margin-top:48px}
+.uses figcaption{padding-top:12px;color:var(--alpine-slate)}
+.mock{border-radius:6px;overflow:hidden;border:1px solid var(--birch-frost);background:var(--powder-white)}
+.m-film{display:grid;place-items:center;align-content:center;gap:clamp(6px,1.4vw,16px);aspect-ratio:16/9;background:var(--hokkaido-night);border-color:var(--hokkaido-night);color:var(--powder-white);text-align:center;padding:16px}
+.m-film img{width:27%}
+.m-film b{font:700 clamp(1.125rem,2.6vw,2.125rem)/1.1 var(--display);font-stretch:85%}
+.m-film span{font-size:clamp(.8125rem,1.2vw,1rem);color:var(--spray-cyan)}
+.m-post{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;padding:clamp(24px,3vw,36px);background:var(--morning-snow)}
+.m-post b{position:relative;font:800 clamp(2.25rem,9.5vw,3.25rem)/.94 var(--display);font-stretch:75%;letter-spacing:-.012em;text-transform:uppercase;text-wrap:balance}
+.m-post svg{position:absolute;inset:auto 0 0 0;width:100%;height:48%;max-width:none}
+.m-post svg path{fill:none;stroke:var(--birch-frost);stroke-width:13;stroke-linecap:round}
+.m-post span{position:relative;font-weight:600}
+.m-prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:28px 24px}
+.m-prof .av{width:92px;height:92px;border-radius:50%;border:1px solid var(--birch-frost)}
+.m-prof b{display:block;font-size:1.125rem}
+.m-prof p{line-height:1.45;font-size:1rem}
+.m-head{display:flex;align-items:center;gap:10px;padding:18px 20px;font:700 1.25rem/1 var(--display);font-stretch:85%}
+.m-head img{width:56px}
+.m-stick{display:grid;place-items:center;padding:36px;background:var(--glacier-bluebird);border-color:var(--glacier-bluebird)}
+.m-stick img{width:min(100%,210px)}
+@media(min-width:900px){
+  .uses{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .u1{grid-column:span 8}.u2{grid-column:span 4}.u3{grid-column:span 5}.u4{grid-column:span 4}.u5{grid-column:span 3}
+  .u1 .mock{height:calc(100% - 40px);width:100%;aspect-ratio:auto}
+  .m-post b{font-size:clamp(2rem,3.5vw,3.125rem)}
+  .u3 .mock,.u4 .mock,.u5 .mock{min-height:220px}
+  .m-head{align-content:center}
+}
+
+/* files */
+.files li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 20px;align-items:center;padding-block:18px;border-top:1px solid var(--birch-frost)}
+.files{margin-top:40px}
+.files .th{display:grid;place-items:center;width:64px;height:64px;border-radius:4px;border:1px solid var(--birch-frost);overflow:hidden}
+.files .th.night{background:var(--hokkaido-night)}
+.files strong{display:block}
+.files a{grid-column:2;font-weight:600;padding-block:8px;justify-self:start}
+@media(min-width:760px){.files li{grid-template-columns:64px minmax(0,1fr) auto}.files a{grid-column:auto}}
+.files-foot{margin-top:28px}
+
+footer{background:var(--obsidian-peak)!important}
+footer .wrap{display:grid;gap:48px;padding-block:clamp(64px,9vw,120px) 40px}
+footer .last{max-width:15ch;font:700 clamp(2.5rem,7vw,5.5rem)/.98 var(--display);font-stretch:80%;letter-spacing:-.02em;text-wrap:balance}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer .row img{width:76px;margin-left:-6px}
+footer .row a{font-weight:600;padding-block:10px}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:40;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:13px 20px;border-radius:4px;background:var(--obsidian-peak);color:var(--powder-white);border:1px solid var(--alpine-slate);font-weight:600;transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast i{width:22px;height:22px;flex:none;border-radius:3px;border:1px solid var(--birch-frost)}
+.toast i[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html"><img src="./assets/love-of-powder-mark-dark.png" width="44" height="44" alt=""><span>Love of Powder</span></a>
+    <nav aria-label="Brand guide sections">
+      <a href="#story">Story</a><a href="#mark">Mark</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#pictures">Pictures</a><a href="#files">Files</a>
+    </nav>
+    <a class="back" href="./index.html">Back to Love of Powder</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="title"><span>Love of</span><span>Powder</span><span class="kind">Brand guide</span></h1>
+      <p class="lede">How our name, mark, colours and words work together, so every post, film and page feels like it came from the same mountain.</p>
+    </div>
+    <img class="hero-mark" src="./assets/love-of-powder-mark-dark.png" width="512" height="512" alt="The Love of Powder mark: two black snow-capped peaks above a pair of carved ski tracks">
+  </div>
+  <div class="runs" aria-hidden="true">
+    <svg viewBox="0 0 1440 290" preserveAspectRatio="none">
+      <path class="track" pathLength="1" d="M1460 20C1200 10 950 40 950 96C950 150 1110 132 1110 180C1110 228 760 204 560 220C400 233 290 256 246 300"/>
+      <path class="track" pathLength="1" d="M1460 60C1260 52 1036 62 1036 96C1036 124 1196 122 1196 180C1196 256 800 242 620 256C480 267 386 284 354 312"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section dark story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="story-text">
+      <h2 class="sr" id="story-h">Our story</h2>
+      <p class="open"><span>Born from a love of skiing.</span> <span>Connected by a love of powder.</span></p>
+      <p>Love of Powder began in 2018 with a simple idea: share the extraordinary feeling of powder snow and celebrate the people, places and experiences that make skiing and snowboarding so addictive.</p>
+      <p>Founded by Marlene Kelly, an avid skier with more than 50 resorts around the world behind her, Love of Powder grew from a small Instagram community into an international gathering place for people who share a passion for the mountains.</p>
+      <p>From the beginning, the vision has been about more than spectacular skiing footage. It's about recognising the talent, creativity and adventures of the people behind it, giving creators a wider audience and celebrating the global snow community.</p>
+      <p>That vision has since expanded to include original mountain storytelling and video content, with Blaize Kelly bringing his own passion for powder skiing and experiences in Japan to the Love of Powder platform.</p>
+      <p>Today, Love of Powder is evolving into an independent global brand celebrating powder culture in all its forms.</p>
+      <p>From deep mountain lines and unforgettable destinations to the people who live for their next snowfall, we're here to share the moments that remind us why we love it.</p>
+      <p class="close">Wherever there's powder, there's a story worth sharing.</p>
+      <p class="close">Welcome to Love of Powder.</p>
+    </div>
+    <div class="side">
+    <img src="./assets/love-of-powder-mark-light.png" width="300" height="300" alt="">
+    <dl class="facts">
+      <div><dt>Founded</dt><dd>2018, by Marlene Kelly</dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/loveofpowder/">@loveofpowder</a></dd></div>
+      <div><dt>In our own words</dt><dd>Snow obsessed content curators, genuine enthusiasts bringing powder to the people</dd></div>
+      <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/loveofpowder">Love Of Powder</a></dd></div>
+      <div><dt>Original films</dt><dd>Blaize Kelly, <a href="https://www.youtube.com/@BlaizeKelly">@BlaizeKelly</a> on YouTube</dd></div>
+    </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mark" aria-labelledby="mark-h">
+  <div class="wrap">
+    <div class="origins">
+      <div>
+        <h3>What was already ours</h3>
+        <ul>
+          <li>The black and white mark on Instagram</li>
+          <li>The Facebook badge, with its bluebird sky and snowflake</li>
+          <li>The story, the bio and the way we talk about people first</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What this guide adds</h3>
+        <ul>
+          <li>Named colours, with the blues drawn from the badge</li>
+          <li>Two typefaces for the website and everything after it</li>
+          <li>Clear rules, so other people can help without guessing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h2 id="mark-h">Two peaks, two tracks</h2>
+      <p class="lede">A tall peak and a smaller one, both snow-capped, with a pair of carved turns running out below. The mountain and the people who ski it, in one shape.</p>
+    </div>
+
+    <div class="family">
+      <figure class="lead">
+        <div class="plate night"><img src="./assets/love-of-powder-logo.png" width="340" height="340" alt="White circular crest with the black peaks and tracks inside"></div>
+        <figcaption><h3>The crest</h3><p>Our official mark, straight from Instagram. Use it for profile pictures, stickers and anywhere it sits on a dark or blue background. This is the first choice whenever people need to recognise us quickly.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="plate"><img src="./assets/love-of-powder-mark-dark.png" width="190" height="190" alt="Dark ink emblem on white"></div>
+        <figcaption><h3>Dark emblem</h3><p>The same drawing with no circle. For white and snow backgrounds, including the website header.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="plate night"><img src="./assets/love-of-powder-mark-light.png" width="190" height="190" alt="White emblem on Deep Hokkaido Night"></div>
+        <figcaption><h3>Light emblem</h3><p>White ink for night, obsidian and film. The snowcaps let the background show through.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="plate"><img src="./assets/love-of-powder-heritage-badge.jpg" width="200" height="200" alt="Heritage badge: white peaks under a blue sky, with Love of Powder on two black blocks and a snowflake for the O"></div>
+        <figcaption><h3>Heritage badge</h3><p>The Facebook original. Keep it for anniversaries, throwbacks and special runs. White backgrounds only.</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="sub">
+      <h3>Try it before you post it</h3>
+      <p class="lede">Pick a mark, a background and a size. The guide will tell you whether it works.</p>
+      <div class="tester" id="tester">
+        <div class="stage" id="stage"><img id="stage-img" src="./assets/love-of-powder-logo.png" alt="Selected mark on the selected background"></div>
+        <div class="controls">
+          <fieldset><legend>Mark</legend><div class="picks" id="arts">
+            <label class="pick"><input type="radio" name="art" value="crest" checked><span>Crest</span></label>
+            <label class="pick"><input type="radio" name="art" value="dark"><span>Dark emblem</span></label>
+            <label class="pick"><input type="radio" name="art" value="light"><span>Light emblem</span></label>
+            <label class="pick"><input type="radio" name="art" value="badge"><span>Heritage badge</span></label>
+          </div></fieldset>
+          <fieldset><legend>Background: <span id="bg-name">Deep Hokkaido Night</span></legend><div class="chips" id="chips"></div></fieldset>
+          <div>
+            <div class="range-head"><label for="size">Size</label><output id="size-out" for="size">200px</output></div>
+            <input type="range" id="size" min="16" max="280" value="200">
+          </div>
+          <div class="verdict" id="verdict" role="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Give it room to breathe</h3>
+      <p class="lede">X is the height of the snow on the tall peak, about a quarter of the width of the mark. Keep at least one X clear on every side.</p>
+      <div class="clear">
+        <svg viewBox="-90 -65 1070 617" role="img" aria-label="Clearspace diagram: one X of empty space around all four sides of the mark">
+          <rect x="-67.5" y="-42.5" width="633" height="571" fill="none" stroke="#1496D4" stroke-width="3" stroke-dasharray="12 9"/>
+          <g fill="#E2EEF7"><rect x="-67.5" y="190.25" width="105.5" height="105.5"/><rect x="460" y="190.25" width="105.5" height="105.5"/><rect x="196.25" y="-42.5" width="105.5" height="105.5"/><rect x="196.25" y="423" width="105.5" height="105.5"/></g>
+          <g fill="#0B1017" font-family="Saira, Arial Narrow, sans-serif" font-weight="700" font-size="46" text-anchor="middle"><text x="-14.75" y="259">X</text><text x="512.75" y="259">X</text><text x="249" y="26">X</text><text x="249" y="492">X</text></g>
+          <rect x="38" y="63" width="422" height="360" fill="none" stroke="#5CC8F2" stroke-width="2"/>
+          <image href="./assets/love-of-powder-mark-dark.png" x="0" y="0" width="512" height="512"/>
+          <g stroke="#1496D4" stroke-width="4"><path d="M70 101h50M70 200h50M95 101v99" fill="none"/></g>
+          <g id="neighbour" transform="translate(620 0)">
+            <rect id="n-box" x="0" y="193" width="230" height="100" fill="#0B1017" stroke="#0B1017" stroke-width="4"/>
+            <text id="n-text" x="115" y="261" text-anchor="middle" fill="#FFFFFF" font-family="Saira, Arial Narrow, sans-serif" font-weight="700" font-size="50">Partner</text>
+          </g>
+        </svg>
+        <div>
+          <div class="range-head"><label for="dist">Move the neighbour</label><output id="dist-out" for="dist">1.5 X</output></div>
+          <input type="range" id="dist" min="0" max="2.6" step="0.1" value="1.5">
+          <p class="status" id="dist-status" role="status"></p>
+          <ul class="rules">
+            <li>The crest carries its own white space. Leave a further eighth of its width around the circle.</li>
+            <li>When we sit beside a partner, match the logos by eye for weight and keep one X between them.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Smallest sizes</h3>
+      <p class="lede">Shown here at actual size. Any smaller and the snowcaps close up.</p>
+      <ul class="minis">
+        <li><div class="box"><img src="./assets/love-of-powder-mark-dark.png" width="32" height="32" alt=""></div><span>Emblem<br><strong>32px, or 10mm in print</strong></span></li>
+        <li><div class="box onnight"><img src="./assets/love-of-powder-logo.png" width="40" height="40" alt=""></div><span>Crest<br><strong>40px, or 12mm in print</strong></span></li>
+        <li><div class="box"><img src="./assets/love-of-powder-heritage-badge.jpg" width="160" height="160" alt=""></div><span>Heritage badge<br><strong>160px, or 40mm in print</strong></span></li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <h3>Please don't</h3>
+      <ul class="misuse">
+        <li><div class="bad"><img src="./assets/love-of-powder-mark-dark.png" alt="" style="transform:scale(1.35,.68)"></div><p>Stretch or squash it</p></li>
+        <li><div class="bad"><img src="./assets/love-of-powder-mark-dark.png" alt="" style="transform:rotate(-24deg)"></div><p>Tilt it. The mountain sits level.</p></li>
+        <li><div class="bad" style="background:var(--birch-frost)"><img src="./assets/love-of-powder-mark-light.png" alt=""></div><p>Use white ink on pale snow</p></li>
+        <li><div class="bad" style="background:var(--hokkaido-night)"><img src="./assets/love-of-powder-heritage-badge.jpg" alt=""></div><p>Drop the badge's white box onto colour</p></li>
+        <li><div class="bad"><img src="./assets/love-of-powder-mark-dark.png" alt="" style="clip-path:inset(0 0 44% 0);transform:translateY(20%)"></div><p>Split the peaks from the tracks</p></li>
+        <li><div class="bad"><img src="./assets/love-of-powder-mark-dark.png" alt="" style="filter:drop-shadow(8px 10px 5px #475B70)"></div><p>Add shadows, glows or outlines</p></li>
+      </ul>
+      <p class="lede">The mark is black or white. It is never blue, never a gradient and never filled with a photo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section snow" id="colour" aria-labelledby="colour-h">
+  <div class="wrap">
+    <h2 id="colour-h">Dig a pit, find the palette</h2>
+    <p class="lede">Fresh snow on top, dark rock at the bottom, a thin band of bluebird in between. Each layer is as deep as its share of a typical page. Tap one to copy it.</p>
+    <div class="pit-grid">
+      <div class="pit" id="pit"></div>
+      <div class="probe"><div class="probe-in">
+        <div class="face" id="p-face"></div>
+        <h3 id="p-name"></h3>
+        <p id="p-role"></p>
+        <ul class="codes" id="p-codes"></ul>
+      </div></div>
+    </div>
+
+    <div class="sub">
+      <h3>Pairs that stay readable</h3>
+      <p class="lede">The number is the contrast ratio. Small text needs 4.5 or more. Large headlines and icons need 3.</p>
+      <div class="pairs">
+        <div class="pair" style="background:#FFFFFF;color:#0B1017"><b>Obsidian on white</b>19.1 to 1. Headlines and text.</div>
+        <div class="pair" style="background:#F3F7FB;color:#475B70"><b>Slate on snow</b>6.5 to 1. Supporting text.</div>
+        <div class="pair" style="background:#1496D4;color:#0B1017"><b>Obsidian on bluebird</b>5.8 to 1. Buttons and badges.</div>
+        <div class="pair" style="background:#0D1E31;color:#FFFFFF"><b>White on night</b>16.8 to 1. Film and story sections.</div>
+        <div class="pair" style="background:#0D1E31;color:#5CC8F2"><b>Cyan on night</b>8.8 to 1. Highlights after dark.</div>
+        <div class="pair big" style="background:#FFFFFF;color:#0B1017"><b style="color:#1496D4">Bluebird on white</b>3.3 to 1. Large type and icons only, never paragraphs.</div>
+      </div>
+      <p class="lede">Leave out orange, terracotta, apricot, cream and neon green. A real sunrise in a photo is welcome. A warm filter over the snow isn't.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="type" aria-labelledby="type-h">
+  <div class="wrap">
+    <h2 id="type-h">Built like the badge, easy to read</h2>
+    <p class="lede">The lettering on our Facebook badge is tall, bold and squared at the corners. Saira carries that shape into headlines. Hanken Grotesk keeps everything else calm.</p>
+    <div class="faces">
+      <div class="face-d">
+        <p class="big" aria-hidden="true">Pow</p>
+        <h3>Saira</h3>
+        <p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</p>
+        <p class="muted">Headlines and section titles. Condensed, bold, and never used for paragraphs. Capitals are for five words or fewer.</p>
+      </div>
+      <div>
+        <p class="big t" aria-hidden="true">Snow</p>
+        <h3>Hanken Grotesk</h3>
+        <p class="glyphs">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</p>
+        <p class="muted">Stories, captions, buttons and small print. Both typefaces are free on Google Fonts and open licensed.</p>
+      </div>
+    </div>
+
+    <div class="typer" id="typer">
+      <div class="bar">
+        <div><label class="ctl-label" for="t-text" style="display:block">Your words</label><input type="text" id="t-text" maxlength="90" autocomplete="off" value="Bringing powder to the people"></div>
+        <fieldset><legend>Style</legend><div class="picks">
+          <label class="pick"><input type="radio" name="style" value="headline" checked><span>Headline</span></label>
+          <label class="pick"><input type="radio" name="style" value="title"><span>Title</span></label>
+          <label class="pick"><input type="radio" name="style" value="body"><span>Body</span></label>
+        </div></fieldset>
+        <div><div class="range-head"><label for="t-size">Size</label><output id="t-out" for="t-size"></output></div><input type="range" id="t-size" min="40" max="140" value="96"></div>
+      </div>
+      <div class="sample"><p id="t-sample"></p></div>
+      <div class="spec"><span id="t-spec"></span><button class="btn" type="button" id="t-copy">Copy as CSS</button></div>
+    </div>
+
+    <div class="scale">
+      <table>
+        <thead><tr><th scope="col">Style</th><th scope="col">Typeface</th><th scope="col">Phone</th><th scope="col">Desktop</th><th scope="col">Line height</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Headline</th><td>Saira ExtraBold, 75% width, capitals</td><td data-l="Phone">44 to 88px</td><td data-l="Desktop">96 to 200px</td><td data-l="Line height">0.82 to 0.95</td></tr>
+          <tr><th scope="row">Title</th><td>Saira Bold, 85% width, sentence case</td><td data-l="Phone">36px</td><td data-l="Desktop">56 to 68px</td><td data-l="Line height">1.02 to 1.1</td></tr>
+          <tr><th scope="row">Small title</th><td>Saira Bold, 87% width, sentence case</td><td data-l="Phone">22px</td><td data-l="Desktop">28px</td><td data-l="Line height">1.15</td></tr>
+          <tr><th scope="row">Body</th><td>Hanken Grotesk Regular</td><td data-l="Phone">17px</td><td data-l="Desktop">17 to 19px</td><td data-l="Line height">1.6</td></tr>
+          <tr><th scope="row">Label and button</th><td>Hanken Grotesk SemiBold, sentence case</td><td data-l="Phone">15 to 17px</td><td data-l="Desktop">15 to 17px</td><td data-l="Line height">1.2 to 1.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section snow" id="voice" aria-labelledby="voice-h">
+  <div class="wrap">
+    <h2 id="voice-h">Talk like you're on the chairlift</h2>
+    <p class="lede">Friendly, specific and a little bit obsessed. Write to the person sitting next to you, whether they've skied fifty resorts or are about to see their first.</p>
+    <div class="traits">
+      <div><h3>Snow obsessed</h3><p>Say what the snow was actually like. Light, wind-packed, knee deep, gone by lunch.</p><q>The extraordinary feeling of powder snow</q></div>
+      <div><h3>Genuine</h3><p>Real days, real people, honest conditions. If something is paid for, say so up front.</p><q>Genuine enthusiasts bringing powder to the people</q></div>
+      <div><h3>People first</h3><p>Name the skier, the rider and the person holding the camera. The credit is part of the story.</p><q>Recognising the talent, creativity and adventures of the people behind it</q></div>
+      <div><h3>Open to everyone</h3><p>Skiers and snowboarders, every level, every country. Explain local words and skip the in-jokes.</p><q>An international gathering place for people who share a passion for the mountains</q></div>
+    </div>
+
+    <div class="says" id="says"></div>
+
+    <div class="words">
+      <div><h3>Words we reach for</h3><p>Powder, snow, people, places, stories, community, skiers and snowboarders, first tracks, deep, the next snowfall.</p></div>
+      <div><h3>Words we leave behind</h3><p class="muted">Conquer, crush, insane, epic, secret spot, bucket list, must-see, for real skiers only.</p></div>
+    </div>
+    <p class="lede">Write our name as Love of Powder in a sentence, @loveofpowder on social and loveofpowder.com for the site. Please don't shorten it to initials.</p>
+  </div>
+</section>
+
+<section class="section" id="pictures" aria-labelledby="pictures-h">
+  <div class="wrap">
+    <h2 id="pictures-h">Show the snow and the person in it</h2>
+    <div class="pics">
+      <ul class="rules">
+        <li><strong>Lead with a feeling.</strong><span class="muted">Spray hanging in the air, a face at the end of a run, one line on an empty slope.</span></li>
+        <li><strong>Keep whites white.</strong><span class="muted">Snow should look cold and clean. Hold detail in the bright areas and keep shadows blue rather than grey.</span></li>
+        <li><strong>Leave some sky.</strong><span class="muted">Room around the subject gives scale, and somewhere calm for a headline.</span></li>
+        <li><strong>Show the range.</strong><span class="muted">Skiers and snowboarders, first turns and steep lines, Hokkaido and home hills.</span></li>
+        <li><strong>Don't sell risk.</strong><span class="muted">Beyond the ropes, skip the dare. Point people to the local avalanche forecast.</span></li>
+        <li><strong>Leave the frame alone.</strong><span class="muted">Don't put a logo over someone else's shot, crop out their name or cover the skier with text.</span></li>
+      </ul>
+      <div class="credit dark">
+        <h3>Credit everyone, every time</h3>
+        <p class="muted" style="margin-top:10px">Ask the creator first and keep their yes. Then put the credit in the caption, not in the comments.</p>
+        <pre id="credit-text">Skier or rider: @name
+Filmed by: @name
+Where: place, country
+Shared with permission</pre>
+        <button class="btn" type="button" id="credit-copy">Copy the credit lines</button>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h2>Out in the world</h2>
+      <p class="lede">Examples to work from, using the real files.</p>
+      <div class="uses">
+        <figure class="u1"><div class="mock m-film"><img src="./assets/love-of-powder-mark-light.png" alt=""><b>Filmed by Blaize Kelly</b><span>@BlaizeKelly on YouTube</span></div><figcaption>Film end card. The filmmaker gets top billing.</figcaption></figure>
+        <figure class="u2"><div class="mock m-post"><svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><path d="M420 24C250 20 170 60 206 104S320 150 210 190S90 220 70 260"/><path d="M420 58C300 50 226 74 248 104S372 166 262 210S140 240 124 268"/></svg><b>There's a story worth sharing</b><span>@loveofpowder</span></div><figcaption>Quote post, with the twin track behind.</figcaption></figure>
+        <figure class="u3"><div class="mock m-prof"><img class="av" src="./assets/love-of-powder-logo.png" width="92" height="92" alt=""><div><b>Love Of Powder Official</b><p>Snow obsessed content curators, genuine enthusiasts bringing powder to the people</p></div></div><figcaption>Social profile. Always the crest.</figcaption></figure>
+        <figure class="u4"><div class="mock m-head"><img src="./assets/love-of-powder-mark-dark.png" width="56" height="56" alt="">Love of Powder</div><figcaption>Website header, with the name set in Saira.</figcaption></figure>
+        <figure class="u5"><div class="mock m-stick"><img src="./assets/love-of-powder-logo.png" width="210" height="210" alt=""></div><figcaption>Sticker or patch.</figcaption></figure>
+      </div>
+      <p class="lede">The twin track is our only pattern. Use it once per layout, in Birch Frost on white or snow, keep it outside the mark's clear space, and never use it in place of the mark.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section snow" id="files" aria-labelledby="files-h">
+  <div class="wrap">
+    <h2 id="files-h">Take the real files</h2>
+    <p class="lede">Please use these rather than a screenshot or a redraw. For anything printed large, ask us for artwork first. These files are made for screens.</p>
+    <ul class="files">
+      <li><div class="th night"><img src="./assets/love-of-powder-logo.png" width="52" height="52" alt=""></div><div><strong>Crest</strong><span class="muted">PNG, 512 by 512, clear outside the circle</span></div><a href="./assets/love-of-powder-logo.png" download>Download crest</a></li>
+      <li><div class="th" style="background:#FFFFFF"><img src="./assets/love-of-powder-mark-dark.png" width="52" height="52" alt=""></div><div><strong>Dark emblem</strong><span class="muted">PNG, 512 by 512, transparent</span></div><a href="./assets/love-of-powder-mark-dark.png" download>Download dark emblem</a></li>
+      <li><div class="th night"><img src="./assets/love-of-powder-mark-light.png" width="52" height="52" alt=""></div><div><strong>Light emblem</strong><span class="muted">PNG, 512 by 512, transparent</span></div><a href="./assets/love-of-powder-mark-light.png" download>Download light emblem</a></li>
+      <li><div class="th" style="background:#FFFFFF"><img src="./assets/love-of-powder-heritage-badge.jpg" width="64" height="64" alt=""></div><div><strong>Heritage badge</strong><span class="muted">JPG, 720 by 720, white background</span></div><a href="./assets/love-of-powder-heritage-badge.jpg" download>Download heritage badge</a></li>
+    </ul>
+    <button class="btn files-foot" type="button" id="css-copy">Copy all colours as CSS</button>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <p class="last">Wherever there's powder, there's a story worth sharing.</p>
+    <div class="row">
+      <img src="./assets/love-of-powder-mark-light.png" width="76" height="76" alt="Love of Powder">
+      <div class="links">
+        <a href="./index.html">Back to Love of Powder</a>
+        <a href="https://www.instagram.com/loveofpowder/">Instagram</a>
+        <a href="https://www.facebook.com/loveofpowder">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"><i id="toast-chip" hidden></i><span id="toast-text"></span></div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+
+  /* One palette table drives the snow pit, the logo tester and the CSS export. */
+  var PALETTE=[
+    {name:"Fresh Powder White",hex:"#FFFFFF",v:"--powder-white",share:38,on:"#0B1017",role:"The snow everything sits on. Most of any page should be this. When in doubt, leave it empty."},
+    {name:"Cold Morning Snow",hex:"#F3F7FB",v:"--morning-snow",share:15,on:"#0B1017",role:"A soft lift for cards and alternate sections. It gives shape to a page without adding a colour."},
+    {name:"Birch Frost",hex:"#E2EEF7",v:"--birch-frost",share:6,on:"#0B1017",role:"Hairlines, borders and the twin track pattern. Also works as quiet text on night backgrounds."},
+    {name:"Powder Spray Cyan",hex:"#5CC8F2",v:"--spray-cyan",share:4,on:"#0B1017",role:"The bright highlight after dark. Links and small accents on night or obsidian. Too pale for text on white."},
+    {name:"Glacier Bluebird",hex:"#1496D4",v:"--glacier-bluebird",share:6,on:"#0B1017",role:"The bluebird sky from the Facebook badge. One accent per view: a button, an underline, an icon. Put obsidian text on it."},
+    {name:"Alpine Slate",hex:"#475B70",v:"--alpine-slate",share:7,on:"#FFFFFF",role:"Calm supporting text on white and snow. Not for text on dark backgrounds, where it disappears."},
+    {name:"Deep Hokkaido Night",hex:"#0D1E31",v:"--hokkaido-night",share:11,on:"#FFFFFF",role:"Night skiing, films and big story moments. One or two sections per page, with plenty of white around them."},
+    {name:"Obsidian Peak",hex:"#0B1017",v:"--obsidian-peak",share:13,on:"#FFFFFF",role:"Our ink. Headlines, body text and buttons, matched by eye to the black of the mark."}
+  ];
+  var A="./assets/love-of-powder-";
+  var ARTS={
+    crest:{label:"The crest",src:A+"logo.png",ink:"#FFFFFF",min:40},
+    dark:{label:"The dark emblem",src:A+"mark-dark.png",ink:"#0B1017",min:32},
+    light:{label:"The light emblem",src:A+"mark-light.png",ink:"#FFFFFF",min:32},
+    badge:{label:"The heritage badge",src:A+"heritage-badge.jpg",min:160}
+  };
+
+  function rgb(hex){return [1,3,5].map(function(i){return parseInt(hex.slice(i,i+2),16)})}
+  function lum(hex){
+    var c=rgb(hex).map(function(n){n/=255;return n<=.04045?n/12.92:Math.pow((n+.055)/1.055,2.4)});
+    return .2126*c[0]+.7152*c[1]+.0722*c[2];
+  }
+  function contrast(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function icon(ok){
+    var s=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","ico "+(ok?"yes":"no"));s.setAttribute("aria-hidden","true");
+    p.setAttribute("d",ok?"M4 13l5.5 5.5L20 6":"M6 6l12 12M18 6L6 18");s.appendChild(p);return s;
+  }
+
+  /* copy */
+  var timer;
+  function toast(msg,hex){
+    $("toast-text").textContent=msg;
+    $("toast-chip").hidden=!hex; if(hex)$("toast-chip").style.background=hex;
+    $("toast").classList.add("on");clearTimeout(timer);
+    timer=setTimeout(function(){$("toast").classList.remove("on")},2200);
+  }
+  function fallback(text){
+    var back=document.activeElement,t=el("textarea");t.value=text;t.setAttribute("readonly","");
+    t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    t.remove();if(back&&back.focus)back.focus({preventScroll:true});return ok;
+  }
+  function copy(text,label,hex){
+    var done=function(ok){toast(ok?"Copied "+label:"Copy didn't work here. The value is "+text,hex)};
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(fallback(text))});
+    else done(fallback(text));
+  }
+
+  /* snow pit */
+  function probe(c){
+    $("p-face").style.background=c.hex;$("p-name").textContent=c.name;$("p-role").textContent=c.role;
+    var list=$("p-codes");list.textContent="";
+    [["hex",c.hex],["RGB","rgb("+rgb(c.hex).join(", ")+")"],["CSS variable","var("+c.v+")"]].forEach(function(row){
+      var li=el("li"),b=el("button");b.type="button";
+      b.appendChild(el("span","",row[1]));b.appendChild(el("span","","Copy "+row[0]));
+      b.addEventListener("click",function(){copy(row[1],row[1],c.hex)});li.appendChild(b);list.appendChild(li);
+    });
+  }
+  PALETTE.forEach(function(c,i){
+    var b=el("button","layer"+(i?"":" first")),n=el("span","num");
+    b.type="button";b.style.setProperty("--share",c.share);b.style.setProperty("--c",c.hex);b.style.setProperty("--on",c.on);
+    b.setAttribute("aria-label","Copy "+c.name+", "+c.hex+", about "+c.share+" percent of a page");
+    b.appendChild(el("b","",c.name));n.appendChild(el("span","",c.hex));n.appendChild(el("span","pc",c.share+"%"));b.appendChild(n);
+    b.addEventListener("click",function(){probe(c);copy(c.hex,c.hex,c.hex)});
+    $("pit").appendChild(b);
+  });
+  probe(PALETTE[4]);
+
+  /* logo tester */
+  var state={art:"crest",bg:PALETTE[6],size:200};
+  function judge(s){
+    var a=ARTS[s.art],white=s.bg.hex==="#FFFFFF";
+    if(s.art==="badge"&&!white)return [false,"White backgrounds only","The badge file has a white box around it, so it needs Fresh Powder White behind it."];
+    if(s.size<a.min)return [false,"Too small",a.label+" needs at least "+a.min+"px. Below that the detail fills in."];
+    if(s.art==="badge")return [true,"Good to go","Best kept for throwbacks and special editions. Use the crest or an emblem day to day."];
+    var r=contrast(a.ink,s.bg.hex),shown=r.toFixed(1)+" to 1";
+    if(r<3){
+      if(s.art==="crest")return [false,"The circle gets lost","The white edge is only "+shown+" here. Use the dark emblem instead."];
+      return [false,"Not enough contrast","This pair is "+shown+". Use "+(s.art==="dark"?"the light emblem or the crest":"the dark emblem")+" instead."];
+    }
+    if(s.art==="light"&&r<4.5&&s.size<64)return [false,"A little bigger, please","White on bluebird is "+shown+", so keep the light emblem at 64px or more."];
+    return [true,"Good to go",s.art==="crest"?"The circle stands clear of the background and the peaks stay crisp inside it.":"The ink and background are "+shown+", above the 3 to 1 minimum."];
+  }
+  function drawTester(){
+    var a=ARTS[state.art],v=judge(state),box=$("verdict"),d=el("div");
+    var img=$("stage-img");if(img.getAttribute("src")!==a.src)img.src=a.src;
+    img.alt=a.label+" on "+state.bg.name;img.style.width=state.size+"px";
+    $("stage").style.backgroundColor=state.bg.hex;$("bg-name").textContent=state.bg.name;$("size-out").textContent=state.size+"px";
+    box.dataset.ok=v[0];box.textContent="";box.appendChild(icon(v[0]));
+    d.appendChild(el("strong","",v[1]));d.appendChild(el("p","",v[2]));box.appendChild(d);
+  }
+  PALETTE.forEach(function(c){
+    var l=el("label","chip"),i=el("input"),s=el("span");
+    i.type="radio";i.name="bg";i.value=c.hex;i.checked=c===state.bg;i.setAttribute("aria-label",c.name);s.style.background=c.hex;
+    i.addEventListener("change",function(){state.bg=c;drawTester()});l.title=c.name;l.appendChild(i);l.appendChild(s);$("chips").appendChild(l);
+  });
+  $("arts").addEventListener("change",function(e){state.art=e.target.value;drawTester()});
+  $("size").addEventListener("input",function(e){state.size=+e.target.value;drawTester()});
+
+  /* clearspace */
+  function drawClear(){
+    var x=+$("dist").value,ok=x>=1;
+    $("dist-out").textContent=x.toFixed(1)+" X";
+    $("neighbour").setAttribute("transform","translate("+(460+x*105.5)+" 0)");
+    $("n-box").setAttribute("fill",ok?"#0B1017":"#FFFFFF");$("n-text").setAttribute("fill",ok?"#FFFFFF":"#0B1017");
+    $("n-box").setAttribute("stroke-dasharray",ok?"none":"12 9");
+    var msg=ok?"Plenty of room. The mark reads first.":"Too close. Move it out to at least one X.";
+    if($("dist-status").textContent!==msg)$("dist-status").textContent=msg;
+  }
+  $("dist").addEventListener("input",drawClear);
+
+  /* type preview */
+  var D='"Saira", "Arial Narrow", sans-serif',T='"Hanken Grotesk", system-ui, sans-serif';
+  var STYLES={
+    headline:{family:D,weight:800,stretch:"75%",lh:.92,ls:"-0.02em",tt:"uppercase",min:40,max:140,size:96,label:"Saira ExtraBold, 75% width"},
+    title:{family:D,weight:700,stretch:"85%",lh:1.06,ls:"-0.018em",tt:"none",min:24,max:72,size:52,label:"Saira Bold, 85% width"},
+    body:{family:T,weight:400,stretch:"100%",lh:1.6,ls:"0",tt:"none",min:16,max:28,size:19,label:"Hanken Grotesk Regular"}
+  };
+  var ts="headline";
+  function css(){var s=STYLES[ts];return "font-family: "+s.family+";\nfont-size: "+$("t-size").value+"px;\nfont-weight: "+s.weight+";\nfont-stretch: "+s.stretch+";\nline-height: "+s.lh+";\nletter-spacing: "+s.ls+";\ntext-transform: "+s.tt+";"}
+  function drawType(){
+    var s=STYLES[ts],p=$("t-sample"),px=$("t-size").value;
+    p.textContent=$("t-text").value.trim()||"Bringing powder to the people";
+    p.style.cssText="font-family:"+s.family+";font-size:min("+px+"px,"+(ts==="headline"?"19vw":"13vw")+");font-weight:"+s.weight+";font-stretch:"+s.stretch+";line-height:"+s.lh+";letter-spacing:"+s.ls+";text-transform:"+s.tt+";max-width:"+(ts==="body"?"60ch":"none");
+    $("t-out").textContent=px+"px";$("t-spec").textContent=s.label+", line height "+s.lh;
+  }
+  document.querySelectorAll("input[name=style]").forEach(function(r){r.addEventListener("change",function(){
+    ts=r.value;var s=STYLES[ts],z=$("t-size");z.min=s.min;z.max=s.max;z.value=s.size;drawType();
+  })});
+  $("t-text").addEventListener("input",drawType);$("t-size").addEventListener("input",drawType);
+  $("t-copy").addEventListener("click",function(){copy(css(),"the type style")});
+
+  /* voice cards */
+  [
+    ["Sharing a clip","Knee deep, no rush, grinning the whole way down. Skied by @name, filmed by @name.","INSANE!!! You won't BELIEVE this line."],
+    ["Welcoming someone new","First powder day? Expect to fall over. We all did.","If you can't handle it, stick to the groomers."],
+    ["Talking about a place","The snow here falls light and dry, and the village still feels like a village.","The secret spot locals don't want you to know about."],
+    ["When it isn't snowing","No new snow today. Here's a good one from last January to keep you going.","Best. Season. Ever."],
+    ["Working with a partner","This trip was hosted by our partner. The opinions and the tumbles are our own.","So stoked to team up with the world's number one brand!"],
+    ["Going beyond the ropes","Check the avalanche forecast, carry the kit and go with people who know how to use it.","No risk, no reward."]
+  ].forEach(function(r){
+    var c=el("article","say");c.appendChild(el("h3","",r[0]));
+    [[true,r[1],"do","We'd say: "],[false,r[2],"dont","We wouldn't say: "]].forEach(function(x){
+      var d=el("div",x[2]),p=el("p");p.appendChild(el("span","sr",x[3]));p.appendChild(document.createTextNode(x[1]));
+      d.appendChild(icon(x[0]));d.appendChild(p);c.appendChild(d);
+    });
+    $("says").appendChild(c);
+  });
+
+  $("credit-copy").addEventListener("click",function(){copy($("credit-text").textContent,"the credit lines")});
+  $("css-copy").addEventListener("click",function(){
+    copy(":root {\n"+PALETTE.map(function(c){return "  "+c.v+": "+c.hex+"; /* "+c.name+" */"}).join("\n")+"\n}","all eight colours");
+  });
+  drawTester();drawClear();drawType();
+})();
+</script>
+</body>
+</html>
