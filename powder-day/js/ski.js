@@ -1,0 +1,150 @@
+// How a skier moves on this mountain. Pure maths: hand it the height of the snow and it can ski a whole run in Node.
+// Facing downhill (+z), +x is the rider's left. steer runs from -1 to 1, and 1 turns towards +x.
+import { clamp, lerp } from "./land.js";
+import { RUNS, FINISH_Z, featureHeight, bounds, groomed } from "./course.js";
+
+const GRAV = 9.81;
+const BODY = 0.45;        // metres from the middle of the skier to where they touch a tree
+const SWING = 1.0;        // how far off the hill's own line a full turn takes you, in radians
+const SKI = 0.85;         // half a ski: the snow is read over the length of the skis, so ripples do not launch you
+const CELL = 8;
+const _f = { slide: 0 }, _w = { over: 0, back: 0 };
+
+export function createSkier({ groundAt, emit = () => {} }) {
+  // a: heading, v: speed along the snow, vh and vy: speed across the ground and upward while in the air
+  const k = {
+    run: "groomed", x: 0, y: 0, z: 0, a: 0, v: 0, vh: 0, vy: 0, lean: 0, slope: 0, deep: 0,
+    air: false, airT: 0, high: 0, slide: false, stun: 0, t: 0, top: 0, jumps: 0, y0: 0, done: false, stopped: false
+  };
+  let cells = new Map(), wallCool = 0, carry = 0;
+
+  // the snow and whatever has been shaped or bolted on top of it, read over the length of the skis
+  const H1 = (x, z) => groundAt(x, z) + featureHeight(x, z, _f);
+  function H(x, z, sx, sz) {
+    const mid = H1(x, z), steel = _f.slide;
+    if (steel) { _f.slide = 1; return mid; }
+    const h = (H1(x - sx * SKI, z - sz * SKI) + mid + H1(x + sx * SKI, z + sz * SKI)) / 3;
+    _f.slide = 0;
+    return h;
+  }
+  const lead = (z) => { const off = RUNS[k.run].off; return Math.atan((off(z + 3) - off(z - 3)) / 6); };
+
+  function obstacles(list) {
+    cells = new Map();
+    for (const o of list) {
+      const key = (Math.floor(o.x / CELL) + 512) * 1024 + Math.floor(o.z / CELL) + 512;
+      let c = cells.get(key); if (!c) cells.set(key, c = []);
+      c.push(o);
+    }
+  }
+
+  function begin(run, at) {
+    const s = at || RUNS[run].start;
+    Object.assign(k, { run, x: s.x, z: s.z, a: s.a, v: at && at.v !== undefined ? at.v : 2.5, vh: 0, vy: 0, lean: 0, air: false, airT: 0, high: 0, slide: false, stun: 0, t: 0, top: 0, jumps: 0, done: false, stopped: false });
+    const sx = Math.sin(k.a), sz = Math.cos(k.a);
+    k.y = H(k.x, k.z, sx, sz); k.y0 = k.y; wallCool = 0; carry = 0;
+    // already moving when you are set down: moving with the slope, not launched off it
+    k.slope = (H(k.x + sx * 0.7, k.z + sz * 0.7, sx, sz) - k.y) / 0.7;
+    k.vy = k.v * k.slope / Math.sqrt(1 + k.slope * k.slope);
+  }
+
+  function trees() {
+    const cx = Math.floor(k.x / CELL) + 512, cz = Math.floor(k.z / CELL) + 512;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const c = cells.get((cx + i) * 1024 + cz + j);
+      if (!c) continue;
+      for (const o of c) {
+        const dx = k.x - o.x, dz = k.z - o.z, rr = o.r + BODY, d2 = dx * dx + dz * dz;
+        if (d2 >= rr * rr) continue;
+        const d = Math.sqrt(d2) || 0.001, nx = dx / d, nz = dz / d, sx = Math.sin(k.a), sz = Math.cos(k.a);
+        k.x = o.x + nx * rr; k.z = o.z + nz * rr;
+        const into = -(sx * nx + sz * nz) * k.v;
+        if (into > 3.5 && k.stun <= 0) {
+          // straight into it: you stop, shake the snow off and set off again round the side you were nearest
+          k.v *= 0.18; k.stun = 0.9; k.a += (sx * nz - sz * nx > 0 ? 1 : -1) * 0.55;
+          emit("bump", { kind: o.kind || "tree" });
+        } else if (into > 0) k.v = Math.max(0, k.v - into * 0.5);
+      }
+    }
+  }
+
+  function sub(dt, steer, brake) {
+    if (k.stopped) return;
+    if (!k.done) k.t += dt;
+    if (wallCool > 0) wallCool -= dt;
+    if (k.stun > 0) { k.stun -= dt; steer = 0; }
+    if (k.done) { steer = 0; brake = true; }
+    const sx = Math.sin(k.a), sz = Math.cos(k.a);
+
+    if (k.air) {
+      k.airT += dt;
+      k.x += sx * k.vh * dt; k.z += sz * k.vh * dt;
+      k.y += k.vy * dt - 0.5 * GRAV * dt * dt; k.vy -= GRAV * dt;
+      bounds(k.run, k.x, k.z, _w); if (_w.over > 0) k.x += _w.back * _w.over;   // the nets catch you in the air as well
+      const h = H(k.x, k.z, sx, sz);
+      k.high = Math.max(0, k.y - h);
+      if (k.y <= h) {
+        const s = (H(k.x + sx * 0.7, k.z + sz * 0.7, sx, sz) - h) / 0.7, inv = 1 / Math.sqrt(1 + s * s);
+        const thump = (s * k.vh - k.vy) * inv;                 // how hard the snow comes up to meet you
+        k.v = Math.max(k.vh * 0.6, (k.vh + k.vy * s) * inv);
+        k.y = h; k.air = false; k.high = 0; k.vy = k.v * inv * s; k.slope = s;
+        if (k.airT > 0.35) { k.jumps++; emit("jump", { air: Math.round(k.airT * 10) / 10 }); }
+        if (thump > 12.5) { k.v *= 0.4; k.stun = 1.0; emit("bump", { kind: "fall" }); }
+        k.airT = 0;
+      }
+    } else {
+      const hill = lead(k.z);
+      const want = clamp(hill + steer * SWING, -1.35, 1.35);
+      const rate = k.slide ? 0 : clamp((want - k.a) * 3.4, -2.3, 2.3);
+      k.a += rate * dt;
+      k.lean += (clamp(rate / 2.3 * 0.8 + (k.a - hill) / SWING * 0.42, -1, 1) - k.lean) * Math.min(1, dt * 9);
+
+      const h0 = H(k.x, k.z, sx, sz); k.slide = _f.slide > 0;
+      const s = (H(k.x + sx * 0.7, k.z + sz * 0.7, sx, sz) - h0) / 0.7, inv = 1 / Math.sqrt(1 + s * s);
+      k.slope = s; k.deep = 1 - groomed(k.x, k.z);
+      const grip = k.slide ? 0.02 : lerp(0.034, 0.066, k.deep);
+      let acc = -GRAV * s * inv - grip * GRAV * inv - (0.0058 + 0.0024 * Math.abs(k.lean) + 0.0011 * k.deep) * k.v * k.v;
+      if (brake) acc -= 7;
+      if (k.stun > 0) acc -= 5;
+      else if (!brake && k.v < 3.2) acc += 1.8;               // a push with the poles
+      k.v = Math.max(0, k.v + acc * dt);
+      if (k.done && k.v < 0.5) { k.v = 0; k.stopped = true; return; }
+
+      const vh = k.v * inv, nx = k.x + sx * vh * dt, nz = k.z + sz * vh * dt, hn = H(nx, nz, sx, sz);
+      const follow = (hn - k.y) / dt;                           // how fast you would have to drop to stay on the snow
+      if (follow < k.vy - GRAV * dt - Math.max(0.3, k.v * 0.03) && k.v > 5) {
+        // the snow falls away faster than you can: you are in the air
+        k.air = true; k.airT = 0; k.vh = vh; k.slide = false;
+        k.y += k.vy * dt - 0.5 * GRAV * dt * dt; k.vy -= GRAV * dt;
+        k.high = Math.max(0, k.y - hn);
+      } else {
+        // a lip can only throw you as steeply as it is built: steel met side-on lifts you onto it, it does not fire you into the sky
+        const bare = (groundAt(k.x + sx * 0.7, k.z + sz * 0.7) - groundAt(k.x, k.z)) / 0.7;
+        k.vy = Math.min(follow, vh * (bare + 0.42)); k.y = hn;
+      }
+      k.x = nx; k.z = nz;
+      const px = k.x, pz = k.z;
+
+      bounds(k.run, k.x, k.z, _w);
+      if (_w.over > 0) {
+        k.x += _w.back * _w.over;
+        const into = -Math.sin(k.a) * k.v * _w.back;            // how fast you were heading out of bounds
+        if (into > 0) {
+          k.a = hill + _w.back * Math.min(0.4, Math.abs(k.a - hill) * 0.5 + 0.08);
+          if (into > 3 && wallCool <= 0) { k.v *= 0.72; wallCool = 1; emit("bump", { kind: "fence" }); } else k.v *= 1 - 0.5 * dt;
+        }
+      }
+      if (k.high < 1.5) trees();
+      if (!k.air && (k.x !== px || k.z !== pz)) k.y = H(k.x, k.z, sx, sz);   // pushed aside by a fence or a tree: stay on the snow
+    }
+    if (k.v > k.top) k.top = k.v;
+    if (!k.done && k.z >= FINISH_Z) k.done = true;
+  }
+
+  // dt can be any length: the motion is worked out in small even steps
+  function step(dt, steer, brake) {
+    carry += Math.min(dt, 0.1);
+    while (carry >= 1 / 120) { carry -= 1 / 120; sub(1 / 120, steer, brake); }
+  }
+  return { k, begin, step, obstacles };
+}

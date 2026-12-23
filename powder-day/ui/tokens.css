@@ -1,0 +1,130 @@
+/*
+  Love of Powder: Powder Day interface tokens.
+  BRAND-GUIDELINES.md wins over anything in this file.
+
+  The idea behind the interface: everything on screen is a thing you would find at a ski hill.
+  A lift ticket, a trail sign, a stamp card, a noticeboard, a window sill with glasses on it.
+  Not floating glass panels. Paper, enamel signs, ink and snow.
+
+  Fonts load from the same Google Fonts address the brand guide already uses:
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@75..100,500..800&display=swap" rel="stylesheet">
+*/
+:root {
+  /* The eight brand colours, plus the one green that is allowed only on the green trail symbol. */
+  --powder-white: #FFFFFF;
+  --morning-snow: #F3F7FB;
+  --birch-frost: #E2EEF7;
+  --spray-cyan: #5CC8F2;        /* on dark backgrounds only */
+  --glacier-bluebird: #1496D4;  /* the one accent */
+  --alpine-slate: #475B70;
+  --hokkaido-night: #0D1E31;
+  --obsidian-peak: #0B1017;
+  --green-cruiser: #1F8A57;     /* green trail symbol only */
+
+  /* Working shades, all made from the colours above. No warm colours anywhere. */
+  --night-92: rgb(13 30 49 / 0.92);
+  --night-72: rgb(13 30 49 / 0.72);
+  --night-40: rgb(13 30 49 / 0.4);
+  --obsidian-60: rgb(11 16 23 / 0.6);
+  --snow-90: rgb(243 247 251 / 0.9);
+  --white-14: rgb(255 255 255 / 0.14);
+  --white-28: rgb(255 255 255 / 0.28);
+  --frost-line: #C9DCEA;        /* a hairline that shows on white: birch frost, a step darker */
+  --ink: #12365A;               /* stamp ink: hokkaido night lifted towards bluebird, 11.6 to 1 on white */
+  --ink-faint: rgb(18 54 90 / 0.16);
+
+  /* Type. Saira for headlines and titles, Hanken Grotesk for everything else. No third typeface. */
+  --display: "Saira", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, system-ui, sans-serif;
+  --text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --step-headline: clamp(2.75rem, 0.6rem + 9.5vw, 10rem);       /* 44px on a phone up to 160px */
+  --step-title: clamp(2.25rem, 1.75rem + 2.2vw, 4rem);          /* 36px to 64px */
+  --step-small-title: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem); /* 22px to 28px */
+  --step-body: clamp(1.0625rem, 1.02rem + 0.18vw, 1.1875rem);   /* 17px to 19px */
+  --step-label: clamp(0.9375rem, 0.9rem + 0.16vw, 1.0625rem);   /* 15px to 17px */
+  --step-fine: 0.875rem;                                        /* 14px, captions only, never below */
+
+  /* Space, on a 4px grid. */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --edge: clamp(0.75rem, 0.4rem + 1.6vw, 2rem);                 /* gap between the screen edge and anything on it */
+  --target: 2.75rem;                                            /* 44px, the smallest thing anyone has to press */
+  --measure: 60ch;
+
+  /* Corners. The mark is hard angles and clean cuts, so corners stay tight. Signs are 3px, paper is 2px. */
+  --r-paper: 2px;
+  --r-sign: 3px;
+  --r-soft: 8px;
+
+  /* Cold shadows only. */
+  --lift-1: 0 1px 2px rgb(11 16 23 / 0.16), 0 6px 18px rgb(13 30 49 / 0.16);
+  --lift-2: 0 2px 4px rgb(11 16 23 / 0.2), 0 18px 44px rgb(13 30 49 / 0.28);
+
+  /* Motion. Short, ease out, no bounce on ordinary actions. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-press: 120ms;
+  --t-quick: 160ms;
+  --t-move: 220ms;
+  --t-scene: 420ms;
+
+  /* The focus ring. Obsidian on light surfaces, cyan on dark. */
+  --focus: var(--obsidian-peak);
+}
+
+.lop-on-dark { --focus: var(--spray-cyan); color: var(--powder-white); }
+.lop-on-light { --focus: var(--obsidian-peak); color: var(--obsidian-peak); }
+
+/* ---------- type ---------- */
+.lop-headline { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75; text-transform: uppercase; font-size: var(--step-headline); line-height: 0.88; letter-spacing: 0; margin: 0; }
+.lop-title { font-family: var(--display); font-weight: 700; font-stretch: 85%; font-variation-settings: "wdth" 85; font-size: var(--step-title); line-height: 1.05; margin: 0; }
+.lop-small-title { font-family: var(--display); font-weight: 700; font-stretch: 87%; font-variation-settings: "wdth" 87; font-size: var(--step-small-title); line-height: 1.15; margin: 0; }
+.lop-body { font-family: var(--text); font-weight: 400; font-size: var(--step-body); line-height: 1.6; max-width: var(--measure); margin: 0; }
+.lop-label { font-family: var(--text); font-weight: 600; font-size: var(--step-label); line-height: 1.3; }
+.lop-fine { font-family: var(--text); font-weight: 400; font-size: var(--step-fine); line-height: 1.45; }
+.lop-num { font-family: var(--text); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+/* Sign lettering: Saira, used for a word or two on a sign or a ticket. Never for a paragraph. */
+.lop-sign { font-family: var(--display); font-weight: 700; font-stretch: 80%; font-variation-settings: "wdth" 80; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; }
+
+/* ---------- things you press ---------- */
+.lop-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: var(--target); min-width: var(--target); padding: 0 var(--s-5);
+  font-family: var(--text); font-weight: 600; font-size: var(--step-label); line-height: 1.2;
+  color: var(--obsidian-peak); background: var(--glacier-bluebird);   /* blue buttons carry obsidian text: 5.8 to 1 */
+  border: 0; border-radius: var(--r-sign); cursor: pointer; text-decoration: none;
+  transition: transform var(--t-press) var(--ease), background-color var(--t-quick) var(--ease), box-shadow var(--t-quick) var(--ease);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.lop-btn:hover { background: #2aa5df; }
+.lop-btn:active { transform: scale(0.97); }
+.lop-btn[disabled], .lop-btn[aria-disabled="true"] { background: var(--birch-frost); color: var(--alpine-slate); cursor: not-allowed; transform: none; }
+.lop-btn--dark { background: var(--obsidian-peak); color: var(--powder-white); }
+.lop-btn--dark:hover { background: #1a2330; }
+.lop-btn--quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.lop-btn--quiet:hover { background: rgb(20 150 212 / 0.14); }
+
+/* Links in text stay obsidian with a bluebird underline. On dark they are white with a cyan underline. */
+.lop-link { color: inherit; text-decoration: underline; text-decoration-color: var(--glacier-bluebird); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.lop-on-dark .lop-link { text-decoration-color: var(--spray-cyan); }
+.lop-link:hover { text-decoration-thickness: 3px; }
+
+:where(.lop-btn, .lop-link, button, a, [tabindex], input, summary, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- surfaces ---------- */
+.lop-paper { background: var(--powder-white); color: var(--obsidian-peak); border-radius: var(--r-paper); box-shadow: var(--lift-1); }
+.lop-card { background: var(--morning-snow); color: var(--obsidian-peak); border: 1px solid var(--frost-line); border-radius: var(--r-paper); }
+.lop-night { background: var(--night-92); color: var(--powder-white); border-radius: var(--r-sign); }
+.lop-rule { border: 0; border-top: 1px solid var(--frost-line); margin: 0; }
+.lop-on-dark .lop-rule { border-top-color: var(--white-14); }
+
+/* Read by screen readers, not drawn. */
+.lop-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ---------- calm mode ---------- */
+/* Set data-motion="calm" on the interface root when motion should be reduced. Movement becomes a cross-fade. */
+[data-motion="calm"] *, [data-motion="calm"] *::before, [data-motion="calm"] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important;
+  transition-property: opacity, background-color, color, box-shadow !important; transition-duration: var(--t-quick) !important;
+}
+[data-motion="calm"] .lop-btn:active { transform: none; }

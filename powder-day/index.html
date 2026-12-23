@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Powder Day | Love of Powder</title>
+<meta name="description" content="Ride the chair, pick your way down and earn the gate. A small ski game from Love of Powder.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="Love of Powder">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Powder Day | Love of Powder">
+<meta property="og:description" content="Ride the chair, pick your way down and earn the gate. A small ski game from Love of Powder.">
+<meta property="og:url" content="https://cruisnn.github.io/love-of-powder/powder-day/">
+<meta property="og:image" content="https://cruisnn.github.io/love-of-powder/powder-day/assets/share/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Powder Day | Love of Powder">
+<meta name="twitter:description" content="Ride the chair, pick your way down and earn the gate. A small ski game from Love of Powder.">
+<meta name="twitter:image" content="https://cruisnn.github.io/love-of-powder/powder-day/assets/share/card.jpg">
+<meta name="theme-color" content="#0b1017">
+<link rel="icon" type="image/png" href="../assets/love-of-powder-logo.png">
+<!--
+  The game page. Open any state directly while building:
+    ?phase=title|base|lift|top|gate|run|finish
+    &place=lodge|shelf|story   (with phase=base)      &run=groomed|park|gate  &z=<metres down the hill>  (with run)
+    &t=<seconds into the lift ride>                   &j=<hour on the light clock, fixed>
+    &rides=n  &stamps=0..5     (a pretend save, kept in memory only; so is &fresh)
+    &still=1  one settled frame for a screenshot (&sim=<seconds to play first>)   &dbg=1  numbers on screen
+    &cam=x,y,z,tx,ty,tz[,fov]  or  &near=dx,dy,dz[,fov] from the skier   (with still: a camera of your own)
+    &at=x,up,z,tx,tup,tz[,fov]  the same, with both heights measured up from the snow
+    &lite  the lighter picture   &noui  the mountain without the interface
+-->
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js", "three/addons/": "../vendor/addons/" } }</script>
+<!-- everything the mountain is made of, asked for at once instead of one import after another -->
+<link rel="modulepreload" href="../vendor/three.module.min.js">
+<link rel="modulepreload" href="js/world.js">
+<link rel="modulepreload" href="js/land.js">
+<link rel="modulepreload" href="js/relief.js">
+<link rel="modulepreload" href="js/terrain.js">
+<link rel="modulepreload" href="js/atmos.js">
+<link rel="modulepreload" href="js/course.js">
+<link rel="modulepreload" href="js/places.js">
+<link rel="modulepreload" href="js/far.js">
+<link rel="modulepreload" href="js/snow.js">
+<link rel="modulepreload" href="js/post.js">
+<link rel="modulepreload" href="js/forest.js">
+<link rel="modulepreload" href="js/assets.js">
+<link rel="modulepreload" href="js/game.js">
+<link rel="modulepreload" href="js/bus.js">
+<link rel="modulepreload" href="js/ski.js">
+<link rel="modulepreload" href="../vendor/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="../vendor/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="../vendor/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="../vendor/addons/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="../vendor/addons/shaders/CopyShader.js">
+<link rel="modulepreload" href="../vendor/addons/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="../shared/content.js">
+<link rel="modulepreload" href="../shared/safety.js">
+<link rel="modulepreload" href="../shared/save.js">
+<link rel="modulepreload" href="ui/ui.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- no stylesheet may hold up the first picture: they come in as "print" and switch themselves on -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@75..100,500..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link class="dress" rel="stylesheet" href="ui/tokens.css" media="print" onload="this.media='all'">
+<link class="dress" rel="stylesheet" href="ui/ui.css" media="print" onload="this.media='all'">
+<link class="dress" rel="stylesheet" href="ui/panels.css" media="print" onload="this.media='all'">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1017; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* a held thumb steers. It must never pick up words, a magnifier or a menu. The panels can still be read and copied from. */
+  body { position: fixed; inset: 0; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  dialog { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+  #ui { position: fixed; inset: 0; pointer-events: none; }
+  #sorry, #first { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; box-sizing: border-box; color: #e8eef4; font: 500 1.05rem/1.5 "Hanken Grotesk", system-ui, sans-serif; text-align: center; }
+  #sorry { background: #0b1017; z-index: 8; }
+  #sorry p { max-width: 34em; margin: 0; }
+  #sorry a { display: inline-block; padding: 0.7em 0.4em; color: #7fd4f4; }
+  #first { display: grid; background: linear-gradient(#0b1017, #16283b); z-index: 7; transition: opacity 0.45s; }
+  #first.is-done { opacity: 0; pointer-events: none; }
+  #first > div { width: min(20rem, 100%); }
+  #first svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #first b { display: block; margin: 0.9rem 0 1.1rem; font: 800 2.75rem/0.95 "Saira", "Arial Narrow", system-ui, sans-serif; font-stretch: 75%; text-transform: uppercase; color: #fff; }
+  #first i { display: block; height: 6px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / 0.18); }
+  #first i::after { content: ""; display: block; height: 100%; border-radius: 3px; background: #1a97d5; transform: translateX(calc(var(--far, 0) * 100% - 100%)); transition: transform 0.4s; }
+  #first p { display: flex; justify-content: space-between; margin: 0.6rem 0 0; font-variant-numeric: tabular-nums; }
+  #first circle { fill: #fff; animation: fall 2.6s linear infinite; }
+  #first circle:nth-of-type(2n) { animation-duration: 3.4s; animation-delay: -1.3s; }
+  #first circle:nth-of-type(3n) { animation-duration: 4.1s; animation-delay: -2.6s; }
+  @keyframes fall { from { transform: translateY(-14px); opacity: 0; } 20%, 75% { opacity: 0.9; } to { transform: translateY(86px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #first circle { animation: none; opacity: 0.6; } }
+  #slow { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0; padding: 0 24px; text-align: center; color: #e8eef4; font: 500 1rem/1.4 "Hanken Grotesk", system-ui, sans-serif; z-index: 7; text-shadow: 0 1px 4px #0b1017; }
+  #slow a { display: inline-block; padding: 0.6em; color: #7fd4f4; }
+  #dbg { position: fixed; left: 12px; bottom: 12px; right: 12px; margin: 0; color: #fff; font: 12px/1.4 monospace; white-space: pre-wrap; pointer-events: none; z-index: 9; text-shadow: 0 0 3px #000; }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="ui"></div>
+<div id="first"><div>
+  <svg viewBox="0 0 320 96" aria-hidden="true"><path d="M0 92 56 58l22 10 58-52 14 12 12-8 52 46 20-9 86 35z" fill="#fff"/><path d="M136 16 118 60l20-12 8 16 16-18 14 14 38 6-52-46-12 8z" fill="#c9dcec"/><circle cx="30" cy="6" r="2.2"/><circle cx="84" cy="2" r="1.8"/><circle cx="128" cy="8" r="2.4"/><circle cx="190" cy="0" r="2"/><circle cx="236" cy="6" r="2.4"/><circle cx="288" cy="3" r="1.8"/></svg>
+  <b>Powder Day</b><i></i><p role="status"><span>Loading</span><span id="far">0%</span></p>
+</div></div>
+<p id="slow" role="status" hidden></p>
+<div id="sorry" role="alert"><p></p></div>
+<pre id="dbg"></pre>
+<noscript><style>#first { display: none !important; }</style><p style="color:#e8eef4;font:1rem/1.5 system-ui,sans-serif;padding:24px">Powder Day is a game, so it needs JavaScript switched on. <a style="color:#7fd4f4" href="../">Back to Love of Powder</a></p></noscript>
+<script>
+  // Written for browsers too old for the rest of the page, so that they hear why instead of looking at nothing.
+  var stuck = false;
+  function sorry(text, again) {
+    stuck = true;
+    var box = document.getElementById("sorry"), first = document.getElementById("first"), slow = document.getElementById("slow");
+    if (first) first.style.display = "none";
+    slow.hidden = true;
+    box.style.display = "grid";
+    box.firstElementChild.innerHTML = text + "<br>" + (again ? '<a href="" onclick="location.reload(); return false">Try again</a> ' : "") + '<a href="../">Back to Love of Powder</a>';
+  }
+  var GPU = "";
+  (function () {
+    var S = window.HTMLScriptElement;
+    if (!S || !S.supports || !S.supports("importmap") || !window.ResizeObserver) { sorry("This browser is too old for Powder Day. An up-to-date Safari or Chrome will open it."); return; }
+    try {
+      var g = document.createElement("canvas").getContext("webgl2"), x = g && g.getExtension("WEBGL_debug_renderer_info"), end = g && g.getExtension("WEBGL_lose_context");
+      if (!g) { sorry("Powder Day draws a whole mountain, and this browser would not start the 3D picture it needs. Opening the link in Safari or Chrome may help."); return; }
+      GPU = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER));
+      if (end) end.loseContext();
+    } catch (e) { /* the real picture gets its own try below */ }
+  })();
+</script>
+<script>
+  // How far along the download is, counted in bytes as they land. The five big files start as soon as the code is in, and
+  // each gets three goes: phones drop a request now and then, and a mountain without its trees is not worth playing.
+  const arrive = (() => {
+    const net = window.fetch.bind(window), here = new URL(".", location.href).href;
+    const BIG = { "assets/land/relief.bin": 487448, "assets/trees.glb": 2864496, "assets/skier.glb": 512580, "assets/lift.glb": 1815536, "assets/village.glb": 4414180 };   // roughly how big, until the server says
+    const got = {}, all = { ...BIG }, jobs = {}, code = document.querySelectorAll('link[rel="modulepreload"]').length;
+    let codeIn = 0, shown = 0, moved = performance.now(), lost = false, tell = null, done = false;
+    const count = () => {
+      const have = Object.values(got).reduce((a, b) => a + b, 0), want = Object.values(all).reduce((a, b) => a + b, 0);
+      const p = Math.min(0.99, 0.1 * Math.min(1, codeIn / code) + 0.89 * Math.min(1, have / want));
+      if (p <= shown) return;
+      shown = p; moved = performance.now(); slow.hidden = true;
+      first.style.setProperty("--far", p); far.textContent = Math.round(p * 100) + "%";
+      if (tell) tell(p);
+    };
+    const first = document.getElementById("first"), far = document.getElementById("far"), slow = document.getElementById("slow");
+    const pull = (name) => jobs[name] ||= (async () => {
+      for (let go = 1; ; go++) {
+        try {
+          const r = await net(here + name); if (!r.ok) throw new Error(name + " " + r.status);
+          const size = +r.headers.get("content-length"), bits = [], reader = r.body.getReader();
+          if (size && !r.headers.get("content-encoding")) all[name] = size;
+          let n = 0;
+          for (;;) { const { done: end, value } = await reader.read(); if (end) break; bits.push(value); n += value.length; got[name] = Math.min(n, all[name]); count(); }
+          got[name] = all[name]; count();
+          return new Blob(bits);
+        } catch (e) { got[name] = 0; if (go >= 3) { lost = true; throw e; } await new Promise((ok) => setTimeout(ok, 700 * go)); }
+      }
+    })();
+    if (stuck) return { on() {}, end() {}, lost: () => false };
+    window.fetch = (what, init) => {
+      const url = new URL(typeof what === "string" || what instanceof URL ? what : what.url, location.href).href, name = Object.keys(BIG).find((n) => here + n === url);
+      if (!name) return net(what, init);
+      return pull(name).then((b) => { delete jobs[name]; return new Response(b, { status: 200, headers: { "content-type": "application/octet-stream" } }); });
+    };
+    const rest = () => { for (const n of Object.keys(BIG)) if (!got[n]) pull(n).catch(() => {}); };
+    pull("assets/land/relief.bin").catch(() => {});
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (/\.js(\?|$)/.test(e.name)) codeIn++; count(); if (codeIn >= code && !done) rest(); }).observe({ type: "resource", buffered: true }); } catch { codeIn = code; }
+    const watch = setInterval(() => {
+      if (done || stuck) { clearInterval(watch); slow.hidden = true; return; }
+      if (performance.now() - moved > 15000 && slow.hidden) { slow.innerHTML = 'Slow connection. Still going. <a href="" onclick="location.reload(); return false">Try again</a>'; slow.hidden = false; }
+    }, 1000);
+    return { on(fn) { tell = fn; if (shown) fn(shown); }, end() { done = true; }, lost: () => lost, leave() { first.classList.add("is-done"); setTimeout(() => first.remove(), 500); } };
+  })();
+</script>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const dbg = document.getElementById("dbg"), DBG = q.has("dbg");
+  const say = (m) => { if (DBG || local) dbg.textContent += m + "\n"; };
+  addEventListener("error", (e) => say("ERR " + e.message + " @ " + (e.filename || "").split("/").pop() + ":" + e.lineno));
+  addEventListener("unhandledrejection", (e) => say("REJ " + (e.reason && e.reason.stack || e.reason)));
+
+  if (!stuck) try {
+    const uiCode = q.has("noui") ? null : import("./ui/ui.js"); if (uiCode) uiCode.catch(() => {});
+    const [{ createWorld }, { createGame }, { forest }, { skier, lift, village }, content, safety, { createSave, STAMP_IDS }] = await Promise.all([
+      import("./js/world.js"), import("./js/game.js"), import("./js/forest.js"), import("./js/assets.js"),
+      import("../shared/content.js"), import("../shared/safety.js"), import("../shared/save.js")
+    ]);
+    // ---------- the save ----------
+    const STILL = q.has("still"), pretend = STILL || q.has("fresh") || q.has("rides") || q.has("stamps");
+    const save = createSave(pretend ? null : undefined);
+    if (pretend) {
+      STAMP_IDS.slice(0, Math.max(0, Math.min(5, parseInt(q.get("stamps") || "0", 10) || 0))).forEach((id) => save.stamp(id));
+      for (let i = 0; i < +(q.get("rides") || 0); i++) save.ride();
+    }
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const calm = () => { const m = save.setting("motion"); return m === "reduced" || (m !== "full" && reduced.matches); };
+
+    // ---------- how much picture this machine gets ----------
+    // Anything held in the hand, and any computer drawing with a small or make-believe graphics chip, starts lighter.
+    // "tired" is this browser's own note that the full picture was too much for it last time.
+    const TIRED = "lop.powder-day.tired", note = { get: () => { try { return !!localStorage.getItem(TIRED); } catch { return false; } }, set: () => { try { localStorage.setItem(TIRED, "1"); } catch { /* private window */ } } };
+    const hand = matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/.test(navigator.userAgent);
+    const weak = /swiftshader|llvmpipe|software|basic render|intel.*(hd|uhd)|mali|adreno|powervr/i.test(GPU) || (navigator.deviceMemory || 8) < 4 || note.get();
+    const wantLite = () => { const s = save.setting("quality"); return q.has("lite") || s === "lite" || (s !== "full" && (hand || weak)); };
+    const lite = wantLite();
+
+    const canvas = document.getElementById("scene");
+    let world;
+    try { world = createWorld(canvas, { lite, keep: STILL, parts: [forest, skier, lift, village] }); }
+    catch (e) { say("WEBGL " + (e.stack || e)); sorry("Powder Day draws a whole mountain, and this browser would not start the 3D picture it needs. Opening the link in Safari or Chrome may help."); throw e; }
+    let game = createGame(world, {
+      save, talk: safety.LIFT_TALK, calm, canvas,
+      hour: q.has("j") ? parseFloat(q.get("j")) : null,
+      onQuality: () => { cap = capFor(); scale = most = 1; fit(); return wantLite() ? "lite" : "full"; }     // the lighter scenery itself arrives with the next visit
+    });
+    arrive.on((p) => { if (game.state.loaded < 1) game.load(p); });
+
+    // ---------- size, and giving up sharpness before giving up smoothness ----------
+    const capFor = () => wantLite() ? (hand && !q.has("lite") ? 1.5 : 1) : 1.5;      // a phone's pixels are small, so it gets a few more of them
+    let cap = capFor(), scale = 1, most = 1, resized = false;
+    function fit() { resized = false; world.resize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, Math.max(0.5, Math.min(devicePixelRatio || 1, cap) * scale)); }
+    fit();
+    new ResizeObserver(() => { if (STILL) fit(); else resized = true; }).observe(canvas);     // turning the phone, or the address bar coming and going: fitted at the next frame, so nothing flashes
+
+    // ---------- the interface ----------
+    let ui = null;
+    if (uiCode) {
+      try {
+        const [{ mountUI }] = await Promise.all([uiCode, ...[...document.querySelectorAll("link.dress")].map((l) => l.media === "all" || new Promise((ok) => { l.addEventListener("load", ok); l.addEventListener("error", ok); setTimeout(ok, 12000); }))]);
+        ui = mountUI(document.getElementById("ui"), game, { content, safety, save, flags: { runthrough: q.has("runthrough") } });
+      } catch (e) { say("UI " + (e.stack || e)); sorry("Part of Powder Day did not arrive. The connection may have dropped.", true); }
+    }
+    Object.assign(window, { game, world, save, ui });   // for poking at it in the console
+
+    // Two thumbs on the glass look like a pinch, and a long drag looks like a scroll. While the mountain is showing they are neither.
+    const scrolls = (el) => { for (; el && el.nodeType === 1; el = el.parentElement) { if (el.tagName === "DIALOG") return true; if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return true; } return false; };
+    document.addEventListener("touchmove", (e) => { if (e.cancelable && !scrolls(e.target)) e.preventDefault(); }, { passive: false });
+    for (const g of ["gesturestart", "gesturechange"]) document.addEventListener(g, (e) => { if (!scrolls(e.target)) e.preventDefault(); }, { passive: false });
+    document.addEventListener("contextmenu", (e) => { if (hand && !scrolls(e.target)) e.preventDefault(); });
+    const levers = { phase: q.get("phase") || "title", run: q.get("run") || "groomed", z: q.has("z") ? parseFloat(q.get("z")) : null, place: q.get("place"), t: q.has("t") ? parseFloat(q.get("t")) : null };
+    const info = () => { const i = world.renderer.info, k = game.skier, s = game.state; return `${s.phase} ${s.run || ""} gate ${s.gate} | calls ${i.render.calls} tris ${i.render.triangles} programs ${i.programs.length} | skier x ${k.x.toFixed(1)} z ${k.z.toFixed(1)} v ${(k.v * 3.6).toFixed(0)} km/h | scale ${scale.toFixed(2)} ${world.parts.map((p) => p.stats ? JSON.stringify(p.stats) : "").join(" ")}`; };
+
+    if (STILL) {
+      // one settled frame: play a little on the game's own clock without drawing, then draw
+      await world.ready; arrive.end(); document.getElementById("first").remove();
+      game.begin(levers);
+      let t = 10; const secs = parseFloat(q.get("sim") || "1.2");
+      game.tick(t);
+      for (let i = 0; i < secs * 60; i++) game.tick(t += 1 / 60);
+      let view = game.tick(t += 1 / 60);
+      // a camera of your own for looking closely: cam=x,y,z,tx,ty,tz[,fov] in world metres, or near=dx,dy,dz from the skier
+      const k = game.skier, nums = (name) => q.get(name).split(",").map(Number);
+      if (q.has("cam")) { const c = nums("cam"); view = { pos: c.slice(0, 3), look: c.slice(3, 6), fov: c[6] || 58, hour: view.hour, free: true }; }
+      else if (q.has("at")) { const c = nums("at"); view = { pos: [c[0], world.groundAt(c[0], c[2]) + c[1], c[2]], look: [c[3], world.groundAt(c[3], c[5]) + c[4], c[5]], fov: c[6] || 58, hour: view.hour, free: true }; }
+      else if (q.has("near")) { const c = nums("near"); view = { pos: [k.x + c[0], k.y + c[1], k.z + c[2]], look: [k.x, k.y + 1, k.z], fov: c[3] || 50, hour: view.hour, free: true }; }
+      if (q.has("tilt") && !view.look) view = { ...view, pitch: (view.pitch || 0) + parseFloat(q.get("tilt")) * Math.PI / 180, fov: parseFloat(q.get("fov") || view.fov) };   // look up or down from where the game was looking
+      world.frame(view, t, game.S); world.frame(view, t, game.S);
+      let left = 12; const again = () => { world.frame(view, t, game.S); if (--left > 0) requestAnimationFrame(again); else if (DBG) dbg.textContent = info(); };
+      requestAnimationFrame(again);
+    } else {
+      const drawn = (n) => new Promise((ok) => { const go = () => n-- > 0 ? requestAnimationFrame(go) : ok(); go(); });
+      drawn(2).then(arrive.leave);
+      // The first frames with everything in them are the slow ones: the graphics chip is still building its shaders. Start waits
+      // until the chip says it has caught up, so that a tap on it answers at once.
+      const caughtUp = async () => {
+        const gl = world.renderer.getContext(), end = performance.now() + 15000;
+        await drawn(3);
+        const flag = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+        while (flag && gl.getSyncParameter(flag, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() < end) await drawn(1);
+        await drawn(2);
+      };
+      world.ready.then(caughtUp).then(() => {
+        arrive.end();
+        if (arrive.lost()) { sorry("Some of the mountain did not arrive. The connection may have dropped.", true); return; }
+        game.begin(levers);
+        if (ui) setTimeout(() => import("./ui/gate/gate.js").catch(() => {}), 4000);     // the hut is packed for later, while nobody is waiting for it
+      });
+      // Frames that take too long cost sharpness first; it comes back when there is room. A phone saving its battery is held
+      // to 30 frames a second whatever it draws: if two steps down buy nothing, that is what it is, and it gets its sharpness back.
+      let slow = 0, quick = 0, ema = 16, prev = 0, hold = 0, shown = 0, late = 24, steps = 0, before = 0, rose = false;
+      const pace = (d) => {
+        ema += (d - ema) * 0.08; hold -= d;
+        if (game.state.loaded < 1 || hold > 0) return;
+        slow = ema > late ? slow + d : 0; quick = ema < 17.8 ? quick + d : 0;
+        if (slow > (ema > 45 ? 600 : 1400)) {
+          if (steps === 2 && ema > before * 0.92 && ema < 36) { late = 40; scale = most; steps = 0; slow = 0; hold = 2000; fit(); return; }
+          if (scale <= 0.6) { if (!lite && !wantLite()) note.set(); return; }
+          if (rose) most = Math.max(0.6, scale - 0.1);                      // that last bit of sharpness was one too many
+          if (!steps++) before = ema;
+          rose = false; scale = Math.max(0.6, scale - (ema > 45 ? 0.2 : 0.1)); slow = 0; hold = 1600; fit();
+        } else if (quick > 6000 && scale < most - 0.01) { scale = Math.min(most, scale + 0.1); rose = true; steps = 0; quick = 0; hold = 3000; fit(); }
+      };
+      const loop = (ms) => {
+        requestAnimationFrame(loop);
+        const t = ms / 1000;
+        if (prev) pace(Math.min(100, ms - prev));
+        prev = ms; if (resized) fit();
+        world.frame(game.tick(t), t, game.S);
+        if (DBG && ms - shown > 400) { shown = ms; dbg.textContent = info() + ` | ${ema.toFixed(1)} ms`; }
+      };
+      requestAnimationFrame(loop);
+      // look away and the run waits for you
+      document.addEventListener("visibilitychange", () => { if (document.hidden) game.act("pause", { on: true }); });
+      // Phones take the picture away from a page left in the background. Coming back to it starts the page again; the save is kept.
+      canvas.addEventListener("webglcontextlost", (e) => {
+        e.preventDefault();
+        if (document.hidden) document.addEventListener("visibilitychange", () => { if (!document.hidden) location.reload(); });
+        else sorry("The 3D picture was taken away by the browser. Trying again brings it back.", true);
+      });
+    }
+  } catch (e) { say("CATCH " + (e.stack || e)); if (!stuck) sorry("Powder Day could not start. The connection may have dropped.", true); }
+</script>
+</body>
+</html>
