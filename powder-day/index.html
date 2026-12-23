@@ -175,9 +175,9 @@
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (/\.js(\?|$)/.test(e.name)) codeIn++; count(); if (codeIn >= code && !done) rest(); }).observe({ type: "resource", buffered: true }); } catch { codeIn = code; }
     const watch = setInterval(() => {
       if (done || stuck) { clearInterval(watch); slow.hidden = true; return; }
-      if (performance.now() - moved > 15000 && slow.hidden) { slow.innerHTML = 'Slow connection. Still going. <a href="" onclick="location.reload(); return false">Try again</a>'; slow.hidden = false; }
+      if (performance.now() - moved > 15000 && slow.hidden) { slow.innerHTML = (shown > 0.985 ? 'Building the mountain. Still going.' : 'Slow connection. Still going.') + ' <a href="" onclick="location.reload(); return false">Try again</a>'; slow.hidden = false; }
     }, 1000);
-    return { on(fn) { tell = fn; if (shown) fn(shown); }, end() { done = true; }, lost: () => lost, leave() { first.classList.add("is-done"); setTimeout(() => first.remove(), 500); } };
+    return { on(fn) { tell = fn; if (shown) fn(shown); }, end() { done = true; slow.hidden = true; }, lost: () => lost, leave() { first.classList.add("is-done"); setTimeout(() => first.remove(), 500); } };
   })();
 </script>
 <script type="module">
