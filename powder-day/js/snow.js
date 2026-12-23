@@ -132,7 +132,7 @@ const SURFACE = /* glsl */`
 			float e = abs( abs( d ) - gap * 0.5 ), q = e / hw, soft = max( fp * 0.7, 0.012 );
 			cut = ( 1.0 - smoothstep( hw - soft, hw + soft, e ) ) * min( 1.0, hw / soft ) * start * uTrackAmt;
 			// the groove and the little wall of snow pushed up beside it
-			float depth = ( 0.05 + 0.1 * turn ) * start * uTrackAmt * ( 1.0 - smoothstep( hw * 0.5, hw * 2.5, fp ) );
+			float depth = ( 0.03 + 0.1 * turn ) * start * uTrackAmt * ( 1.0 - smoothstep( hw * 0.5, hw * 2.5, fp ) );
 			float dq = q < 1.0 ? 6.0 * q * ( 1.0 - q ) : ( q < 2.0 ? 0.9 * cos( 3.14159 * ( q - 1.0 ) ) * ( 2.0 - q ) : 0.0 );
 			float along = dq * depth / hw * sign( abs( d ) - gap * 0.5 ) * sign( d );
 			g += vec2( 1.0, - t.y ) * ( inv * along );
@@ -169,11 +169,11 @@ const SURFACE = /* glsl */`
 	lopSnow = 1.0 - rock;
 	// packed snow is a shade greyer, and scuffed where people have walked
 	float trod = trodden * ( 0.045 + 0.05 * nB.x );
-	vec3 snowCol = vec3( 0.9, 0.925, 0.955 ) * ( 1.0 - 0.3 * cut ) * ( 1.0 - 0.07 * churn ) * ( 1.0 - trod ) * ( 1.0 - 0.1 * rut );
+	vec3 snowCol = vec3( 0.9, 0.925, 0.955 ) * ( 1.0 - 0.14 * cut ) * ( 1.0 - 0.07 * churn ) * ( 1.0 - trod ) * ( 1.0 - 0.1 * rut );
 	diffuseColor.rgb = mix( snowCol, rockCol, rock );
 	roughnessFactor = mix( clamp( 0.56 + rough + 0.2 * churn, 0.3, 1.0 ), 0.92, rock );
 	normal = normalize( toView * normalize( mix( Nw, Nr, rock ) ) );
-	lopAO = vColor.g * mix( 1.0, 0.55 + 0.45 * proud, rock ) * ( 1.0 - 0.45 * cut ) * ( 1.0 - 0.14 * rut ) * ( 1.0 - 0.5 * near * lopFloor( wp ).r );
+	lopAO = vColor.g * mix( 1.0, 0.55 + 0.45 * proud, rock ) * ( 1.0 - 0.24 * cut ) * ( 1.0 - 0.14 * rut ) * ( 1.0 - 0.5 * near * lopFloor( wp ).r );
 
 	// --- crystals: one facet per speck of snow about a pixel and a half across, wherever you stand ---
 	float cell = max( uPix * dist * 1.6, 0.003 ), lvl = log2( cell ), l0 = floor( lvl ), s0 = exp2( l0 );
