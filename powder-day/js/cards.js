@@ -19,20 +19,24 @@ const CLUMP_SINK = 1.6;                 // how much of that height sits below th
 // ---------- take the pictures ----------
 const BAKE_VS = /* glsl */`
 attribute vec3 color;
-varying vec3 vN; varying float vAO; varying vec3 vP;
+varying vec3 vN; varying float vAO; varying vec3 vP; varying float vLow;
 void main() {
 	vN = normalize( mat3( modelMatrix ) * normal ); vAO = color.r; vP = position;
 	// look at the tree from a little above, as nearly every view in the game does, so the snow lying on it shows
 	vec3 at = modelMatrix[ 3 ].xyz, off = ( modelMatrix * vec4( position, 1.0 ) ).xyz - at;
 	off = vec3( off.x, off.y * 0.966 - off.z * 0.259, off.z * 0.966 + off.y * 0.259 );
+	// trunks reach down below the snow: note how far each dot is above the foot of its own picture, so nothing spills into the next one
+	const float ROWS = ${Math.ceil(ONE * PX / SHEET) * PX}.0;
+	vLow = at.y + off.y - ( at.y > ROWS ? ROWS + 0.5 : floor( at.y / ${PX}.0 ) * ${PX}.0 + 4.0 );
 	gl_Position = projectionMatrix * viewMatrix * vec4( at + off, 1.0 );
 }`;
 const BAKE_FS = /* glsl */`
 uniform vec3 uCol; uniform float uBirch; uniform float uSide;
-varying vec3 vN; varying float vAO; varying vec3 vP;
+varying vec3 vN; varying float vAO; varying vec3 vP; varying float vLow;
 float h1( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
 float v1( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( h1( i ), h1( i + vec2( 1.0, 0.0 ) ), f.x ), mix( h1( i + vec2( 0.0, 1.0 ) ), h1( i + 1.0 ), f.x ), f.y ); }
 void main() {
+	if ( vLow < 0.0 ) discard;
 	#ifdef FACING
 	vec3 n = normalize( vN ) * ( gl_FrontFacing ? 1.0 : -1.0 );
 	gl_FragColor = vec4( n * 0.5 + 0.5, vAO );
@@ -85,14 +89,23 @@ export function bakeSheet(renderer, models, lite) {
     }
   }
   const cam = new THREE.OrthographicCamera(0, SHEET, H, 0, -4000, 4000); cam.position.z = 100; cam.updateMatrixWorld();
-  const target = (type) => new THREE.WebGLRenderTarget(SHEET * k, H * k, { type, format: THREE.RGBAFormat, samples: 4, depthBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.NoColorSpace, anisotropy: 1 });
-  const A = target(THREE.HalfFloatType), B = target(THREE.UnsignedByteType);
+  // draw with smooth edges, which takes a working picture four times the size, then keep a plain copy and hand the big one back
+  const copy = new THREE.ShaderMaterial({ blending: THREE.NoBlending, depthTest: false, depthWrite: false, uniforms: { tPic: { value: null } }, vertexShader: "void main() { gl_Position = vec4( position.xy, 0.0, 1.0 ); }", fragmentShader: "uniform sampler2D tPic; void main() { gl_FragColor = texelFetch( tPic, ivec2( gl_FragCoord.xy ), 0 ); }" });
+  const sheetFace = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), copy), copyScene = new THREE.Scene(); sheetFace.frustumCulled = false; copyScene.add(sheetFace);
+  const picture = (type) => {
+    const same = { type, format: THREE.RGBAFormat, magFilter: THREE.LinearFilter, colorSpace: THREE.NoColorSpace, anisotropy: 1 };
+    const big = new THREE.WebGLRenderTarget(SHEET * k, H * k, { ...same, samples: 4, depthBuffer: true, minFilter: THREE.LinearFilter });
+    const kept = new THREE.WebGLRenderTarget(SHEET * k, H * k, { ...same, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    renderer.setRenderTarget(big); renderer.clear(); renderer.render(scene, cam);
+    copy.uniforms.tPic.value = big.texture; renderer.setRenderTarget(kept); renderer.render(copyScene, cam); big.dispose();
+    return kept;
+  };
   const old = new THREE.Color(), oldA = renderer.getClearAlpha(), was = renderer.getRenderTarget(); renderer.getClearColor(old);
   renderer.setClearColor(0x000000, 0);
-  renderer.setRenderTarget(A); renderer.clear(); renderer.render(scene, cam);
+  const A = picture(THREE.HalfFloatType);
   for (const m of meshes) m.material = ink(m.userData.mat, true);
-  renderer.setRenderTarget(B); renderer.clear(); renderer.render(scene, cam);
-  renderer.setRenderTarget(was); renderer.setClearColor(old, oldA);
+  const B = picture(THREE.UnsignedByteType);
+  renderer.setRenderTarget(was); renderer.setClearColor(old, oldA); copy.dispose(); sheetFace.geometry.dispose();
   for (const m of inkOf.values()) m.dispose();
   return { A, B, cell, size, wh: new THREE.Vector2(SHEET * k, H * k), ms: Math.round(performance.now() - t0) };
 }
@@ -103,7 +116,7 @@ attribute vec4 aAt;      // where it stands, and its scale
 attribute vec4 aIs;      // which picture, a number of its own, far shade, how light or dark it is
 attribute vec2 aTilt;    // how the ground leans under it
 uniform vec4 uCell[ ${ONE + CLUMPS} ]; uniform vec3 uSize[ ${ONE + CLUMPS} ]; uniform vec2 uSwitch;
-varying vec2 vCardUv; varying vec2 vToward; flat varying vec3 vIs;
+varying vec2 vCardUv; varying vec2 vToward; varying float vTop; flat varying vec3 vIs;
 `;
 const CARD_PLACE = /* glsl */`
 	int pic = int( aIs.x + 0.5 );
@@ -121,11 +134,11 @@ const CARD_PLACE = /* glsl */`
 	float turn = uSwitch.x * ( 0.88 + 0.24 * aIs.y );
 	if ( distance( cameraPosition, aAt.xyz + vec3( 0.0, dim.y * 0.44, 0.0 ) ) * uSwitch.y < turn * 0.985 ) transformed = vec3( 0.0, -1.0e6, 0.0 );
 	#endif
-	vCardUv = cell.xy + position.xy * cell.zw; vToward = fw; vIs = aIs.yzw;
+	vCardUv = cell.xy + position.xy * cell.zw; vToward = fw; vTop = position.y; vIs = aIs.yzw;
 `;
 const CARD_FS = /* glsl */`
 uniform sampler2D uSheetA; uniform sampler2D uSheetB; uniform vec2 uSheet;
-varying vec2 vCardUv; varying vec2 vToward; flat varying vec3 vIs;
+varying vec2 vCardUv; varying vec2 vToward; varying float vTop; flat varying vec3 vIs;
 vec4 lopCard; float lopCardAO; float lopCardLevel;
 `;
 // The sheet holds colour times cover, so its smaller copies blur truthfully and dividing by the cover gives the colour back.
@@ -150,7 +163,13 @@ const CARD_COLOUR = /* glsl */`
 		if ( cover < 0.06 + mix( 0.4, 0.84, soft ) * mix( 0.8, cut, max( soft, 0.7 ) ) ) discard;
 		diffuseColor.a = 1.0;
 		#endif
+		// the top strip of every picture is empty: leave it out, so a blurred copy cannot show the foot of the picture above
+		if ( vTop > 0.965 ) discard;
 		diffuseColor.rgb = lopCard.rgb / max( lopCard.a, 0.002 ) * vIs.z;
+		#ifndef ALPHA_TO_COVERAGE
+		// a hard dot of thin twigs would be nearly black: let the snow behind show through it, as smooth edges do on a computer
+		diffuseColor.rgb = mix( vec3( 0.5, 0.52, 0.56 ), diffuseColor.rgb, clamp( cover * 1.1, 0.25, 1.0 ) );
+		#endif
 	}
 `;
 const CARD_NORMAL = /* glsl */`

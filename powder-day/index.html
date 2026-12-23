@@ -46,6 +46,7 @@
 <link rel="modulepreload" href="js/snow.js">
 <link rel="modulepreload" href="js/post.js">
 <link rel="modulepreload" href="js/forest.js">
+<link rel="modulepreload" href="js/cards.js">
 <link rel="modulepreload" href="js/assets.js">
 <link rel="modulepreload" href="js/game.js">
 <link rel="modulepreload" href="js/bus.js">
@@ -83,14 +84,17 @@
   #first > div { width: min(20rem, 100%); }
   #first svg { display: block; width: 100%; height: auto; overflow: visible; }
   #first b { display: block; margin: 0.9rem 0 1.1rem; font: 800 2.75rem/0.95 "Saira", "Arial Narrow", system-ui, sans-serif; font-stretch: 75%; text-transform: uppercase; color: #fff; }
-  #first i { display: block; height: 6px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / 0.18); }
+  #first i { position: relative; display: block; height: 6px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / 0.18); }
+  /* building the mountain keeps the page busy for some seconds. A moved box, unlike the snow above, is drawn without the page's help, so this goes on moving */
+  #first i::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 35%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent); will-change: transform; animation: pass 1.7s linear infinite; }
+  @keyframes pass { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
   #first i::after { content: ""; display: block; height: 100%; border-radius: 3px; background: #1a97d5; transform: translateX(calc(var(--far, 0) * 100% - 100%)); transition: transform 0.4s; }
   #first p { display: flex; justify-content: space-between; margin: 0.6rem 0 0; font-variant-numeric: tabular-nums; }
   #first circle { fill: #fff; animation: fall 2.6s linear infinite; }
   #first circle:nth-of-type(2n) { animation-duration: 3.4s; animation-delay: -1.3s; }
   #first circle:nth-of-type(3n) { animation-duration: 4.1s; animation-delay: -2.6s; }
   @keyframes fall { from { transform: translateY(-14px); opacity: 0; } 20%, 75% { opacity: 0.9; } to { transform: translateY(86px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { #first circle { animation: none; opacity: 0.6; } }
+  @media (prefers-reduced-motion: reduce) { #first circle { animation: none; opacity: 0.6; } #first i::before { display: none; } }
   #slow { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0; padding: 0 24px; text-align: center; color: #e8eef4; font: 500 1rem/1.4 "Hanken Grotesk", system-ui, sans-serif; z-index: 7; text-shadow: 0 1px 4px #0b1017; }
   #slow a { display: inline-block; padding: 0.6em; color: #7fd4f4; }
   #dbg { position: fixed; left: 12px; bottom: 12px; right: 12px; margin: 0; color: #fff; font: 12px/1.4 monospace; white-space: pre-wrap; pointer-events: none; z-index: 9; text-shadow: 0 0 3px #000; }
@@ -210,6 +214,18 @@
     const lite = wantLite();
 
     const canvas = document.getElementById("scene");
+    // Phones take the picture away from a page left in the background, and a browser short of memory can do it even while the
+    // mountain is arriving. Everything drawn into it is gone then, so the page starts again; the save is kept. When the picture
+    // comes back it does that by itself, once in two minutes at most, so that a machine that keeps losing it is not sent round in circles.
+    canvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      if (document.hidden) document.addEventListener("visibilitychange", () => { if (!document.hidden) location.reload(); });
+      else sorry("The 3D picture was taken away by the browser. Trying again brings it back.", true);
+    });
+    canvas.addEventListener("webglcontextrestored", () => {
+      if (document.hidden) return;
+      try { const key = "lop.powder-day.again"; if (Date.now() - sessionStorage.getItem(key) > 120000) { sessionStorage.setItem(key, Date.now()); location.reload(); } } catch { /* the words and the button are there already */ }
+    });
     let world;
     try { world = createWorld(canvas, { lite, keep: STILL, parts: [forest, skier, lift, village] }); }
     catch (e) { say("WEBGL " + (e.stack || e)); sorry("Powder Day draws a whole mountain, and this browser would not start the 3D picture it needs. Opening the link in Safari or Chrome may help."); throw e; }
@@ -306,12 +322,6 @@
       requestAnimationFrame(loop);
       // look away and the run waits for you
       document.addEventListener("visibilitychange", () => { if (document.hidden) game.act("pause", { on: true }); });
-      // Phones take the picture away from a page left in the background. Coming back to it starts the page again; the save is kept.
-      canvas.addEventListener("webglcontextlost", (e) => {
-        e.preventDefault();
-        if (document.hidden) document.addEventListener("visibilitychange", () => { if (!document.hidden) location.reload(); });
-        else sorry("The 3D picture was taken away by the browser. Trying again brings it back.", true);
-      });
     }
   } catch (e) { say("CATCH " + (e.stack || e)); if (!stuck) sorry("Powder Day could not start. The connection may have dropped.", true); }
 </script>

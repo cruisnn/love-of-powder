@@ -429,8 +429,13 @@ const SURFACE = /* glsl */`
 	float slope = 1.0 - Ng.y;
 	float steep = slope + ( ledge - 0.5 ) * 0.2 + ( nA - 0.5 ) * 0.1 + ( nB - 0.5 ) * 0.035;
 	// on the far ranges a cliff is broken up by gullies and ledges full of snow, so it reads as crags and not as one dark blot
-	float chip = fN( vec2( dot( wp.xz, vec2( 0.024, - 0.018 ) ), dot( wp.xz, vec2( 0.018, 0.024 ) ) ) + wp.y * 0.004 ) * 0.4 + fN( vec2( wp.y * 0.06 + nB * 3.0, dot( wp.xz, vec2( 0.017, 0.011 ) ) ) ) * 0.32 + fN( wp.xz * 0.071 + wp.y * 0.03 ) * 0.28;
-	steep += ( chip - 0.56 ) * 0.42 * ( 1.0 - cone );
+	if ( slope > 0.12 && cone < 1.0 ) {
+		vec2 bend = 2.4 * vec2( fN( wp.xz * 0.013 + wp.y * 0.011 ), fN( wp.xz * 0.012 + 40.0 - wp.y * 0.013 ) );   // so the pattern never lines up as a grid on a steep wall
+		float chip = fN( vec2( dot( wp.xz, vec2( 0.024, - 0.018 ) ), dot( wp.xz, vec2( 0.018, 0.024 ) ) ) + wp.y * 0.004 + bend ) * 0.4
+			+ fN( vec2( wp.y * 0.034 + dot( wp.xz, vec2( 0.015, - 0.012 ) ), dot( wp.xz, vec2( 0.013, 0.02 ) ) - wp.y * 0.021 ) + bend.yx ) * 0.34
+			+ fN( vec2( wp.y * 0.058 + dot( wp.xz, vec2( 0.045, 0.032 ) ), dot( wp.xz, vec2( - 0.034, 0.05 ) ) - wp.y * 0.05 ) - bend * 1.8 ) * 0.26;
+		steep += ( chip - 0.56 ) * 0.42 * ( 1.0 - cone );
+	}
 	float rock = smoothstep( mix( 0.36, 0.3, cone ), mix( 0.52, 0.4, cone ), steep );   // these hills hold their snow: rock only on real cliffs
 	float strata = fN( vec2( wp.y * 0.05 + nA * 2.4, dot( wp.xz, vec2( 0.021, 0.013 ) ) ) );
 	vec3 rockCol = mix( vec3( 0.03, 0.036, 0.047 ), vec3( 0.115, 0.122, 0.135 ), strata * strata );
@@ -645,5 +650,5 @@ export function createFar(opts = {}) {
   }
 
   const stats = { far: cx + "x" + cz, lamps: n, roofs: plan.builds.length, farms: plan.farms.length, pistes: plan.pistes.length, ms: Math.round(performance.now() - t0) };
-  return { group, update, stats, plan, material, U, land, woodsAt: seen ? woodsAt : null, reach };
+  return { group, update, stats, plan, material, U, land, woodsAt: seen ? woodsAt : null, reach, forgetWoods() { seen = null; } };
 }

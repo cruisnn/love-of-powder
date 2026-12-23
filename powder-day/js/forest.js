@@ -206,7 +206,7 @@ function grow(root, ctx, group) {
   group.add(homeCards.build());
   const tHome = performance.now();
   let away = null;
-  if (ctx.far && ctx.far.woodsAt) { away = plantFar(ctx.far, sheet, models, { lite, groundAt: ctx.groundAt, blocked, X_HALF, Z_MIN, Z_MAX, CELL: lite ? 9.2 : 6.8 }); group.add(away.group); }
+  if (ctx.far && ctx.far.woodsAt) { away = plantFar(ctx.far, sheet, models, { lite, groundAt: ctx.groundAt, blocked, X_HALF, Z_MIN, Z_MAX, CELL: lite ? 9.2 : 6.8 }); group.add(away.group); ctx.far.forgetWoods(); }   // the planting is done: 17 MB of map handed back
 
   // one set of instanced meshes for each model at each level; the parts of a level share one list of places
   const buckets = [];
