@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D1E31">
+<title>Powder Day: a day on the mountain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@75..100,500..800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../ui/tokens.css">
+<link rel="stylesheet" href="./day.css">
+</head>
+<body>
+<!--
+  A day on the mountain: fourteen short parts, from the kettle at half past four to boots off at home.
+  Open any state directly:
+    ?beat=1..14 | end                 one part, or the ending
+    ?day=clear | closing | knee       the kind of day
+    ?time=11:00 | 12:00               the turn-back time
+    ?extras=lens,flask,gloves         what went in the bag
+    ?end=rim | turn                   which way the day went
+    ?stamps=0..5                      start with that many stamps, in a throwaway store
+    ?motion=calm                      reduced motion
+    ?fresh                            ignore a saved day
+    ?words                            every line beside where it came from
+  With no stamps in the address it shares the stamp card with the game, in this browser.
+-->
+<div id="day" class="day lop-on-dark"></div>
+<div id="hut"></div>
+<noscript><p style="font-family: system-ui, sans-serif; color: #fff; background: #0D1E31; padding: 2rem;">This part of Powder Day needs JavaScript switched on.</p></noscript>
+<script type="module" src="./day.js"></script>
+</body>
+</html>

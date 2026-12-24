@@ -1,0 +1,248 @@
+/*
+  A day on the mountain. Colours, type and spacing come from ../ui/tokens.css.
+
+  The frame, top to bottom: a thin bar (the way out, fourteen pips, skip), the clock and the part's name,
+  the stage (the thing you touch), and a paper slip of words and buttons where a thumb reaches.
+  Behind it all: a real frame from the game, drifting slowly.
+*/
+:root {
+  /* The one warm colour on the page: the stove in the first part. A proposal. The brand palette has no warm colours,
+     so this is here to be judged. Set it to transparent and the page is back inside the palette. */
+  --stove: rgb(242 166 90 / 0.4);
+}
+
+html, body { margin: 0; height: 100%; background: var(--hokkaido-night); overscroll-behavior: none; }
+
+.day {
+  position: fixed; inset: 0; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--s-3);
+  padding: max(var(--edge), env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right)) max(var(--edge), env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+  font-family: var(--text);
+}
+.day, .day *, .day *::before, .day *::after { box-sizing: border-box; }
+.day--away { visibility: hidden; }
+.day [hidden] { display: none !important; }
+/* Quick taps on Step, Scrape and the shovel are single presses, never a double-tap zoom. */
+.day button, .day a { touch-action: manipulation; }
+
+/* ---------- the backdrop ---------- */
+.day-plates { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--obsidian-peak); }
+.day-plate { position: absolute; inset: -4%; background: center / cover no-repeat; opacity: 0; transition: opacity 1100ms ease; animation: day-drift 46s ease-in-out infinite alternate; will-change: transform, opacity; }
+.day-plate.is-on { opacity: 1; }
+@keyframes day-drift { from { transform: scale(1) translate3d(-1%, 0.6%, 0); } to { transform: scale(1.05) translate3d(1%, -0.6%, 0); } }
+.day-shade {
+  position: absolute; inset: 0; transition: background-color 1200ms ease, opacity 700ms ease;
+  background-image: linear-gradient(to bottom, rgb(11 16 23 / 0.66), rgb(11 16 23 / 0.1) 30%, rgb(11 16 23 / 0) 50%, rgb(11 16 23 / 0.72));
+  background-color: rgb(11 16 23 / 0);
+}
+.day--dark .day-shade { background-color: rgb(11 16 23 / calc(0.78 - var(--wake, 0) * 0.56)); }
+.day--inside .day-shade { background-color: rgb(11 16 23 / 0.8); }
+.day-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1600ms ease; background: radial-gradient(70% 55% at 8% 92%, var(--stove), transparent 70%); }
+.day-glow.is-lit { opacity: 1; animation: day-flicker 3.4s ease-in-out infinite; }
+@keyframes day-flicker { 0%, 100% { opacity: 1; } 38% { opacity: 0.82; } 61% { opacity: 0.94; } 77% { opacity: 0.86; } }
+
+.day-top, .day-head, .day-stage, .day-slip { position: relative; z-index: 1; transition: opacity 600ms ease; }
+
+/* ---------- the bar ---------- */
+.day-top { display: flex; align-items: center; gap: var(--s-3); min-height: var(--target); }
+.day-out, .day-skip {
+  display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--target); padding: 0 var(--s-3);
+  color: var(--powder-white); background: var(--night-72); border: 0; border-radius: var(--r-sign); text-decoration: none; cursor: pointer; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.day-out { padding-left: var(--s-2); }
+.day-out:hover, .day-skip:hover { background: var(--night-92); }
+.day-out__mark svg { display: block; width: 1.125rem; height: 1.125rem; }
+.day-strip { flex: 1; min-width: 0; display: flex; align-items: center; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.day-strip li { flex: 1; height: 4px; border-radius: 1px; background: var(--white-28); transition: background-color var(--t-move) var(--ease), height var(--t-move) var(--ease); }
+.day-strip li.is-done { background: var(--powder-white); }
+.day-strip li.is-now { background: var(--spray-cyan); height: 10px; }
+.day[data-screen="cover"] .day-strip { visibility: hidden; }
+
+/* ---------- the clock and the name ---------- */
+.day-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-4); text-shadow: 0 1px 14px rgb(11 16 23 / 0.7); }
+.day-clock { margin: 0; font-family: var(--display); font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75; font-size: clamp(3rem, 1.6rem + 7vw, 6.5rem); line-height: 0.9; font-variant-numeric: tabular-nums lining-nums; }
+.day-clock:empty { display: none; }
+/* The name of the part takes focus when a part opens, so a screen reader reads it. It is not a control, so it shows no ring. */
+.day-title { outline: none; margin: 0; }
+.day[data-screen="beat"] .day-title { font-size: clamp(1.5rem, 1.15rem + 1.9vw, 2.5rem); }
+.day[data-screen="cover"] .day-title { font-size: var(--step-headline); font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75; text-transform: uppercase; line-height: 0.88; max-width: 8ch; }
+
+/* ---------- the stage ---------- */
+.day-stage { container-type: size; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-3); }
+
+/* ---------- the slip ---------- */
+.day-slip { justify-self: center; width: min(100%, 38rem); max-height: min(46vh, 26rem); overflow: auto; overscroll-behavior: contain; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-4); box-shadow: var(--lift-2); }
+.day--long .day-slip { max-height: min(66vh, 44rem); }
+.day[data-screen="cover"] .day-slip { justify-self: start; }
+.day-said { display: grid; gap: var(--s-2); }
+.day-line { animation: day-in 380ms var(--ease) both; }
+@keyframes day-in { from { opacity: 0; transform: translateY(6px); } }
+/* A line read from the safety file or the brand file carries a blue rule. Story lines carry none. */
+.day-line[data-from="S"], .day-line[data-from="C"] { font-weight: 600; border-left: 3px solid var(--glacier-bluebird); padding-left: var(--s-3); }
+.day-acts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.day-acts:empty { display: none; }
+.day-acts .lop-btn { flex: 1 1 auto; min-height: 3rem; }
+.day-hint { font-weight: 400; }
+
+.day--hide .day-top, .day--hide .day-head, .day--hide .day-stage, .day--hide .day-slip { opacity: 0; pointer-events: none; }
+.day--hide .day-shade { opacity: 0; }
+.day-back { position: absolute; z-index: 2; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: var(--s-1) var(--s-3); border-radius: var(--r-sign); background: var(--night-72); opacity: 0; pointer-events: none; transition: opacity 600ms ease 1200ms; white-space: nowrap; }
+.day--hide .day-back { opacity: 0.9; }
+.day-flash { position: absolute; inset: 0; z-index: 5; background: var(--powder-white); opacity: 0; pointer-events: none; }
+.day-flash.is-on { animation: day-flash 460ms ease-out; }
+@keyframes day-flash { from { opacity: 0.95; } to { opacity: 0; } }
+
+/* ---------- small jobs: round buttons ---------- */
+.day-hots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(var(--s-3), 4vw, var(--s-6)); }
+.day-hot { display: grid; justify-items: center; align-content: start; gap: var(--s-2); width: clamp(5.5rem, 26vw, 8.5rem); padding: 0; background: none; border: 0; color: var(--powder-white); font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.day-hot__ring { position: relative; width: clamp(4rem, 18vw, 5.5rem); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--night-72); box-shadow: inset 0 0 0 2px var(--white-28), var(--lift-1); transition: background-color var(--t-move) var(--ease), color var(--t-move) var(--ease), box-shadow var(--t-move) var(--ease), transform var(--t-press) var(--ease); }
+.day-hot__ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--spray-cyan); opacity: 0; animation: day-ask 2.6s ease-out infinite; }
+.day-hot:nth-child(2) .day-hot__ring::after { animation-delay: 0.5s; }
+.day-hot:nth-child(3) .day-hot__ring::after { animation-delay: 1s; }
+@keyframes day-ask { 0% { opacity: 0.7; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.32); } }
+.day-hot__ring svg { width: 56%; height: auto; display: block; }
+.day-hot:hover .day-hot__ring { box-shadow: inset 0 0 0 2px var(--spray-cyan), var(--lift-1); }
+.day-hot:active .day-hot__ring { transform: scale(0.95); }
+.day-hot.is-done { cursor: default; }
+.day-hot.is-done .day-hot__ring { background: var(--powder-white); color: var(--ink); box-shadow: inset 0 0 0 3px var(--glacier-bluebird), var(--lift-1); }
+.day-hot.is-done .day-hot__ring::after { display: none; }
+.day-hot__name { text-shadow: 0 1px 10px rgb(11 16 23 / 0.8); }
+
+/* ---------- the bulletin ---------- */
+.day-paper { position: relative; width: min(100%, 26rem); padding: var(--s-5) var(--s-5) 4.25rem; display: grid; gap: var(--s-2); transform: rotate(-1.2deg); }
+.day-paper p { margin: 0; }
+.day-paper__head { font-size: 1.25rem; color: var(--ink); padding-bottom: var(--s-2); border-bottom: 2px solid var(--ink); }
+.day-paper .lop-fine { color: var(--alpine-slate); }
+.day-pencil { position: absolute; right: var(--s-4); bottom: var(--s-3); padding: 0.05em 0.5em; border: 2px solid currentColor; border-radius: 50%; font-family: var(--display); font-weight: 700; font-size: 1.75rem; color: var(--alpine-slate); background: var(--powder-white); transform: rotate(-7deg) scale(0.6); opacity: 0; transition: opacity var(--t-move) var(--ease), transform var(--t-scene) var(--ease); }
+.day-pencil.is-on { opacity: 1; transform: rotate(-7deg) scale(1); }
+
+/* ---------- drawings ---------- */
+.day-draw { width: min(60cqw, 15rem, 100cqh * 0.86); filter: drop-shadow(0 12px 22px rgb(11 16 23 / 0.5)); }
+.day-draw svg { display: block; width: 100%; height: auto; }
+/* ---------- the bag ---------- */
+.day-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); width: min(100%, 34rem); }
+.day-item { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; padding: var(--s-2) var(--s-1); background: var(--snow-90); color: var(--obsidian-peak); border: 2px solid transparent; border-radius: var(--r-paper); box-shadow: var(--lift-1); font: inherit; text-align: center; cursor: pointer; transition: transform var(--t-press) var(--ease), background-color var(--t-quick) var(--ease), border-color var(--t-quick) var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.day-item:active { transform: scale(0.97); }
+.day-item__art svg { display: block; width: clamp(2.5rem, 11cqh, 4.5rem); height: auto; }
+.day-item__why { color: var(--alpine-slate); }
+.day-item__in { display: none; position: absolute; top: 4px; right: 4px; padding: 1px 6px; border-radius: 2px; background: var(--glacier-bluebird); color: var(--obsidian-peak); font-weight: 600; }
+.day-item[aria-pressed="true"] { background: var(--powder-white); border-color: var(--glacier-bluebird); }
+.day-item[aria-pressed="true"] .day-item__in { display: block; }
+
+/* ---------- the windscreen ---------- */
+.day-glass { position: relative; width: min(100cqw - 20px, 46rem, (100cqh - 20px) * 1.6); aspect-ratio: 16 / 10; overflow: hidden; border-radius: 30px 30px 10px 10px / 36px 36px 10px 10px; background: center 42% / cover no-repeat; box-shadow: 0 0 0 10px var(--obsidian-peak), var(--lift-2); }
+.day-frost { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity 900ms ease; }
+.day-frost.is-clear { opacity: 0; pointer-events: none; }
+.day-dash { position: absolute; left: -4%; right: -4%; bottom: 0; height: 13%; background: var(--obsidian-peak); border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none; }
+.day-dash::after { content: ""; position: absolute; left: 14%; top: 10%; width: 24%; aspect-ratio: 1; border-radius: 50%; border: 0.7rem solid #1a2330; }
+
+/* ---------- the road ---------- */
+/* The blown snow: a white sheet over the real road. The clock at the top stays readable through it. */
+.day-road { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 700ms ease; background: linear-gradient(to bottom, rgb(255 255 255 / 0.3) 0, rgb(255 255 255 / 0.93) 24%, rgb(244 249 253 / 0.97) 100%); }
+.day-road.is-white { opacity: 1; }
+/* Each roll moves you a little further up the road, towards the lights. */
+.day--driving .day-plate { transform-origin: 50% 52%; scale: calc(1 + var(--roll, 0) * 0.075); transition: opacity 1100ms ease, scale 900ms var(--ease); }
+[data-motion="calm"] .day--driving .day-plate, .day--driving[data-motion="calm"] .day-plate { transition: opacity 1100ms ease; }
+/* A fan of thrown snow for each scoop of the shovel. */
+.day-stage { position: relative; }
+.day-puff { position: absolute; left: 50%; top: 58%; width: 0; height: 0; pointer-events: none; }
+.day-puff span { position: absolute; left: -0.5rem; top: -0.5rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--powder-white); box-shadow: 0 0 10px rgb(255 255 255 / 0.7); animation: day-puff 700ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes day-puff { from { transform: rotate(var(--a)) translateX(0.5rem) scale(var(--s)); opacity: 0.95; } to { transform: rotate(var(--a)) translateX(var(--d)) scale(calc(var(--s) * 0.35)); opacity: 0; } }
+.day-under { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: min(100%, 40rem); }
+.day-under .day-pips { padding: var(--s-2) var(--s-3); border-radius: var(--r-sign); background: var(--night-72); }
+.day-see { margin: 0; padding: var(--s-1) var(--s-3); border-radius: var(--r-sign); background: var(--night-72); }
+.day-pips { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.day-pips li { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--powder-white); transition: background-color var(--t-quick) var(--ease); }
+.day-pips li.is-on { background: var(--powder-white); }
+
+/* ---------- the climb ---------- */
+/* Sits at the foot of the view, clear of the skier in the frame. */
+.day-breath { margin-top: auto; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: center; justify-items: start; gap: var(--s-1) var(--s-4); padding: var(--s-2) var(--s-5) var(--s-2) var(--s-3); border-radius: var(--r-sign); background: var(--night-72); }
+.day-breath__ring { grid-row: 1 / 3; width: 3.5rem; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--powder-white); background: rgb(255 255 255 / 0.08); animation: day-breathe 2.3s ease-in-out infinite; }
+@keyframes day-breathe { 0%, 100% { transform: scale(0.62); background-color: rgb(255 255 255 / 0.06); } 50% { transform: scale(1); background-color: rgb(92 200 242 / 0.3); } }
+.day-breath__ring.is-step { animation: day-breathe 2.3s ease-in-out infinite, day-ping 520ms ease-out; }
+@keyframes day-ping { from { box-shadow: inset 0 0 0 3px var(--powder-white), 0 0 0 0 rgb(255 255 255 / 0.8); } to { box-shadow: inset 0 0 0 3px var(--powder-white), 0 0 0 1.6rem rgb(255 255 255 / 0); } }
+.day-breath.is-rush { animation: day-rush 300ms ease-out; }
+@keyframes day-rush { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+.day-breath__name { margin: 0; font-size: 1.125rem; letter-spacing: 0.08em; text-shadow: 0 1px 10px rgb(11 16 23 / 0.8); }
+[data-motion="calm"] .day-breath__ring { animation: none; transform: scale(0.86); background-color: rgb(92 200 242 / 0.2); }
+
+/* ---------- the powder line ---------- */
+.day-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); width: min(100%, 40rem); }
+.day-fact { padding: var(--s-3); border-radius: var(--r-sign); background: var(--night-92); border-top: 3px solid var(--spray-cyan); }
+.day-fact.is-off { border-top: 3px dashed var(--powder-white); }
+.day-fact p { margin: 0; }
+.day-fact__k { text-transform: uppercase; letter-spacing: 0.06em; color: var(--birch-frost); }
+
+/* ---------- the camera ---------- */
+.day-finder { position: relative; flex: 1 1 auto; width: min(100%, 34rem); min-height: 5rem; max-height: 20rem; }
+.day-finder__c { position: absolute; width: 2.25rem; height: 2.25rem; border: 3px solid var(--powder-white); filter: drop-shadow(0 1px 3px rgb(11 16 23 / 0.7)); }
+.day-finder__c.c1 { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.day-finder__c.c2 { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.day-finder__c.c3 { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.day-finder__c.c4 { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.day-finder__dot { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--powder-white), 0 1px 4px 2px rgb(11 16 23 / 0.5); }
+.day-seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-sign); background: var(--night-92); max-width: 100%; }
+.day-seg__b { display: grid; align-content: center; min-height: var(--target); padding: var(--s-1) var(--s-3); background: none; border: 0; border-radius: 2px; color: var(--powder-white); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.day-seg__b[aria-pressed="true"] { background: var(--powder-white); color: var(--obsidian-peak); }
+.day-seg__b[aria-disabled="true"] { cursor: not-allowed; color: var(--birch-frost); }
+.day-seg__why { font-weight: 400; }
+.day-credit { width: min(100%, 24rem); padding: var(--s-5); display: grid; gap: var(--s-3); transform: rotate(1deg); animation: day-in 420ms var(--ease) both; }
+.day-credit p { margin: 0; }
+.day-credit dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--s-1) var(--s-4); align-items: baseline; }
+.day-credit dt { color: var(--alpine-slate); }
+.day-credit dd { margin: 0; }
+.day-credit__last { grid-column: 1 / -1; padding-top: var(--s-2); border-top: 1px solid var(--frost-line); color: var(--alpine-slate); }
+
+/* ---------- the ending ---------- */
+.day-sub { margin: var(--s-2) 0 0; font-size: var(--step-fine); text-transform: uppercase; letter-spacing: 0.06em; color: var(--alpine-slate); }
+.day-diary { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s-4); align-items: baseline; }
+.day-diary dt { color: var(--alpine-slate); }
+.day-diary dd { margin: 0; }
+.day-honest { display: grid; gap: var(--s-1); padding: var(--s-3); background: var(--morning-snow); border-left: 3px solid var(--glacier-bluebird); }
+.day-honest .day-line { border: 0; padding: 0; }
+.day-links { margin: 0; padding: 0; list-style: none; display: grid; }
+.day-links li { border-top: 1px solid var(--frost-line); padding: 0 0 var(--s-2); }
+.day-links a { display: flex; align-items: center; min-height: var(--target); font-weight: 600; }
+
+/* ---------- small and sideways screens ---------- */
+@media (max-width: 30rem) {
+  .day-facts { grid-template-columns: 1fr; }
+  .day-fact { display: flex; align-items: baseline; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-top: 0; border-left: 3px solid var(--spray-cyan); }
+  .day-fact.is-off { border-top: 0; border-left: 3px dashed var(--powder-white); }
+  .day-fact__k { flex: 0 0 4.5rem; }
+  .day-slip { padding: var(--s-3) var(--s-4); }
+}
+@media (max-height: 44rem) {
+  .day-item__why { display: none; }
+  .day-clock { font-size: clamp(2.5rem, 1.4rem + 5vw, 4.5rem); }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .day { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: var(--s-4); }
+  .day-top { grid-column: 1 / -1; }
+  .day-head { grid-column: 1; }
+  .day-stage { grid-column: 1; grid-row: 3; }
+  .day-slip { grid-column: 2; grid-row: 2 / 4; align-self: end; max-height: 100%; width: 100%; }
+  .day--long .day-slip { max-height: 100%; }
+  .day-clock { font-size: 2.5rem; }
+  /* A phone on its side: the three jobs sit in one row, and the bulletin lies flat so it fits the short stage. */
+  .day-hots { flex-wrap: nowrap; gap: var(--s-2); width: 100%; }
+  .day-hot { width: auto; flex: 1 1 0; min-width: 0; }
+  .day-hot__ring { width: 3.5rem; }
+  .day-paper { transform: none; padding: var(--s-3) var(--s-4) 3.5rem; }
+  .day-paper__head { font-size: 1.05rem; }
+}
+
+/* ---------- ?words ---------- */
+body.day-words-page { background: var(--powder-white); height: auto; }
+.day-words-page .day { position: static; display: block; overflow: visible; padding: var(--s-6) var(--edge); }
+.day-words { max-width: 72rem; margin: 0 auto; display: grid; gap: var(--s-4); }
+.day-words__verdict { font-weight: 600; padding: var(--s-3); background: var(--morning-snow); border-left: 3px solid var(--glacier-bluebird); max-width: none; }
+.day-words__verdict.is-bad { border-left-color: var(--obsidian-peak); background: var(--birch-frost); }
+.day-words__table { width: 100%; border-collapse: collapse; font-family: var(--text); font-size: var(--step-label); }
+.day-words__table th { text-align: left; padding: var(--s-2); border-bottom: 2px solid var(--obsidian-peak); }
+.day-words__table td { padding: var(--s-2); border-bottom: 1px solid var(--frost-line); vertical-align: top; }
+.day-words__table tr[data-from="S"] td:nth-child(2), .day-words__table tr[data-from="C"] td:nth-child(2) { color: var(--b2, #0F74A8); }
+.day-words__table tr[data-from="P"] td:nth-child(2) { color: var(--alpine-slate); }
+.day-words__table tr.is-bad td { background: var(--birch-frost); font-weight: 600; }
