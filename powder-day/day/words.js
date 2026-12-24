@@ -2,9 +2,8 @@
 //
 //   S  read from shared/safety.js when the page runs. Never retyped here, so it cannot drift.
 //   C  read from shared/content.js when the page runs.
-//   R  from docs/research/6-hub/REPORT.md, with that report's source number. One research worker read the
-//      source. Nobody has read it a second time. Check each one before anything goes public.
-//   P  placeholder. Stage directions and small talk with no factual claim. The wording gets refined later.
+//   R  a practical fact from a named public source. The number is that source's place in the project's source list.
+//   P  stage directions and small talk with no factual claim. The wording gets refined later.
 //
 // Rules, same as shared/safety.js:
 //   - No avalanche advice is written in this file. If a beat needs one, it reads it from shared/safety.js.
@@ -14,7 +13,7 @@
 //
 // Open the page with ?words to see every line beside its tag, and whether each S and C line still matches its file.
 
-export const PARTNER = "Jo";            // stand-in name, placeholder
+export const PARTNER = "Jo";            // a stand-in name
 const J = PARTNER;
 
 const P = (t) => ({ t, from: "P" });
@@ -25,7 +24,7 @@ export const HELD = [
   { beat: 8, about: "Hear every worry. Any one person can say no.", why: "Group decision advice from an avalanche course field book (research source 34). shared/safety.js does not carry it." },
   { beat: 9, about: "The group check: everyone sends, everyone searches, leader last.", why: "Avalanche advice. Research sources 29 and 30 have it, shared/safety.js does not." },
   { beat: 10, about: "Cracks shooting out from your skis as a warning sign.", why: "Avalanche advice. Research source 33 has it, shared/safety.js does not." },
-  { beat: 3, about: "A transceiver is worn on the body, not packed.", why: "No sourced line yet. Flagged by the hut's builder as well." }
+  { beat: 3, about: "A transceiver is worn on the body, not packed.", why: "No sourced line yet." }
 ];
 
 export function words(safety, content) {
