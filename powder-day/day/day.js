@@ -36,7 +36,10 @@ if (reduced) root.dataset.motion = "calm";
 const box = new Map(), throwaway = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v) };
 const real = (() => { try { const s = window.localStorage; s.getItem(KEY); return s; } catch { return null; } })();
 const store = q.has("stamps") || !real ? throwaway : real;
-const save = createSave(q.has("stamps") ? throwaway : undefined);
+// The ride down runs the game in a frame, and the game writes to the same card. After a ride this page reads the card again,
+// so that a stamp earned here later cannot write an old copy over the run the visitor just made.
+let save = createSave(q.has("stamps") ? throwaway : undefined);
+const reread = () => { if (!q.has("stamps")) save = createSave(); };
 STAMP_IDS.slice(0, Math.min(5, Math.max(0, Number(q.get("stamps")) || 0))).forEach((id) => save.stamp(id));
 
 const blank = (days = 0) => ({ v: 1, at: 0, kind: KINDS.includes(q.get("day")) ? q.get("day") : KINDS[Math.floor(Math.random() * KINDS.length)], picks: {}, days });
@@ -153,6 +156,7 @@ function ctxFor(beat) {
     hut: (start, after) => hut(start, (stampLine) => { if (alive()) after(stampLine); }),
     ride: (run, after) => { cleanups.push(ride(run, (r) => { if (alive()) after(r); })); },
     stamps: () => save.stampCount(), unlocked: () => save.gateUnlocked(), stampTotal: STAMP_IDS.length, mmss,
+    rider: () => (save.rider("ride") === "board" ? "board" : "ski"),   // the rider made in the town square
     // Everything but the picture goes away until the next touch or key, or until the time runs out.
     hideUI: (ms, after) => {
       root.classList.add("day--hide");
@@ -215,6 +219,7 @@ function ride(run, after) {
     over = true; clearInterval(watch); clearTimeout(timer);
     undo.splice(0).forEach((f) => { try { f(); } catch { /* the frame may be gone already */ } });
     wrap.remove(); root.inert = false; root.classList.remove("day--away");
+    reread();
     return true;
   };
   const close = (result) => { if (tidy()) after(result); };
@@ -272,7 +277,7 @@ function ending() {
     [E.labels.time, p.time],
     [E.labels.bag, (p.extras || []).map((id) => names[id]).join(", ") || T(E.labels.none)],
     [E.labels.shot, angle && T(angle.name)],
-    [E.labels.ride, p.ride && `${T(W[13].runs[p.ride.run] || W[13].runs.groomed)}, ${mmss(p.ride.time)}`]
+    [E.labels.ride, p.ride && `${T(W[13].runs[p.ride.run] || W[13].runs.groomed)}, ${mmss(p.ride.time)}${p.ride.on ? `, ${T(E.labels.on[p.ride.on] || E.labels.on.ski)}` : ""}`]
   ].filter(([, v]) => v);
   const n = save.stampCount();
 
@@ -312,7 +317,7 @@ function wordsView() {
 
 /* ---------- start ---------- */
 
-window.day = { get state() { return day; }, save, open, W };
+window.day = { get state() { return day; }, get save() { return save; }, open, W };
 if (q.has("words")) wordsView();
 else {
   const want = q.get("beat");

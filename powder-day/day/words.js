@@ -163,6 +163,10 @@ export function words(safety, content) {
       stamps: P("stamps on your card"),
       rideFull: P("Every stamp is on your card, so the deep snow is open to you."),
       ridePart: P("The deep snow stays shut until the card is full, so today you take the marked way down."),
+      on: {
+        ski: P("You ride on skis. The Town square in the village has a snowboard and your colours, if you would rather."),
+        board: P("You ride on your snowboard, the way you set it up in the Town square.")
+      },
       drop: P("Drop in"), noRide: P("Skip the ride"),
       runs: { gate: P("The deep snow"), groomed: P("The marked way") },
       rode: P(`Down. ${J} got all of it.`), rideCut: P("You pulled up early. The day carries on."),
@@ -181,7 +185,7 @@ export function words(safety, content) {
       same: P("Neither is the better day."),
       honest: [S(H.game), S(H.course), S(H.made)], never: S(H.never),
       training: P("Real training"), diary: P("Today"),
-      labels: { kind: P("The day"), time: P("Turn-back time"), bag: P("In the bag"), shot: P("The shot"), ride: P("Your run"), none: P("nothing extra") },
+      labels: { kind: P("The day"), time: P("Turn-back time"), bag: P("In the bag"), shot: P("The shot"), ride: P("Your run"), none: P("nothing extra"), on: { ski: P("on skis"), board: P("on a snowboard") } },
       stamps: P("stamps on your card"), hut: P("The rest are in the hut by the gate.")
     }
   };

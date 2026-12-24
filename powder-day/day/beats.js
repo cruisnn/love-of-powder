@@ -382,10 +382,11 @@ export const BEATS = [
           h("dl", {}, w.template.flatMap((line, i) => { const [k, rest] = T(line).split(": "); return rest ? [h("dt", { class: "lop-fine" }, k), h("dd", { class: "lop-label" }, T(who[i]))] : h("dd", { class: "day-credit__last lop-fine" }, k); }))));
         // Then it is your turn, on the real mountain. A full card opens the deep snow, the same rule as the gate.
         const full = ctx.unlocked(), run = full ? "gate" : "groomed";
-        ctx.say([`${T(w.got)} ${T(w.swap)}`, full ? w.rideFull : `${ctx.stamps()} of ${ctx.stampTotal} ${T(w.stamps)}. ${T(w.ridePart)}`]);
+        const on = ctx.rider();   // skis or a board, as set up in the town square
+        ctx.say([`${T(w.got)} ${T(w.swap)}`, full ? w.rideFull : `${ctx.stamps()} of ${ctx.stampTotal} ${T(w.stamps)}. ${T(w.ridePart)}`, w.on[on]]);
         ctx.acts([
           { text: w.drop, run: () => ctx.ride(run, (r) => {
-            if (r) ctx.pick("ride", r);
+            if (r) ctx.pick("ride", { ...r, on });
             ctx.say(r ? [w.rode, `${T(w.runs[r.run] || w.runs.groomed)}. ${T(w.stats.time)} ${ctx.mmss(r.time)}, ${T(w.stats.top).toLowerCase()} ${r.top} km/h.`] : [w.rideCut]);
             ctx.done(w.done, true);
           }) },
