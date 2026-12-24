@@ -4,7 +4,7 @@ import { symbol } from "../parts/symbols.js";
 import { closeButton, firstHeading } from "../parts/sheet.js";
 
 let group = 0;
-function punch(legend, options, value, onpick, note) {
+export function punch(legend, options, value, onpick, note) {
   const name = "punch-" + (++group);
   return h("fieldset.punch", null, h("legend", null, legend),
     h("div.punch-row", null, options.map(([v, text]) =>

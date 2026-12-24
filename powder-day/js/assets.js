@@ -8,7 +8,7 @@ import { hook, MAX_LAMPS } from "./atmos.js";
 import { LIFT_DIR, LIFT_SIDE, LIFT_YAW, LINE_OFF, CHAIR_GAP, PROPS, ROPE, POLES, from } from "./places.js";
 import { GATE } from "./course.js";
 import { fx } from "./fx.js";
-import { TOKENS, SIGNS_JA, BEYOND_THE_ROPES, STORY_LEAD } from "../../shared/content.js";
+import { TOKENS, SIGNS_JA, BEYOND_THE_ROPES, STORY_LEAD, KIT } from "../../shared/content.js";
 import { HONEST } from "../../shared/safety.js";
 
 const url = (file) => new URL("../assets/" + file, import.meta.url).href;
@@ -20,8 +20,9 @@ const OCC = /* glsl */`
 `;
 const made = new Map();
 // one material for each name (and each sidedness), built from the first copy the loader hands over
-export function packMaterial(src) {
-  const id = src.name + (src.side === THREE.DoubleSide ? "" : "|front");
+// own: a name for a set of its own, for something whose colours change (the rider), so nothing else changes with it
+export function packMaterial(src, own = "") {
+  const id = src.name + (src.side === THREE.DoubleSide ? "" : "|front") + (own ? "|" + own : "");
   let m = made.get(id);
   if (m) return m;
   m = new THREE.MeshStandardMaterial({
@@ -47,10 +48,10 @@ function glow(E) {
   const a = lerp(0.12, 1, clamp(E.lamp || 0, 0, 1));
   for (const m of made.values()) if (m.userData.glow) m.emissiveIntensity = m.userData.glow * a;
 }
-export function dress(root, { shadow = true } = {}) {
+export function dress(root, { shadow = true, own = "" } = {}) {
   root.traverse((o) => {
     if (!o.isMesh) return;
-    o.material = packMaterial(o.material);
+    o.material = packMaterial(o.material, own);
     o.castShadow = shadow; o.receiveShadow = true;
   });
   return root;
@@ -182,51 +183,80 @@ function fix(mesh, p, base, at, [nx, nz], roll = 0) {
   return mesh;
 }
 
-// ---------- the skier ----------
+// ---------- the rider ----------
 // A jointed figure, not a skinned one. Its root sits on the snow between the feet and faces +z; the scene aims the root
 // along the way it is travelling, and the "carve" clip does the rest: 0 s deepest to its right, 1 s tall, 2 s deepest to its left.
-export function skier(ctx) {
+// There are two figures, on skis and on a board, wearing one set of materials that belong to the rider alone, so the
+// visitor's colours change nothing else on the mountain. The board is fetched the first time someone chooses it.
+// The board figure rides left foot forward. Right foot forward is the same figure mirrored, with its turns mirrored to match.
+const HEX = Object.fromEntries(KIT.colours.map(([id, , hex]) => [id, hex]));
+const WEARS = { jacket: "jacket", sign_blue: "jacket", pants: "pants", helmet: "helmet", ski: "deck" };   // material name: the part of the kit that colours it
+const JOINT = /^(board|pelvis|spine|chest|head|arm|forearm|hand|thigh|shin|ski|pole)(_[LR])?$/;   // a part of the figure, as the model names it
+export function skier(ctx, { board = false } = {}) {
   const group = new THREE.Group();
   group.visible = false;
   group.rotation.order = "YXZ";
   ctx.scene.add(group);
-  let mixer = null, carve = null, stand = null, lean = 0, tall = 1, roll = 0, fold = 0;
+  const figs = { ski: null, board: null };
+  let lean = 0, tall = 1, roll = 0, fold = 0, worn = "", asked = false;
   const air = fx(ctx);   // the powder they throw, and the weather around them
+  const fetchFig = (name, loading) => loading.then((gltf) => {
+    const body = gltf.scene;
+    body.traverse((o) => {
+      if (!o.isMesh) return;
+      // the trouser cloth is also the gloves, the straps and the grips. Only the legs take the trouser colour, the trim stays dark.
+      const joint = JOINT.test(o.name) ? o.name : o.parent.name, trim = o.material.name === "pants" && !/^(pelvis|thigh|shin)/.test(joint);
+      o.material = packMaterial(o.material, trim ? "trim" : "rider");
+      o.castShadow = o.receiveShadow = true; o.frustumCulled = false;
+    });
+    body.scale.setScalar(1.15); body.visible = false;
+    group.add(body);
+    const mixer = new THREE.AnimationMixer(body);
+    const carve = mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, "carve"));
+    const stand = mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, "stand"));
+    carve.play(); carve.paused = true; carve.time = 1;
+    stand.play();
+    figs[name] = { body, mixer, carve, stand };
+    worn = "";
+  });
+  const fetchBoard = () => { if (asked) return null; asked = true; return fetchFig("board", new GLTFLoader().loadAsync(url("boarder.glb"))).catch((e) => { console.warn("The board did not arrive, so the rider stays on skis.", e); }); };
+  // the colours the visitor chose, painted onto the rider's own materials
+  function wear(kit) {
+    const now = kit.jacket + "|" + kit.pants + "|" + kit.helmet + "|" + kit.deck;
+    if (now === worn) return;
+    worn = now;
+    for (const [id, m] of made) { const hex = id.endsWith("|rider") && HEX[kit[WEARS[m.name]]]; if (hex) m.color.set(hex); }
+  }
   const part = {
     name: "skier", stats: null,
-    ready: new GLTFLoader().loadAsync(url("skier.glb")).then((gltf) => {
-      const body = dress(gltf.scene);
-      body.traverse((o) => { o.frustumCulled = false; });
-      body.scale.setScalar(1.15);
-      group.add(body);
-      mixer = new THREE.AnimationMixer(body);
-      carve = mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, "carve"));
-      stand = mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, "stand"));
-      carve.play(); carve.paused = true; carve.time = 1;
-      stand.play();
-      part.stats = { skier: 1 };
-    }),
+    ready: Promise.all([fetchFig("ski", new GLTFLoader().loadAsync(url("skier.glb"))), board ? fetchBoard() : null]).then(() => { part.stats = { skier: 1 }; }),
     update(S, E, camera, time, dt) {
-      const k = S.skier;
+      const k = S.skier, kit = S.kit;
       air.update(S, E, camera, time, dt);
       if (part.stats) part.stats.spray = air.stats.spray;
-      if (!k || !k.show || !mixer) { group.visible = false; return; }
+      if (kit && kit.ride === "board" && !asked) fetchBoard();
+      const fig = (kit && kit.ride === "board" && figs.board) || figs.ski;
+      if (!k || !k.show || !fig) { group.visible = false; return; }
       group.visible = true;
+      for (const f of [figs.ski, figs.board]) if (f) f.body.visible = f === fig;
+      if (kit) wear(kit);
+      const onBoard = fig === figs.board, flip = onBoard && kit.stance === "goofy" ? -1 : 1;
+      fig.body.scale.set(1.15 * flip, 1.15, 1.15);
       const e = dt > 0 ? 1 - Math.exp(-dt * 9) : 1;
       lean += (clamp(k.lean, -1, 1) - lean) * e;
-      // standing still at the top or the bottom, the figure stands; from a walking pace up it skis
+      // standing still at the top or the bottom, the figure stands; from a walking pace up it rides
       const want = k.air ? 0 : 1 - smooth(0.6, 3.2, k.v);
       tall += (want - tall) * (dt > 0 ? 1 - Math.exp(-dt * 5) : 1);
-      carve.time = clamp(1 + lean * (k.air ? 0.35 : 1), 0.02, 1.98);
-      carve.setEffectiveWeight(1 - tall); stand.setEffectiveWeight(tall);
-      mixer.update(dt);
+      fig.carve.time = clamp(1 + flip * lean * (k.air ? 0.35 : 1), 0.02, 1.98);
+      fig.carve.setEffectiveWeight(1 - tall); fig.stand.setEffectiveWeight(tall);
+      fig.mixer.update(dt);
       // a fall puts you on your side for a moment
       roll += ((k.stun > 0 ? Math.min(1, k.stun * 2.2) * 1.25 : 0) - roll) * e;
       // a tuck: folded forward and small. In the air after a pop the knees come up a little as well
       fold += (((k.tuck ? 1 : 0) + (k.air && k.stun <= 0 ? 0.35 : 0)) - fold) * (dt > 0 ? 1 - Math.exp(-dt * 8) : 1);
       group.scale.set(1, 1 - 0.2 * Math.min(1, fold), 1);
       group.position.set(k.x, k.y + (k.stun > 0 ? 0.12 * roll : 0), k.z);
-      group.rotation.set(k.pitch + 0.2 * Math.min(1, fold) * (k.air ? 0 : 1), k.a, roll);
+      group.rotation.set(k.pitch + (onBoard ? 0 : 0.2 * Math.min(1, fold) * (k.air ? 0 : 1)), k.a, roll);   // on a board you fold down over it, not forward
     }
   };
   return part;

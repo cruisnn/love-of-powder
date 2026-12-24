@@ -3,7 +3,7 @@
 // Facing downhill (+z), +x is the rider's left and the left of the screen.
 import { clamp, lerp, smooth, LIFT } from "./land.js";
 import { RUNS, FINISH_Z } from "./course.js";
-import { VIEWS, PROPS, LIFT_SIDE, LINE_OFF } from "./places.js";
+import { VIEWS, PROPS, LIFT_SIDE, LINE_OFF, SQUARE } from "./places.js";
 import { createBus } from "./bus.js";
 import { createSkier } from "./ski.js";
 
@@ -32,7 +32,8 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     speed: 0, alt: BASE_ALT, drop: 0, time: 0, progress: 0, air: false, paused: false, canSkip: false, quality: world.lite ? "lite" : "full"
   };
   // what the scenery needs to know each frame
-  const S = { phase: "loading", gate: "locked", day: 1, liftU: -1, skier: { show: false, x: 0, y: 0, z: 0, a: 0, pitch: 0, lean: 0, v: 0, air: false, high: 0, stun: 0, slide: false, tuck: false, give: 0 } };
+  // kit: the visitor's rider (shared/save.js). It changes how the rider looks and the track they leave, never how they ride.
+  const S = { phase: "loading", gate: "locked", day: 1, liftU: -1, kit: save.data.rider, skier: { show: false, x: 0, y: 0, z: 0, a: 0, pitch: 0, lean: 0, v: 0, air: false, high: 0, stun: 0, slide: false, tuck: false, give: 0 } };
 
   const ski = createSkier({ groundAt: world.groundAt, emit: (type, data) => { if (state.phase === "run") bus.emit(type, data); } });
   const k = ski.k;
@@ -44,7 +45,8 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
   // ---------- the camera ----------
   // a named view from places.js, as a place to stand and the way to face
   function stand(name) {
-    const v = VIEWS[name], x = v.pos[0], z = v.pos[2], y = g(x, z) + v.pos[1];
+    const base = VIEWS[name], v = (innerHeight >= innerWidth && base.tall) || base;   // a view may stand somewhere else on an upright screen
+    const x = v.pos[0], z = v.pos[2], y = g(x, z) + v.pos[1];
     const dx = v.look[0] - x, dz = v.look[2] - z, dy = g(v.look[0], v.look[2]) + v.look[1] - y;
     return { x, y, z, yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), fov: v.fov, roll: 0 };
   }
@@ -131,7 +133,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
   let placeTimer = null;
   function goBase(secs) {
     to("base");
-    shift(() => { mode = "hold"; rest = stand("plaza"); lift = null; S.skier.show = false; S.liftU = -1; }, secs);
+    shift(() => { mode = "hold"; rest = stand("plaza"); lift = null; standInSquare(); S.liftU = -1; }, secs);
     light(BASE_HOUR[save.data.rides % 5]);
   }
   function beginLift() {
@@ -147,6 +149,10 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     to("top");
     cutTo(() => { mode = "hold"; rest = stand("top"); lift = null; standAtTop(); S.liftU = -1; if (day === 0) hour = 2.25; });
     if (day === 0) light(3.3, 0.05); else light(RIDE_HOUR[day]);
+  }
+  // in the village your rider waits in the town square
+  function standInSquare() {
+    Object.assign(S.skier, { show: true, x: SQUARE.x, y: g(SQUARE.x, SQUARE.z), z: SQUARE.z, a: SQUARE.a, pitch: 0, lean: 0, v: 0, air: false, high: 0, stun: 0, slide: false, tuck: false, give: 0 });
   }
   function standAtTop() {
     const s = RUNS.groomed.start, sk = S.skier;
@@ -209,6 +215,8 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
   };
   const kd = key(true), ku = key(false), blur = () => { keys = {}; drag = null; dragSteer = 0; };
   addEventListener("keydown", kd); addEventListener("keyup", ku); addEventListener("blur", blur);
+  // turn the phone in the square and the camera steps round, so the rider stays clear of the card
+  addEventListener("resize", () => { if (state.phase === "base" && state.place === "square" && mode === "hold" && !placeTimer) rest = stand("square"); });
   const pd = (e) => { if (state.phase !== "run" || state.paused || drag) return; drag = { id: e.pointerId, x: e.clientX }; };
   const pm = (e) => { if (!drag || e.pointerId !== drag.id) return; dragSteer = -clamp((e.clientX - drag.x) / clamp(innerWidth * 0.16, 56, 150), -1, 1); };
   const pu = (e) => { if (drag && e.pointerId === drag.id) { drag = null; dragSteer = 0; } };
@@ -282,6 +290,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     if (state.phase === "lift" || state.phase === "run") { hudClock += dt; if (hudClock >= 0.1) { hudClock = 0; bus.emit("hud"); } }
 
     S.phase = state.phase; S.gate = state.gate; S.day = day;
+    S.kit = save.data.rider; world.snow.U.uBoard.value = S.kit.ride === "board" ? 1 : 0;
     view.pos[0] = cam.x; view.pos[1] = cam.y; view.pos[2] = cam.z;
     view.yaw = cam.yaw; view.pitch = cam.pitch; view.roll = cam.roll; view.fov = cam.fov;
     view.hour = hour; view.veil = clamp(veil, 0, 1); view.free = mode === "lift";
@@ -298,7 +307,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     begin({ phase = "title", run = "groomed", z = null, place = null, t = null } = {}) {
       state.loaded = 1; bus.emit("load", { p: 1 });
       paintGate();
-      if (phase === "title") { to("title"); return; }
+      if (phase === "title") { standInSquare(); to("title"); return; }
       day = save.data.rides > 0 ? (save.data.rides - 1) % 5 : 1;
       if (phase === "base") { goBase(0); if (place && place !== "plaza") acts.place({ place }); }
       else if (phase === "lift") { beginLift(); if (t !== null) { lift.t = t; lift.show = Math.max(0, SHOTS.findIndex((s) => t < s[1])); lift.said = t > 1.4; } }

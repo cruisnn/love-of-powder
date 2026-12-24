@@ -1,4 +1,4 @@
-// 7.8 The village. One signpost, six signs. The camera goes to the place, the panel opens when it gets there.
+// 7.8 The village. One signpost, seven signs. The camera goes to the place, the panel opens when it gets there.
 import { h } from "../parts/dom.js";
 import { symbol } from "../parts/symbols.js";
 import { sign, post, arrowKeys } from "../parts/signs.js";
@@ -19,6 +19,7 @@ export function villageView(ctx) {
     sign({ id: "chair", name: "Chairlift", word: content.SIGNS_JA.lift, sub: "Up to the three signs", sym: "chair", tone: "blue", dir: "right", size: "sign--big", onclick: () => game.act("ride") }),
     sign({ id: "lodge", name: "Lodge", sub: "Films by Blaize Kelly", tone: "white", dir: "right", onclick: go("lodge") }),
     sign({ id: "shelf", name: "Window sill", sub: sill, tone: "white", dir: "left", onclick: go("shelf") }),
+    sign({ id: "square", name: "Town square", sub: "Your rider and your colours", tone: "white", dir: "left", onclick: go("square") }),
     sign({ id: "story", name: "Story", sub: "How it started", tone: "white", dir: "right", onclick: go("story") }),
     // The side quest is a page of its own (powder-day/day/). Its Village button comes back here.
     sign({ id: "day", name: "Day on the mountain", sub: "One backcountry day, start to finish", tone: "white", dir: "left", attrs: { role: "link" }, onclick: () => { location.href = new URL("./day/", location.href).href; } }),

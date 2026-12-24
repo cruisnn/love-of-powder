@@ -179,6 +179,10 @@ export function packed(x, z) {
   return along(WAYS, x, z) * smooth(1380, 1396, z);
 }
 
+// ---------- the town square ----------
+// The trodden ground between the lodge and the hatch. The visitor's rider stands here whenever nobody is riding.
+export const SQUARE = { x: -33, z: 1494, a: -0.24 };
+
 // ---------- where the camera stands ----------
 // pos: x, metres above the snow, z. look: a point in the world (its height is metres above the snow there too).
 export const VIEWS = {
@@ -187,6 +191,9 @@ export const VIEWS = {
   lodge: { pos: [from(LODGE, -1.2, 13).x, 1.7, from(LODGE, -1.2, 13).z], look: [from(LODGE, -2.4, 4.5).x, 2.6, from(LODGE, -2.4, 4.5).z], fov: 50 },
   shelf: { pos: [from(LODGE, 3.8, 9.2).x, 1.6, from(LODGE, 3.8, 9.2).z], look: [from(LODGE, 3.6, 4.5).x, 1.8, from(LODGE, 3.6, 4.5).z], fov: 46 },
   story: { pos: [from(CABIN, 1.6, 11.5).x, 1.7, from(CABIN, 1.6, 11.5).z], look: [CABIN.x, 2.3, CABIN.z], fov: 50 },
+  // close to your rider. On a wide screen the rider stands left of the card, on an upright one above it.
+  square: { pos: [SQUARE.x - 4.4, 1.5, SQUARE.z + 5.4], look: [SQUARE.x + 1.1, 0.8, SQUARE.z + 0.9], fov: 42,
+    tall: { pos: [SQUARE.x - 3.6, 1.1, SQUARE.z + 4.6], look: [SQUARE.x, -0.62, SQUARE.z], fov: 50 } },
   chair: { pos: [-104, 1.9, 1433], look: [-116.5, 4.2, 1410], fov: 56 },
   top: { pos: [18.3, 2.2, 50], look: [-160, 250, 1300], fov: 58 },
   gate: { pos: [37.4, 1.9, 90.2], look: [45.75, 2.1, 100], fov: 56 }   // behind the hut, on the line through the gate, with the board on your left

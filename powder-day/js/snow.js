@@ -7,7 +7,7 @@ import { hook } from "./atmos.js";
 const TRACK_N = 2048, TRACK_Z0 = 40, TRACK_Z1 = 1420;
 
 const PARS = /* glsl */`
-uniform sampler2D uTrack; uniform vec2 uTrackZ; uniform float uReveal; uniform float uTrackAmt;
+uniform sampler2D uTrack; uniform vec2 uTrackZ; uniform float uReveal; uniform float uTrackAmt; uniform float uBoard;
 vec3 lopFacetA; vec3 lopFacetB; float lopDotA; float lopDotB; float lopFacetMix; float lopGlintAmt; float lopAO; float lopSnow;
 float lopH1( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * 0.1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
 vec3 lopH3( vec3 p ) { p = fract( p * vec3( 0.1031, 0.1030, 0.0973 ) ); p += dot( p, p.yxz + 33.33 ); return fract( ( p.xxy + p.yxx ) * p.zyx ); }
@@ -128,7 +128,8 @@ const SURFACE = /* glsl */`
 		float inv = inversesqrt( 1.0 + t.y * t.y ), d = ( wp.x - t.x ) * inv;
 		if ( abs( d ) < 4.0 ) {
 			float turn = abs( t.z ), start = t.a * ( 1.0 - 0.78 * groom ) * smoothstep( uReveal, uReveal - 1.5, wp.z );
-			float gap = 0.34 + 0.3 * turn, hw = 0.5 * ( 0.12 + 0.3 * pow( turn, 1.2 ) );
+			// two skis leave two grooves, a board leaves one wider band
+			float gap = ( 0.34 + 0.3 * turn ) * ( 1.0 - uBoard ), hw = 0.5 * mix( 0.12 + 0.3 * pow( turn, 1.2 ), 0.27 + 0.22 * turn, uBoard );
 			float e = abs( abs( d ) - gap * 0.5 ), q = e / hw, soft = max( fp * 0.7, 0.012 );
 			cut = ( 1.0 - smoothstep( hw - soft, hw + soft, e ) ) * min( 1.0, hw / soft ) * start * uTrackAmt;
 			// the groove and the little wall of snow pushed up beside it
@@ -192,7 +193,7 @@ export function createSnow() {
   const data = new Float32Array(TRACK_N * 4);
   const track = new THREE.DataTexture(data, TRACK_N, 1, THREE.RGBAFormat, THREE.FloatType);
   track.minFilter = track.magFilter = THREE.NearestFilter; track.needsUpdate = true;
-  const U = { uTrack: { value: track }, uTrackZ: { value: new THREE.Vector2(TRACK_Z0, 1 / (TRACK_Z1 - TRACK_Z0)) }, uReveal: { value: TRACK_Z0 }, uTrackAmt: { value: 1 } };
+  const U = { uTrack: { value: track }, uTrackZ: { value: new THREE.Vector2(TRACK_Z0, 1 / (TRACK_Z1 - TRACK_Z0)) }, uReveal: { value: TRACK_Z0 }, uTrackAmt: { value: 1 }, uBoard: { value: 0 } };
   // the game draws the line as the skier makes it
   const SCALE = (TRACK_N - 1) / (TRACK_Z1 - TRACK_Z0);
   let dirty = false, lf = -1, lx = 0, ls = 0, lt = 0, la = 0;

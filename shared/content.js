@@ -132,5 +132,25 @@ export const SIGNS_JA = {
   needsNativeCheck: true
 };
 
+// The town square: your rider, and how you ride. Every choice is free and none of them changes the riding.
+// The colour names and the kit are made up. No brand, no real person's outfit.
+export const KIT = {
+  rides: [["ski", "Skis"], ["board", "Snowboard"]],
+  stances: [["regular", "Left foot forward"], ["goofy", "Right foot forward"]],
+  parts: [["jacket", "Jacket"], ["pants", "Trousers"], ["helmet", "Helmet"], ["deck", "Skis", "Board"]],
+  colours: [
+    ["bluebird", "Bluebird", "#1496D4"], ["torii", "Torii red", "#C2372B"], ["larch", "Larch gold", "#E2A420"], ["moss", "Moss", "#4C7A45"],
+    ["plum", "Plum", "#74407A"], ["blossom", "Blossom", "#E78FA9"], ["snow", "Snow", "#EEF3F8"], ["night", "Night", "#111A26"]
+  ],
+  words: {
+    ride: "Choose how you ride",
+    same: "Same mountain, your way down.",
+    stance: "Which foot leads",
+    either: "Neither one is the right one. Go with what feels natural.",
+    free: "Every colour is free. None of them makes you faster.",
+    quiet: "The square is quiet for now. This game has no chat and no accounts, and your rider lives in this browser only."
+  }
+};
+
 export const SIGN_OFF = "See you at the next snowfall.";
 export const HASHTAGS = ["#loveofpowder", "#powdertothepeople", "#snowobsessed"];

@@ -15,6 +15,7 @@ import { sillPanel } from "./views/sill.js";
 import { storyPanel } from "./views/story.js";
 import { boardPanel } from "./views/board.js";
 import { trainingPanel } from "./views/training.js";
+import { squarePanel } from "./views/square.js";
 
 const here = new URL("./", import.meta.url);
 const FONTS = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@75..100,500..800&display=swap";
@@ -24,8 +25,8 @@ const VIEWS = {
   loading: ["title", titleView], title: ["title", titleView], base: ["village", villageView], lift: ["lift", hudView],
   top: ["summit", summitView], gate: ["hut", hutView], run: ["run", hudView], finish: ["finish", finishView]
 };
-const PANELS = { settings: settingsPanel, lodge: filmsPanel, shelf: sillPanel, story: storyPanel, board: boardPanel, training: trainingPanel };
-const PLACES = ["lodge", "shelf", "story"]; // village places that open a panel when the camera arrives
+const PANELS = { settings: settingsPanel, lodge: filmsPanel, shelf: sillPanel, story: storyPanel, board: boardPanel, training: trainingPanel, square: squarePanel };
+const PLACES = ["lodge", "shelf", "story", "square"]; // village places that open a panel when the camera arrives
 
 export function mountUI(root, game, { content, safety, save, flags = {} }) {
   const undo = bin(), state = game.state;

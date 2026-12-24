@@ -3,6 +3,8 @@
 const KEY = "lop.powder-day.v1";
 export const STAMP_IDS = ["kit", "forecast", "partner", "beacon", "rules"];
 export const RUN_IDS = ["groomed", "park", "gate"];
+// The visitor's rider. Every choice is free and none of them changes how fast or how well you ride.
+export const RIDER = { ride: "ski", stance: "regular", jacket: "bluebird", pants: "night", helmet: "snow", deck: "night" };
 
 const blank = () => ({
   v: 1,
@@ -11,6 +13,7 @@ const blank = () => ({
   rides: 0,                                      // chairlift rides taken
   runs: {},                                      // run id -> { count, best (seconds), top (km/h) }
   seen: {},                                      // one-off hints already shown
+  rider: { ...RIDER },                           // ride: ski | board, stance: regular | goofy, and a colour id for each part
   settings: { motion: "auto", sound: false, quality: "auto" } // motion: auto | reduced | full, quality: auto | lite | full
 });
 
@@ -24,7 +27,7 @@ export function createSave(storage) {
       const got = JSON.parse(raw);
       if (got && got.v === 1) {
         const base = blank();
-        data = { ...base, ...got, stamps: { ...base.stamps, ...got.stamps }, settings: { ...base.settings, ...got.settings }, runs: { ...got.runs }, seen: { ...got.seen } };
+        data = { ...base, ...got, stamps: { ...base.stamps, ...got.stamps }, settings: { ...base.settings, ...got.settings }, runs: { ...got.runs }, seen: { ...got.seen }, rider: { ...base.rider, ...got.rider } };
         if (!Array.isArray(data.glasses)) data.glasses = [];
       }
     }
@@ -62,6 +65,8 @@ export function createSave(storage) {
 
     setting(key, value) { if (value === undefined) return data.settings[key]; data.settings[key] = value; write("settings"); return value; },
 
-    reset() { data = blank(); write("reset"); }
+    rider(key, value) { if (value === undefined) return data.rider[key]; if (!(key in RIDER) || data.rider[key] === value) return value; data.rider[key] = value; write("rider"); return value; },
+
+    reset() { const rider = data.rider; data = blank(); data.rider = rider; write("reset"); }   // progress goes, the rider you made stays
   };
 }
