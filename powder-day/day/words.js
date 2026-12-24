@@ -40,7 +40,8 @@ export function words(safety, content) {
       start: P("Start the day"), resume: P("Pick the day back up"), again: P("Start a new day"),
       skip: P("Skip this bit"), on: P("Carry on"), out: P("Village"), stampNew: P("New stamp on your card"),
       stampHad: P("You already had this stamp"), stampNone: P("No stamp this time. The hut will still be there."),
-      minutes: P("About 12 minutes. It saves after every part, and every part can be skipped.")
+      minutes: P("About 12 minutes. It saves after every part, and every part can be skipped."),
+      rideName: P("The ride down"), rideOut: P("Back to the day"), rideWait: P("Skis on. The mountain is on its way.")
     },
     kinds: {
       clear: P("clear"), closing: P("cloud coming in"), knee: P("clear, and a sore knee")
@@ -158,6 +159,14 @@ export function words(safety, content) {
       shutter: P("Shutter"), got: P("Got it."), swap: P(`Then you ski, and ${J} films you. Same rule.`),
       headline: C(content.CREDIT.headline), template: content.CREDIT.template.map(C),
       credit: { rider: P(J), filmed: P("You"), where: P("A mountain with no name on the sign") },
+      // Your own run is the real mountain. The deep snow opens to a full stamp card, the same rule as the gate.
+      stamps: P("stamps on your card"),
+      rideFull: P("Every stamp is on your card, so the deep snow is open to you."),
+      ridePart: P("The deep snow stays shut until the card is full, so today you take the marked way down."),
+      drop: P("Drop in"), noRide: P("Skip the ride"),
+      runs: { gate: P("The deep snow"), groomed: P("The marked way") },
+      rode: P(`Down. ${J} got all of it.`), rideCut: P("You pulled up early. The day carries on."),
+      stats: { head: P("Down"), time: P("Time"), top: P("Top speed"), drop: P("Dropped") },
       done: [P("Both names on it.")]
     },
     14: {
@@ -172,7 +181,7 @@ export function words(safety, content) {
       same: P("Neither is the better day."),
       honest: [S(H.game), S(H.course), S(H.made)], never: S(H.never),
       training: P("Real training"), diary: P("Today"),
-      labels: { kind: P("The day"), time: P("Turn-back time"), bag: P("In the bag"), shot: P("The shot"), none: P("nothing extra") },
+      labels: { kind: P("The day"), time: P("Turn-back time"), bag: P("In the bag"), shot: P("The shot"), ride: P("Your run"), none: P("nothing extra") },
       stamps: P("stamps on your card"), hut: P("The rest are in the hut by the gate.")
     }
   };

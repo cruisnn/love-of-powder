@@ -195,6 +195,44 @@ html, body { margin: 0; height: 100%; background: var(--hokkaido-night); overscr
 .day-credit dd { margin: 0; }
 .day-credit__last { grid-column: 1 / -1; padding-top: var(--s-2); border-top: 1px solid var(--frost-line); color: var(--alpine-slate); }
 
+/* ---------- the ride down: the real mountain in a frame over the whole page ---------- */
+.day-ride, .day-ride * { box-sizing: border-box; }
+.day-ride { position: fixed; inset: 0; z-index: 40; background: var(--obsidian-peak); animation: day-ride-in 500ms ease both; }
+@keyframes day-ride-in { from { opacity: 0; } }
+.day-ride__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.day-ride [hidden] { display: none !important; }
+.day-ride__wait {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s-3);
+  color: var(--powder-white); background: var(--obsidian-peak); transition: opacity 600ms ease;
+}
+.day-ride__wait.is-off { opacity: 0; pointer-events: none; }
+.day-ride__wait p { margin: 0; }
+.day-ride__bar { width: 7rem; height: 2px; background: linear-gradient(90deg, transparent, var(--powder-white), transparent) 0 0 / 50% 100% no-repeat; animation: day-ride-bar 1400ms ease-in-out infinite alternate; opacity: 0.7; }
+@keyframes day-ride-bar { to { background-position: 100% 0; } }
+.day-ride__out {
+  position: absolute; left: 50%; top: calc(var(--s-3) + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--target); padding: 0 var(--s-3) 0 var(--s-2);
+  color: var(--powder-white); background: var(--night-72); border: 0; border-radius: var(--r-sign); cursor: pointer; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.day-ride__out:hover { background: var(--night-92); }
+/* On a phone the game's speed card and pause tab fill the top row, so the way out sits under the pause tab. */
+@media (max-width: 700px) {
+  .day-ride__out { left: auto; transform: none; right: calc(var(--s-3) + env(safe-area-inset-right, 0px)); top: calc(4.75rem + env(safe-area-inset-top, 0px)); }
+}
+.day-ride__card {
+  position: absolute; left: 50%; bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  width: min(100% - 2rem, 24rem); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-3); box-shadow: var(--lift-2);
+  animation: day-ride-card 420ms var(--ease) both;
+}
+@keyframes day-ride-card { from { opacity: 0; transform: translate(-50%, 10px); } }
+.day-ride__card p, .day-ride__card dl, .day-ride__card dd { margin: 0; }
+.day-ride__card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s-4); align-items: baseline; }
+.day-ride__card dt { color: var(--alpine-slate); }
+.day-ride__card .lop-btn { min-height: 3rem; touch-action: manipulation; }
+[data-motion="calm"] .day-ride, [data-motion="calm"] .day-ride__card, [data-motion="calm"] .day-ride__bar { animation: none; }
+@media (prefers-reduced-motion: reduce) { .day-ride, .day-ride__card, .day-ride__bar { animation: none; } }
+
 /* ---------- the ending ---------- */
 .day-sub { margin: var(--s-2) 0 0; font-size: var(--step-fine); text-transform: uppercase; letter-spacing: 0.06em; color: var(--alpine-slate); }
 .day-diary { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s-4); align-items: baseline; }

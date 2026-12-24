@@ -151,6 +151,8 @@ function ctxFor(beat) {
     clock: setClock,
     flash: () => { if (reduced) return; flash.classList.remove("is-on"); void flash.offsetWidth; flash.classList.add("is-on"); },
     hut: (start, after) => hut(start, (stampLine) => { if (alive()) after(stampLine); }),
+    ride: (run, after) => { cleanups.push(ride(run, (r) => { if (alive()) after(r); })); },
+    stamps: () => save.stampCount(), unlocked: () => save.gateUnlocked(), stampTotal: STAMP_IDS.length, mmss,
     // Everything but the picture goes away until the next touch or key, or until the time runs out.
     hideUI: (ms, after) => {
       root.classList.add("day--hide");
@@ -191,6 +193,61 @@ function hut(start, after) {
   });
 }
 
+/* ---------- the ride down: the real mountain, in a frame of its own ---------- */
+// The game's page puts its engine on its own window. This page opens it straight on a run, waits for the engine,
+// listens for the end of the run and takes the frame away again. Nothing in the game's files changes for it.
+// after(result) gets { run, time, top, drop }, or null when the rider came back early. The return value tidies up.
+const mmss = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+function ride(run, after) {
+  const at = new URL("../", import.meta.url);
+  at.search = new URLSearchParams({ phase: "run", run, j: day.kind === "closing" ? "3.62" : "2.6", nobar: "1", ...(store === throwaway ? { fresh: "1" } : {}) }).toString();
+  const R = W[13], frame = h("iframe", { class: "day-ride__frame", title: T(U.rideName), src: at.href });
+  const out = h("button", { type: "button", class: "day-ride__out lop-label", onclick: () => close(null) }, h("span", { class: "day-out__mark", html: chevron() }), T(U.rideOut));
+  const card = h("div", { class: "day-ride__card lop-paper lop-on-light", hidden: true });
+  // The game opens on its own title and loading ticket. A plain curtain holds the day's mood until the snow is under the skis.
+  const curtain = h("div", { class: "day-ride__wait" }, h("p", { class: "lop-label" }, T(U.rideWait)), h("span", { class: "day-ride__bar", "aria-hidden": "true" }));
+  const wrap = h("div", { class: "day-ride" }, frame, curtain, out, card);
+  const lift = () => { if (curtain.isConnected) { curtain.classList.add("is-off"); setTimeout(() => curtain.remove(), 700); } };
+  let over = false, engine = null, timer = 0, hooked = false, ticks = 0;
+  const undo = [];
+  const tidy = () => {
+    if (over) return false;
+    over = true; clearInterval(watch); clearTimeout(timer);
+    undo.splice(0).forEach((f) => { try { f(); } catch { /* the frame may be gone already */ } });
+    wrap.remove(); root.inert = false; root.classList.remove("day--away");
+    return true;
+  };
+  const close = (result) => { if (tidy()) after(result); };
+  const finished = (r) => {
+    const result = { run: r.run, time: r.time, top: r.top, drop: r.drop };
+    const cell = (k, v) => [h("dt", { class: "lop-fine" }, T(k)), h("dd", { class: "lop-label lop-num" }, v)];
+    const on = h("button", { type: "button", class: "lop-btn", onclick: () => close(result) }, T(U.on));
+    card.replaceChildren(
+      h("p", { class: "day-ride__head lop-small-title" }, `${T(R.stats.head)}. ${T(R.runs[r.run] || R.runs.groomed)}.`),
+      h("dl", {}, [...cell(R.stats.time, mmss(r.time)), ...cell(R.stats.top, `${r.top} km/h`), ...cell(R.stats.drop, `${r.drop} m`)]), on);
+    timer = setTimeout(() => { card.hidden = false; out.hidden = true; on.focus({ preventScroll: true }); status.textContent = `${T(R.stats.head)}. ${T(R.stats.time)} ${mmss(r.time)}.`; }, reduced ? 200 : 1400);
+  };
+  // The engine arrives a little after the page does. Once it is there: its own finish ticket stays out of the way, and this page hears the run end.
+  const watch = setInterval(() => {
+    let w = null;
+    if (++ticks > 200) { clearInterval(watch); lift(); return; }   // 40 seconds: show whatever the frame has to say
+    try { w = frame.contentWindow; engine = w && w.game; } catch { engine = null; }
+    if (!engine || !engine.on) return;
+    if (!hooked) {
+      hooked = true;
+      try { w.document.head.append(Object.assign(w.document.createElement("style"), { textContent: '.pd[data-phase="finish"] { display: none !important; }' })); } catch { /* the ticket shows for a moment, no harm */ }
+      undo.push(engine.on("finish", finished));
+      undo.push(engine.on("phase", ({ phase }) => { if (phase !== "run" && phase !== "finish" && phase !== "loading") close(null); }));
+    }
+    if (engine.state.phase !== "run") return;
+    clearInterval(watch); lift();
+    try { w.focus(); } catch { /* keys work after the first touch instead */ }
+  }, 200);
+  root.inert = true; root.classList.add("day--away");
+  document.body.append(wrap);
+  return tidy;
+}
+
 /* ---------- the cover and the ending ---------- */
 
 function cover() {
@@ -214,7 +271,8 @@ function ending() {
     [E.labels.kind, T(W.kinds[day.kind])],
     [E.labels.time, p.time],
     [E.labels.bag, (p.extras || []).map((id) => names[id]).join(", ") || T(E.labels.none)],
-    [E.labels.shot, angle && T(angle.name)]
+    [E.labels.shot, angle && T(angle.name)],
+    [E.labels.ride, p.ride && `${T(W[13].runs[p.ride.run] || W[13].runs.groomed)}, ${mmss(p.ride.time)}`]
   ].filter(([, v]) => v);
   const n = save.stampCount();
 
@@ -225,7 +283,7 @@ function ending() {
     h("p", { class: "day-line lop-body lop-num" }, `${n} of ${STAMP_IDS.length} ${T(E.stamps)}.${n < STAMP_IDS.length ? ` ${T(E.hut)}` : ""}`),
     h("div", { class: "day-honest" }, E.honest.map(line), line(E.never)),
     h("h2", { class: "day-sub lop-label" }, T(E.training)),
-    h("ul", { class: "day-links" }, safety.TRAINING.map((t) => h("li", { class: "lop-fine" }, link(t.url, t.name), `, ${t.by}. ${t.where}.`)))
+    h("ul", { class: "day-links" }, safety.TRAINING.map((t) => h("li", { class: "lop-fine" }, link(t.url, t.name), `${t.by}. ${t.where}.`)))
   );
   slip.scrollTop = 0;
   setActs([{ text: U.again, run: () => { day = blank(day.days); open(0); } }, { text: U.out, run: () => { location.href = "../"; }, quiet: true }]);
