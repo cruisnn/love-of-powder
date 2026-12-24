@@ -32,6 +32,13 @@ const ITEM = {
   flask: item("thermos"), gloves: item("gloves"), onigiri: item("snack")
 };
 
+// The road-edge arrow that hangs over a snow country road: red and white bands, pointing down at the shoulder.
+const RED = "#C4303F", PALE = "#E9EFF7";
+const ARROW = `<path d="M24 0v12M40 0v12" stroke="${S2}" stroke-width="3"/>
+  <path d="M20 10h24v86H20z" fill="${PALE}"/><path d="M20 10h24v17H20zM20 44h24v17H20zM20 78h24v18H20z" fill="${RED}"/>
+  <path d="M2 96h60L32 146z" fill="${RED}"/><path d="M11.600 112h40.800l-9.600 16H21.200z" fill="${PALE}"/>
+  <path d="M32 10h12v86h18L32 146z" fill="${N}" opacity="0.16"/>`;
+
 const pips = (n) => h("ol", { class: "day-pips", "aria-hidden": "true" }, Array.from({ length: n }, () => h("li", {})));
 const fill = (ol, n) => [...ol.children].forEach((li, i) => li.classList.toggle("is-on", i < n));
 const has = (ctx, id) => (ctx.picks.extras || []).includes(id);
@@ -216,16 +223,23 @@ export const BEATS = [
       // The road is the real frame behind everything. The blown snow is a white sheet over it, and each roll moves you up the road.
       const scene = h("div", { class: "day-road", "aria-hidden": "true" }), dots = pips(NEED), see = h("p", { class: "day-see lop-label" }, T(w.see));
       const view = ctx.root.querySelector(".day-plates");
-      view.after(scene); ctx.root.classList.add("day--driving");
-      ctx.onLeave(() => { scene.remove(); view.style.removeProperty("--roll"); ctx.root.classList.remove("day--driving"); });
+      // The next arrow hangs over the road's edge, clear of the clock, and sits under the white sheet so a gust takes it away.
+      const sign = h("div", { class: "day-arrow__in" }, h("span", { class: "day-arrow__arm" }), h("span", { class: "day-arrow__sign", html: svg(64, 150, ARROW) }));
+      const arrow = h("div", { class: "day-arrow", "aria-hidden": "true" }, sign);
+      view.after(scene); view.after(arrow); ctx.root.classList.add("day--driving");
+      const under = (last) => {
+        sign.classList.remove("is-new"); sign.classList.add("is-pass");
+        if (!last) ctx.later(() => { sign.classList.remove("is-pass"); void sign.offsetWidth; sign.classList.add("is-new"); }, ctx.reduced ? 0 : 560);
+      };
+      ctx.onLeave(() => { scene.remove(); arrow.remove(); view.style.removeProperty("--roll"); ctx.root.classList.remove("day--driving"); });
       ctx.stage.append(h("div", { class: "day-under" }, see, dots));
       const gust = () => {
         if (arrived) return;
-        seen = !seen; scene.classList.toggle("is-white", !seen); see.textContent = T(seen ? w.see : w.white); ctx.tell(seen ? w.see : w.white);
+        seen = !seen; scene.classList.toggle("is-white", !seen); arrow.classList.toggle("is-lost", !seen); see.textContent = T(seen ? w.see : w.white); ctx.tell(seen ? w.see : w.white);
         ctx.later(gust, seen ? 2400 + Math.random() * 1800 : 1500 + Math.random() * 1300);
       };
       const car = () => {
-        arrived = true; scene.remove(); view.style.removeProperty("--roll"); ctx.root.classList.remove("day--driving");
+        arrived = true; scene.remove(); arrow.remove(); view.style.removeProperty("--roll"); ctx.root.classList.remove("day--driving");
         ctx.stage.replaceChildren(); ctx.plate("square");
         ctx.say([w.bulletin]);
         ctx.acts([{ text: w.read, run: () => ctx.hut("forecast", (stamp) => {
@@ -237,7 +251,7 @@ export const BEATS = [
       ctx.acts([{ text: w.roll, fast: true, run: () => {
         if (arrived) return;
         if (!seen) { ctx.say([w.wait]); return; }
-        n++; fill(dots, n); view.style.setProperty("--roll", String(n));
+        n++; fill(dots, n); view.style.setProperty("--roll", String(n)); under(n >= NEED);
         if (n >= NEED) ctx.later(car, ctx.reduced ? 100 : 650);
       } }]);
       ctx.later(gust, 2600);

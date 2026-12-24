@@ -40,7 +40,7 @@ export function words(safety, content) {
       start: P("Start the day"), resume: P("Pick the day back up"), again: P("Start a new day"),
       skip: P("Skip this bit"), on: P("Carry on"), out: P("Village"), stampNew: P("New stamp on your card"),
       stampHad: P("You already had this stamp"), stampNone: P("No stamp this time. The hut will still be there."),
-      minutes: P("About 12 minutes. It saves after every part, and every part can be skipped."),
+      minutes: P("About 15 minutes with the ride down. It saves after every part, and every part can be skipped."),
       rideName: P("The ride down"), rideOut: P("Back to the day"), rideWait: P("Skis on. The mountain is on its way.")
     },
     kinds: {

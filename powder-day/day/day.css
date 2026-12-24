@@ -141,6 +141,25 @@ html, body { margin: 0; height: 100%; background: var(--hokkaido-night); overscr
 /* The blown snow: a white sheet over the real road. The clock at the top stays readable through it. */
 .day-road { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 700ms ease; background: linear-gradient(to bottom, rgb(255 255 255 / 0.3) 0, rgb(255 255 255 / 0.93) 24%, rgb(244 249 253 / 0.97) 100%); }
 .day-road.is-white { opacity: 1; }
+/* The next arrow: hung over the left edge of the road from a roadside post, clear of the clock and the title.
+   It sits under the white sheet, and fades with a gust. Rolling on drives under it and the next one comes up from the lights. */
+.day-arrow {
+  --reach: min(26vw, 30vh); --drop: 24vh;
+  position: absolute; z-index: -1; left: calc(50% - var(--reach)); top: calc(50% - var(--drop)); height: clamp(5rem, 15vh, 9rem); aspect-ratio: 64 / 150;
+  pointer-events: none; transition: opacity 500ms ease;
+}
+.day-arrow.is-lost { opacity: 0; }
+.day-arrow__in { position: absolute; inset: 0; transform-origin: 50% 0; }
+.day-arrow__sign, .day-arrow__sign svg { display: block; width: 100%; height: 100%; }
+.day-arrow__arm { position: absolute; right: -22%; top: -5%; width: 270%; height: 6%; background: linear-gradient(to bottom, #EEF3F9 0 42%, #2F4358 42%); border-radius: 0.2rem; }
+.day-arrow__arm::before { content: ""; position: absolute; left: 0; top: -80%; width: 0.3rem; height: calc(var(--drop) + 1.5vh); background: linear-gradient(to right, #6F849C, #2F4358 60%); border-radius: 0.15rem 0.15rem 0 0; }
+.day-arrow__in.is-pass { animation: day-arrow-pass 560ms cubic-bezier(0.5, 0, 0.9, 0.5) forwards; }
+.day-arrow__in.is-new { animation: day-arrow-new 760ms var(--ease) backwards; }
+@keyframes day-arrow-pass { to { transform: translate(-90%, -60%) scale(2.8); opacity: 0; } }
+@keyframes day-arrow-new { from { transform: translate(calc(var(--reach) * 0.72), 20vh) scale(0.28); opacity: 0; } }
+[data-motion="calm"] .day-arrow__in, .day[data-motion="calm"] .day-arrow__in { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .day-arrow__in { animation: none !important; } }
+@media (max-height: 32rem) and (orientation: landscape) { .day-arrow { --drop: 14vh; height: 24vh; } }
 /* Each roll moves you a little further up the road, towards the lights. */
 .day--driving .day-plate { transform-origin: 50% 52%; scale: calc(1 + var(--roll, 0) * 0.075); transition: opacity 1100ms ease, scale 900ms var(--ease); }
 [data-motion="calm"] .day--driving .day-plate, .day--driving[data-motion="calm"] .day-plate { transition: opacity 1100ms ease; }
