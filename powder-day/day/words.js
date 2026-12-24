@@ -41,7 +41,7 @@ export function words(safety, content) {
       skip: P("Skip this bit"), on: P("Carry on"), out: P("Village"), stampNew: P("New stamp on your card"),
       stampHad: P("You already had this stamp"), stampNone: P("No stamp this time. The hut will still be there."),
       minutes: P("About 15 minutes with the ride down. It saves after every part, and every part can be skipped."),
-      rideName: P("The ride down"), rideOut: P("Back to the day"), rideWait: P("Skis on. The mountain is on its way.")
+      rideName: P("The ride down"), rideOut: P("Back to the day"), rideWait: P("Goggles down. The mountain is on its way.")
     },
     kinds: {
       clear: P("clear"), closing: P("cloud coming in"), knee: P("clear, and a sore knee")
@@ -60,7 +60,7 @@ export function words(safety, content) {
       today: S(st.forecast.points[0]),
       ask: P("Pencil in a turn-back time."), times: ["11:00", "12:00"], vague: P("We'll see how we feel"),
       vagueSay: P(`${J} taps the table. "Pick a time now, while we're warm and thinking straight."`),
-      planB: P("Plan B, in pencil: if the top is in cloud, we turn at the powder line and ski the trees."),
+      planB: P("Plan B, in pencil: if the top is in cloud, we turn at the powder line and ride the trees."),
       done: [S(st.forecast.points[1])]
     },
     3: {
@@ -156,7 +156,7 @@ export function words(safety, content) {
         { id: "below", name: P("From below") },
         { id: "close", name: P("Close"), needs: "lens", locked: P("Needs the second lens") }
       ],
-      shutter: P("Shutter"), got: P("Got it."), swap: P(`Then you ski, and ${J} films you. Same rule.`),
+      shutter: P("Shutter"), got: P("Got it."), swap: P(`Then you ride, and ${J} films you. Same rule.`),
       headline: C(content.CREDIT.headline), template: content.CREDIT.template.map(C),
       credit: { rider: P(J), filmed: P("You"), where: P("A mountain with no name on the sign") },
       // Your own run is the real mountain. The deep snow opens to a full stamp card, the same rule as the gate.
