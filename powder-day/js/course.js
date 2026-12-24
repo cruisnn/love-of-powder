@@ -25,12 +25,15 @@ export const RUNS = {
   gate: {
     id: "gate", centre: (z) => mid(z) + gateOff(z) + weave(z),
     half: (z) => lerp(lerp(20, 15, smooth(520, 640, z)), groomedHalf(z), smooth(1180, 1290, z)),
-    start: { z: GATE_Z - 6, a: 0.6 }
+    start: { z: GATE_Z - 6, a: Math.atan(51 * 2 / 150) }
   }
 };
-for (const r of Object.values(RUNS)) r.start.x = r.id === "gate" ? mid(GATE_Z) + ROPE_OFF - 6 * Math.tan(0.6) : r.centre(r.start.z);
+for (const r of Object.values(RUNS)) r.start.x = r.id === "gate" ? mid(GATE_Z) + ROPE_OFF - 6 * (51 * 2 / 150) : r.centre(r.start.z);
 // how far each run has wandered from the groomed one: the way the hill is leading you, without the weave you steer yourself
-RUNS.groomed.off = () => 0; RUNS.park.off = parkOff; RUNS.gate.off = gateOff;
+RUNS.groomed.off = () => 0; RUNS.park.off = parkOff;
+// above the gate the line you are set down on runs straight through the middle of it, at the angle the gate stands at
+const GATE_RUN = 51 * 2 / 150;      // the lean of gateOff just below the gate: the two must meet without a kink
+RUNS.gate.off = (z) => z < GATE_Z ? ROPE_OFF - (GATE_Z - z) * GATE_RUN : gateOff(z);
 
 export const TOP = { x: mid(TOP_Z), z: TOP_Z };
 // the gate stands in the rope line. You go through it heading left and down.

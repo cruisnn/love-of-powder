@@ -190,7 +190,7 @@ export function skier(ctx) {
   group.visible = false;
   group.rotation.order = "YXZ";
   ctx.scene.add(group);
-  let mixer = null, carve = null, stand = null, lean = 0, tall = 1, roll = 0;
+  let mixer = null, carve = null, stand = null, lean = 0, tall = 1, roll = 0, fold = 0;
   const air = fx(ctx);   // the powder they throw, and the weather around them
   const part = {
     name: "skier", stats: null,
@@ -222,8 +222,11 @@ export function skier(ctx) {
       mixer.update(dt);
       // a fall puts you on your side for a moment
       roll += ((k.stun > 0 ? Math.min(1, k.stun * 2.2) * 1.25 : 0) - roll) * e;
+      // a tuck: folded forward and small. In the air after a pop the knees come up a little as well
+      fold += (((k.tuck ? 1 : 0) + (k.air && k.stun <= 0 ? 0.35 : 0)) - fold) * (dt > 0 ? 1 - Math.exp(-dt * 8) : 1);
+      group.scale.set(1, 1 - 0.2 * Math.min(1, fold), 1);
       group.position.set(k.x, k.y + (k.stun > 0 ? 0.12 * roll : 0), k.z);
-      group.rotation.set(k.pitch, k.a, roll);
+      group.rotation.set(k.pitch + 0.2 * Math.min(1, fold) * (k.air ? 0 : 1), k.a, roll);
     }
   };
   return part;

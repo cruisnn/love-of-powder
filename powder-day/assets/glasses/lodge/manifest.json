@@ -1,0 +1,196 @@
+{
+ "size": [
+  360,
+  480
+ ],
+ "glasses": {
+  "niseko": {
+   "img": "niseko.webp",
+   "alt": "Shot glass for Niseko United: a snowy cone above a line of birch trees",
+   "shape": "classic",
+   "spill": "#F4D9A6"
+  },
+  "rusutsu": {
+   "img": "rusutsu.webp",
+   "alt": "Shot glass for Rusutsu: tall birch trunks in front of three small mountains, with a skier between the trees",
+   "shape": "tall",
+   "spill": "#FFE9C4"
+  },
+  "kiroro": {
+   "img": "kiroro.webp",
+   "alt": "Shot glass for Kiroro: a storm cloud rolling in from the sea over a snowy mountain",
+   "shape": "flared",
+   "spill": "#BFE6DD"
+  },
+  "furano": {
+   "img": "furano.webp",
+   "alt": "Shot glass for Furano: a large snow crystal above the roofs of a small town",
+   "shape": "tumbler",
+   "spill": "#E4DAF5"
+  },
+  "asahidake": {
+   "img": "asahidake.webp",
+   "alt": "Shot glass for Asahidake: a steaming volcano with a ropeway cabin, on frosted glass",
+   "shape": "classic",
+   "spill": "#F8E4CC"
+  },
+  "hakuba": {
+   "img": "hakuba.webp",
+   "alt": "Shot glass for Hakuba Happo-One: a jagged alpine ridge with a downhill course running through its gates",
+   "shape": "tall",
+   "spill": "#FFE9C4"
+  },
+  "nozawa": {
+   "img": "nozawa.webp",
+   "alt": "Shot glass for Nozawa Onsen: a steaming hot spring bath between snow-loaded village roofs, on frosted glass",
+   "shape": "tumbler",
+   "spill": "#F1E2C6"
+  },
+  "whistler": {
+   "img": "whistler.webp",
+   "alt": "Shot glass for Whistler Blackcomb: two snowy mountains with one long gondola cable between them",
+   "shape": "tall",
+   "spill": "#FFE9C4"
+  },
+  "revelstoke": {
+   "img": "revelstoke.webp",
+   "alt": "Shot glass for Revelstoke: one long ski run from the summit to the valley between snowy spruces, on a white wrap",
+   "shape": "tall",
+   "spill": "#F3E3C8"
+  },
+  "sunshine": {
+   "img": "sunshine.webp",
+   "alt": "Shot glass for Banff Sunshine: a bright sun with long rays behind a high mountain divide",
+   "shape": "classic",
+   "spill": "#FFE9C4"
+  },
+  "bigwhite": {
+   "img": "bigwhite.webp",
+   "alt": "Shot glass for Big White: snow ghosts, trees buried in rime, on glass frosted from the top down",
+   "shape": "tumbler",
+   "spill": "#E6E4F4"
+  },
+  "alta": {
+   "img": "alta.webp",
+   "alt": "Shot glass for Alta: a pair of skis planted upright in deep, light snow",
+   "shape": "classic",
+   "spill": "#D9CCE0"
+  },
+  "jackson": {
+   "img": "jackson.webp",
+   "alt": "Shot glass for Jackson Hole: a tram cabin climbing past steep mountain spires, on a sky blue wrap",
+   "shape": "flared",
+   "spill": "#CFC6BE"
+  },
+  "palisades": {
+   "img": "palisades.webp",
+   "alt": "Shot glass for Palisades Tahoe: a wall of snow-topped granite cliffs with tall pines in front",
+   "shape": "tall",
+   "spill": "#CFE6F5"
+  },
+  "vail": {
+   "img": "vail.webp",
+   "alt": "Shot glass for Vail: three skiers dropping into a wide open snow bowl, on a pale blue wrap",
+   "shape": "tumbler",
+   "spill": "#FFE9C4"
+  },
+  "chamonix": {
+   "img": "chamonix.webp",
+   "alt": "Shot glass for Chamonix: needle spires with a cable car climbing to the highest one",
+   "shape": "classic",
+   "spill": "#D6EEF4"
+  },
+  "valdisere": {
+   "img": "valdisere.webp",
+   "alt": "Shot glass for Val d'Isère and Tignes: a snow-loaded mountain chalet with a lunch table out front, under high peaks",
+   "shape": "flared",
+   "spill": "#FFE9C4"
+  },
+  "zermatt": {
+   "img": "zermatt.webp",
+   "alt": "Shot glass for Zermatt: one sharp horn of a mountain above a small village, name on a blue band",
+   "shape": "classic",
+   "spill": "#F6DDD6"
+  },
+  "verbier": {
+   "img": "verbier.webp",
+   "alt": "Shot glass for Verbier: a snowy peak with dotted ski routes running off its sides, on frosted glass",
+   "shape": "classic",
+   "spill": "#FFE9C4"
+  },
+  "engelberg": {
+   "img": "engelberg.webp",
+   "alt": "Shot glass for Engelberg: one enormous open snow face with a single tiny skier",
+   "shape": "flared",
+   "spill": "#CDEBEC"
+  },
+  "stanton": {
+   "img": "stanton.webp",
+   "alt": "Shot glass for St. Anton am Arlberg: gabled village houses at night with a street lamp and footprints in the snow",
+   "shape": "tumbler",
+   "spill": "#B5D3A4"
+  },
+  "are": {
+   "img": "are.webp",
+   "alt": "Shot glass for Åre: northern lights over a rounded snowy fell, on blue glass",
+   "shape": "classic",
+   "spill": "#D9A9C6"
+  },
+  "thredbo": {
+   "img": "thredbo.webp",
+   "alt": "Shot glass for Thredbo: a chairlift climbing between snow gums",
+   "shape": "tall",
+   "spill": "#D6E8DC"
+  },
+  "perisher": {
+   "img": "perisher.webp",
+   "alt": "Shot glass for Perisher: a little train coming out of a tunnel in the snowy mountain",
+   "shape": "tumbler",
+   "spill": "#FFE9C4"
+  },
+  "fallscreek": {
+   "img": "fallscreek.webp",
+   "alt": "Shot glass for Falls Creek: one big snow gum beside a ski lodge, frosted at the base",
+   "shape": "classic",
+   "spill": "#FFE9C4"
+  },
+  "hotham": {
+   "img": "hotham.webp",
+   "alt": "Shot glass for Mt Hotham: a village with its lights on along the top of the ridge, the slope falling away below",
+   "shape": "flared",
+   "spill": "#F6DCE0"
+  },
+  "buller": {
+   "img": "buller.webp",
+   "alt": "Shot glass for Mt Buller: a low early sun behind a ridge of snow gums, on dawn-striped blue",
+   "shape": "classic",
+   "spill": "#C3DCCD"
+  },
+  "treblecone": {
+   "img": "treblecone.webp",
+   "alt": "Shot glass for Treble Cone: steep mountains reflected in a still lake",
+   "shape": "tall",
+   "spill": "#FFE9C4"
+  },
+  "mthutt": {
+   "img": "mthutt.webp",
+   "alt": "Shot glass for Mt Hutt: a road of hairpin bends climbing a snowy mountain into a storm cloud, on frosted glass",
+   "shape": "flared",
+   "spill": "#D5E6F4"
+  },
+  "home": {
+   "img": "home.webp",
+   "alt": "Shot glass for Powder Day: the snowy cone from the game between birch trunks, falling snow, night blue wrap",
+   "shape": "classic",
+   "spill": "#C7D5F6"
+  }
+ },
+ "ghost": "ghost.webp",
+ "sill": "sill.webp",
+ "sillTop": 34,
+ "room": "room.webp",
+ "roomSize": [
+  1929,
+  804
+ ]
+}

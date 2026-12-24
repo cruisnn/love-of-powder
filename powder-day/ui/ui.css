@@ -191,7 +191,9 @@
 .pads { position: absolute; left: var(--left); right: var(--right); bottom: max(1.25rem, var(--low)); display: none; justify-content: space-between; align-items: flex-end; }
 [data-touch="yes"] .pads { display: flex; }
 .pads-steer { display: flex; gap: 0.625rem; }
-.pad { width: clamp(4.75rem, 23vw, 6.25rem); height: clamp(4.75rem, 23vw, 6.25rem); display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: var(--r-soft); }
+.pads-do { display: grid; grid-template-columns: auto auto; gap: 0.625rem; }
+.pad--tuck { grid-column: 2; grid-row: 1; } .pad--brake { grid-column: 1; grid-row: 2; } .pad--pop { grid-column: 2; grid-row: 2; }
+.pad { width: clamp(4rem, 20vw, 6.25rem); height: clamp(4rem, 20vw, 6.25rem); display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: var(--r-soft); }
 .pd .pad { background: var(--night-72); color: var(--powder-white); box-shadow: inset 0 0 0 3px rgb(13 30 49 / 0.4), inset 0 0 0 5px rgb(255 255 255 / 0.72); --focus: var(--spray-cyan); }
 .pad .sym { width: 2.5rem; height: 2.5rem; }
 .pad-word { font-size: 1.0625rem; line-height: 1; margin-top: -0.5rem; }
@@ -203,7 +205,8 @@
 .hint.is-gone { opacity: 0; }
 .hint-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.375rem 0.625rem; }
 [data-touch="yes"] .hint-keys, [data-touch="no"] .hint-touch { display: none; }
-[data-touch="yes"] .hint { bottom: calc(max(1.25rem, var(--low)) + clamp(4.75rem, 23vw, 6.25rem) + 1rem); }
+[data-touch="yes"] .hint { bottom: calc(max(1.25rem, var(--low)) + 2 * clamp(4rem, 20vw, 6.25rem) + 1.625rem); }
+.cap--wide { min-width: 4.5rem; }
 .caps { display: inline-flex; gap: 0.25rem; }
 .cap { display: grid; place-items: center; min-width: 2.125rem; height: 2.125rem; padding: 0 0.4rem; background: var(--morning-snow); color: var(--obsidian-peak); border-radius: 4px; box-shadow: 0 3px 0 var(--alpine-slate); font: 700 1rem/1 var(--text); }
 .cap .sym { width: 1rem; height: 1rem; }

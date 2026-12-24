@@ -22,7 +22,7 @@ const UP = 0.3, DOWN = 0.55;   // a cut: the snow-light comes up, the picture ch
 const TAU = Math.PI * 2;
 const wrap = (a) => a - TAU * Math.round(a / TAU);
 const ease = (t) => t * t * (3 - 2 * t);
-const KEYS = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r", ArrowDown: "d", s: "d", S: "d" };
+const KEYS = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r", ArrowDown: "d", s: "d", S: "d", ArrowUp: "u", w: "u", W: "u", " ": "p" };
 
 export function createGame(world, { save, talk = [], calm = () => false, canvas = null, hour: fixedHour = null, onQuality = null } = {}) {
   const bus = createBus();
@@ -32,7 +32,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     speed: 0, alt: BASE_ALT, drop: 0, time: 0, progress: 0, air: false, paused: false, canSkip: false, quality: world.lite ? "lite" : "full"
   };
   // what the scenery needs to know each frame
-  const S = { phase: "loading", gate: "locked", day: 1, liftU: -1, skier: { show: false, x: 0, y: 0, z: 0, a: 0, pitch: 0, lean: 0, v: 0, air: false, high: 0, stun: 0, slide: false } };
+  const S = { phase: "loading", gate: "locked", day: 1, liftU: -1, skier: { show: false, x: 0, y: 0, z: 0, a: 0, pitch: 0, lean: 0, v: 0, air: false, high: 0, stun: 0, slide: false, tuck: false, give: 0 } };
 
   const ski = createSkier({ groundAt: world.groundAt, emit: (type, data) => { if (state.phase === "run") bus.emit(type, data); } });
   const k = ski.k;
@@ -51,7 +51,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
   const cam = stand("title"), aim = { ...cam };
   let mode = "hold", rest = stand("title");       // hold: stand at rest. lift: ride the chair. chase: follow the skier.
   let mix = null, cut = null, veil = 0;
-  let camA = 0, camY = 0, camP = 0;
+  let camA = 0, camY = 0, camP = 0, camLow = 0, camRush = 0;
   const blend = (a, b, e, out) => {
     out.x = lerp(a.x, b.x, e); out.y = lerp(a.y, b.y, e); out.z = lerp(a.z, b.z, e);
     out.yaw = a.yaw + wrap(b.yaw - a.yaw) * e; out.pitch = lerp(a.pitch, b.pitch, e); out.fov = lerp(a.fov, b.fov, e); out.roll = lerp(a.roll, b.roll, e);
@@ -71,7 +71,10 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     const hill = lead(k.run, k.z), wantA = hill + (k.a - hill) * 0.5;
     camA = snap ? wantA : camA + wrap(wantA - camA) * (1 - Math.exp(-dt * 2.6));
     const tree = smooth(520, 720, k.z), stop = smooth(FINISH_Z - 60, FINISH_Z + 4, k.z);
-    const back = lerp(lerp(9.5, 7.4, tree), 8.4, stop), up = lerp(lerp(3.0, 2.3, tree), 2.4, stop);
+    // folded into a tuck the camera drops in behind you, and the picture opens out as the speed comes up
+    camLow = snap ? 0 : camLow + ((k.tuck && !k.air ? 1 : 0) - camLow) * (1 - Math.exp(-dt * 3));
+    camRush = snap ? 0 : camRush + ((k.give > 0 ? 1 : 0) - camRush) * (1 - Math.exp(-dt * (k.give > 0 ? 9 : 2.5)));
+    const back = lerp(lerp(9.5, 7.4, tree), 8.4, stop) - camLow * 1.3, up = lerp(lerp(3.0, 2.3, tree), 2.4, stop) - camLow * 0.6;
     const x = k.x - Math.sin(camA) * back, z = k.z - Math.cos(camA) * back, floor = g(x, z);
     const wantY = Math.max(floor + up, k.y + 1.9) + k.high * 0.5;
     camY = snap ? wantY : camY + (wantY - camY) * (1 - Math.exp(-dt * 7));
@@ -80,7 +83,8 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     const wantP = Math.atan2(k.y + 1.1 - camY, back) + lerp(0.19, 0.14, stop);
     camP = snap ? wantP : camP + (wantP - camP) * (1 - Math.exp(-dt * 5));
     aim.x = x; aim.y = camY; aim.z = z; aim.yaw = camA; aim.pitch = camP;
-    aim.fov = 60 + 6 * smooth(10, 27, k.v); aim.roll = calm() ? 0 : -k.lean * 0.035;
+    aim.fov = calm() ? 60 + 6 * smooth(10, 27, k.v) : 58 + 15 * smooth(8, 34, k.v) + camLow * 3 + camRush * 1.5;
+    aim.roll = calm() ? 0 : -k.lean * 0.05;
   }
 
   const MID_TOWERS = LIFT.towers.slice(1, -1);
@@ -117,7 +121,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
   const paintGate = () => { state.gate = !save.gateUnlocked() ? "locked" : day === LAST ? "closed" : "open"; };
   function to(next) {
     const from = state.phase;
-    actSteer = 0; actBrake = false; dragSteer = 0; drag = null; keys = {};
+    actSteer = 0; actBrake = false; actTuck = false; dragSteer = 0; drag = null; keys = {};
     state.phase = next; state.paused = false; state.air = false;
     if (next === "base") { state.place = "plaza"; state.run = null; state.alt = BASE_ALT; state.speed = 0; }
     if (next === "top") { state.run = null; state.alt = Math.round(stand("top").y + BASE_ALT); state.speed = 0; state.progress = 1; paintGate(); }
@@ -146,7 +150,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
   }
   function standAtTop() {
     const s = RUNS.groomed.start, sk = S.skier;
-    Object.assign(sk, { show: true, x: s.x, y: g(s.x, s.z), z: s.z, a: s.a, pitch: 0, lean: 0, v: 0, air: false, high: 0, stun: 0, slide: false });
+    Object.assign(sk, { show: true, x: s.x, y: g(s.x, s.z), z: s.z, a: s.a, pitch: 0, lean: 0, v: 0, air: false, high: 0, stun: 0, slide: false, tuck: false, give: 0 });
   }
   function beginRun(run, at) {
     state.run = run;
@@ -168,7 +172,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
   }
 
   // ---------- what the interface may ask for ----------
-  let actSteer = 0, actBrake = false, dragSteer = 0, drag = null, keys = {}, steer = 0;
+  let actSteer = 0, actBrake = false, actTuck = false, dragSteer = 0, drag = null, keys = {}, steer = 0;
   const acts = {
     start() { if (state.phase === "title") goBase(2.8); },
     place({ place: p }) {
@@ -187,6 +191,8 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     pause({ on }) { if (!["lift", "run"].includes(state.phase) || state.paused === !!on) return; state.paused = !!on; keys = {}; bus.emit("pause", { paused: state.paused }); },
     steer({ x }) { if (state.phase === "run") actSteer = -clamp(+x || 0, -1, 1); },
     brake({ on }) { if (state.phase === "run") actBrake = !!on; },
+    tuck({ on }) { if (state.phase === "run") actTuck = !!on; },
+    pop() { if (state.phase === "run" && !state.paused) ski.pop(); },
     quality({ level }) { state.quality = (onQuality && onQuality(level)) || (level === "lite" ? "lite" : "full"); }
   };
 
@@ -197,6 +203,7 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     if (!c || e.altKey || e.ctrlKey || e.metaKey) return;
     if (!down) { keys[c] = false; return; }
     if (state.phase !== "run" || state.paused || typing(e)) return;
+    if (c === "p") { if (e.target && e.target.closest && e.target.closest("button, a")) return; if (!e.repeat) ski.pop(); e.preventDefault(); return; }
     keys[c] = true;
     if (e.key.startsWith("Arrow")) e.preventDefault();
   };
@@ -235,9 +242,9 @@ export function createGame(world, { save, talk = [], calm = () => false, canvas 
     if (state.phase === "run" || (state.phase === "finish" && mode === "chase")) {
       const want = state.phase === "run" ? clamp((keys.l ? 1 : 0) - (keys.r ? 1 : 0) + actSteer + dragSteer, -1, 1) : 0;
       steer += (want - steer) * Math.min(1, dt * (Math.abs(want) > Math.abs(steer) ? 7 : 10));
-      ski.step(dt, steer, state.phase === "run" && (actBrake || !!keys.d));
+      ski.step(dt, steer, state.phase === "run" && (actBrake || !!keys.d), state.phase === "run" && (actTuck || !!keys.u));
       const sk = S.skier;
-      sk.x = k.x; sk.y = k.y; sk.z = k.z; sk.a = k.a; sk.lean = k.lean; sk.v = k.v; sk.air = k.air; sk.high = k.high; sk.stun = k.stun; sk.slide = k.slide;
+      sk.x = k.x; sk.y = k.y; sk.z = k.z; sk.a = k.a; sk.lean = k.lean; sk.v = k.v; sk.air = k.air; sk.high = k.high; sk.stun = k.stun; sk.slide = k.slide; sk.tuck = k.tuck; sk.give = k.give;
       sk.pitch = k.air ? Math.atan2(-k.vy, Math.max(4, k.vh)) * 0.5 : Math.atan(-k.slope);
       if (dt > 0) world.snow.line.put(k.z, k.x, Math.tan(clamp(k.a, -1.3, 1.3)), -k.lean, k.air ? 0 : 1);
       if (state.phase === "run") {

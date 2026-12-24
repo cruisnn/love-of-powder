@@ -31,6 +31,8 @@ const S = {
   out: box(`<path d="M27 9h12v12M39 9 21 27" stroke="currentColor" stroke-width="4.500"/><path d="M20 12H9v27h27V28" stroke="currentColor" stroke-width="4.500"/>`),
   // The snowplough. Everybody's first way of slowing down.
   plough: box(`<path d="M21.500 6 8 41M26.500 6 40 41" stroke="currentColor" stroke-width="6.500"/>`),
+  tuck: box(`<path d="m8 25 16-15 16 15M8 41l16-15 16 15" stroke="currentColor" stroke-width="6"/>`),
+  pop: box(`<path d="M5 42h38" stroke="currentColor" stroke-width="6"/><path d="M24 33V8M12.500 19.500 24 8l11.500 11.500" stroke="currentColor" stroke-width="6"/>`),
   dial: box(`<path d="M9 13h30M9 24h30M9 35h30" stroke="currentColor" stroke-width="3.200"/><path d="M28 8h6v10h-6zM13 19h6v10h-6zM24 30h6v10h-6z" fill="currentColor"/>`),
   tick: box(`<path d="m9 25 10 11 20-25" stroke="currentColor" stroke-width="7"/>`),
 

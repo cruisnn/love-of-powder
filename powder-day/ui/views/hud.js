@@ -53,7 +53,7 @@ export function hudView(ctx, { phase }) {
     let noteTimer = 0;
     const shout = (text) => { note.textContent = text; note.classList.add("is-up"); clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove("is-up"), 1500); };
     off.push(() => clearTimeout(noteTimer));
-    off.push(game.on("jump", ({ air }) => { if (air >= 0.4) shout(air.toFixed(1) + " seconds in the air"); }));
+    off.push(game.on("jump", ({ air }) => { if (air >= 0.9) shout(air.toFixed(1) + " seconds in the air"); }));
     off.push(game.on("bump", ({ kind }) => shout({ tree: "That was a tree.", fence: "That was the fence.", fall: "Up you get." }[kind] || "Up you get.")));
     el.append(note, pads(ctx, off));
     if (!save.saw("steer")) el.append(hint(ctx, off));
@@ -67,11 +67,15 @@ export function hudView(ctx, { phase }) {
   };
 }
 
-// Big thumb pads. Left thumb steers, right thumb brakes. Shown on touch screens only.
+// Big thumb pads. Left thumb steers. Right thumb pops, holds a tuck, or brakes. Shown on touch screens only.
 function pads(ctx, off) {
   const { game } = ctx, down = new Set();
   const steer = () => game.act("steer", { x: (down.has("right") ? 1 : 0) - (down.has("left") ? 1 : 0) });
-  const send = (id) => (id === "brake" ? game.act("brake", { on: down.has("brake") }) : steer());
+  const send = (id) => {
+    if (id === "brake" || id === "tuck") game.act(id, { on: down.has(id) });
+    else if (id === "pop") { if (down.has("pop")) game.act("pop"); }
+    else steer();
+  };
   const pad = (id, name, sym, word) => {
     const press = (e) => { e.preventDefault(); if (down.has(id)) return; down.add(id); b.classList.add("is-down"); try { b.setPointerCapture(e.pointerId); } catch (err) { /* old browser */ } send(id); };
     const lift = () => { if (!down.delete(id)) return; b.classList.remove("is-down"); send(id); };
@@ -81,10 +85,11 @@ function pads(ctx, off) {
       oncontextmenu: (e) => e.preventDefault() }, symbol(sym), word ? h("span.pad-word.lop-sign", null, name) : null);
     return b;
   };
-  const letGo = () => { if (!down.size) return; down.clear(); for (const b of document.querySelectorAll(".pad.is-down")) b.classList.remove("is-down"); game.act("steer", { x: 0 }); game.act("brake", { on: false }); };
+  const letGo = () => { if (!down.size) return; down.clear(); for (const b of document.querySelectorAll(".pad.is-down")) b.classList.remove("is-down"); game.act("steer", { x: 0 }); game.act("brake", { on: false }); game.act("tuck", { on: false }); };
   off.push(letGo);
   off.push(game.on("pause", ({ paused }) => paused && letGo()));
-  return h("div.pads", null, h("div.pads-steer", null, pad("left", "Steer left", "left"), pad("right", "Steer right", "right")), pad("brake", "Brake", "plough", true));
+  return h("div.pads", null, h("div.pads-steer", null, pad("left", "Steer left", "left"), pad("right", "Steer right", "right")),
+    h("div.pads-do", null, pad("tuck", "Tuck", "tuck", true), pad("brake", "Brake", "plough", true), pad("pop", "Pop", "pop", true)));
 }
 
 // Once, on the very first run. It goes when you start steering, or after a while.
@@ -93,10 +98,12 @@ function hint(ctx, off) {
   const el = h("div.hint", { role: "note" },
     h("p.hint-row.hint-keys", null, h("span.caps", null, cap(symbol("left")), cap(symbol("right"))), h("span.or", null, "or"), h("span.caps", null, cap("A"), cap("D")), h("b", null, "Steer")),
     h("p.hint-row.hint-keys", null, h("span.caps", null, cap(symbol("down"))), h("span.or", null, "or"), h("span.caps", null, cap("S")), h("b", null, "Brake")),
-    h("p.hint-row.hint-touch", null, h("b", null, "Drag to steer, or use the pads."), h("span", null, "Right thumb to brake.")));
+    h("p.hint-row.hint-keys", null, h("span.caps", null, cap(symbol("up"))), h("span.or", null, "or"), h("span.caps", null, cap("W")), h("b", null, "Tuck")),
+    h("p.hint-row.hint-keys", null, h("span.caps", null, cap("Space", "cap--wide")), h("b", null, "Pop")),
+    h("p.hint-row.hint-touch", null, h("b", null, "Drag to steer, or use the pads."), h("span", null, "Right thumb to pop, tuck or brake.")));
   let t = 0;
   const gone = () => { clearTimeout(t); ctx.save.see("steer"); el.classList.add("is-gone"); removeEventListener("keydown", keys); };
-  const keys = (e) => { if (/^(Arrow(Left|Right|Down)|[adsADS])$/.test(e.key)) { clearTimeout(t); t = setTimeout(gone, 1400); } };
+  const keys = (e) => { if (/^(Arrow(Left|Right|Down|Up)|[adswADSW ])$/.test(e.key)) { clearTimeout(t); t = setTimeout(gone, 1400); } };
   addEventListener("keydown", keys);
   t = setTimeout(gone, 9000);
   off.push(() => { clearTimeout(t); removeEventListener("keydown", keys); });
