@@ -5,7 +5,7 @@ import { symbol, runs } from "../parts/symbols.js";
 import { lanyard } from "../parts/things.js";
 
 export function hudView(ctx, { phase }) {
-  const { game, content, save } = ctx, s = game.state, off = [], lift = phase === "lift";
+  const { game, content, save } = ctx, s = game.state, off = [], lift = phase === "lift", park = !lift && s.run === "park";
   const what = lift ? { name: "Chairlift", ja: content.SIGNS_JA.lift, sym: "chair" } : runs(content)[s.run] || runs(content).groomed;
 
   const big = h("b.lop-num"), a = h("b.lop-num"), b = h("b.lop-num");
@@ -20,7 +20,7 @@ export function hudView(ctx, { phase }) {
       h("span.hole"),
       h("p.pass-run.lop-sign", null, symbol(what.sym), h("span", null, what.name), ja(what.ja)),
       h("p.pass-big", null, big, h("i", null, lift ? "metres" : "km/h")),
-      h("p.pass-small", null, lift ? [figure("Speed", b, "km/h")] : [figure("Height", a, "m"), figure("Dropped", b, "m")]),
+      h("p.pass-small", null, lift ? [figure("Speed", b, "km/h")] : park ? [figure("Height", a, "m"), figure("Score", b, "of 100")] : [figure("Height", a, "m"), figure("Dropped", b, "m")]),
       line));
 
   const pause = h("button.tab.tab--pause", { type: "button", "aria-label": "Pause", onclick: () => game.act("pause", { on: true }) }, symbol("pause"));
@@ -30,7 +30,7 @@ export function hudView(ctx, { phase }) {
   let lastX = -1;
   const paint = () => {
     if (lift) { setBig(num(s.alt)); setB(num(s.speed)); }
-    else { setBig(num(s.speed)); setA(num(s.alt)); setB(num(s.drop)); }
+    else { setBig(num(s.speed)); setA(num(s.alt)); setB(park ? (s.score || 0).toFixed(1) : num(s.drop)); }
     const x = Math.round((s.progress || 0) * 1000) / 10;
     if (x !== lastX) { lastX = x; mark.parentNode.style.transform = `translateX(${x}%)`; }
   };
@@ -51,12 +51,15 @@ export function hudView(ctx, { phase }) {
     // ---------- run ----------
     const note = h("p.shout", { "aria-hidden": "true" });
     let noteTimer = 0;
-    const shout = (text) => { note.textContent = text; note.classList.add("is-up"); clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove("is-up"), 1500); };
+    const shout = (text, more) => { note.replaceChildren(text, more ? h("b.lop-num", null, more) : ""); note.classList.add("is-up"); clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove("is-up"), 1500); };
     off.push(() => clearTimeout(noteTimer));
-    off.push(game.on("jump", ({ air }) => { if (air >= 0.9) shout(air.toFixed(1) + " seconds in the air"); }));
+    // On the course the judges call what you did and what it was worth. Everywhere else a long air gets its time.
+    off.push(game.on("jump", ({ air }) => { if (!park && air >= 0.9) shout(air.toFixed(1) + " seconds in the air"); }));
+    off.push(game.on("trick", ({ name, pts, fell }) => { if (name && !fell && pts > 0) shout(name, "+" + pts.toFixed(1)); }));
     off.push(game.on("bump", ({ kind }) => shout({ tree: "That was a tree.", fence: "That was the fence.", fall: "Up you get." }[kind] || "Up you get.")));
     el.append(note, pads(ctx, off));
     if (!save.saw("steer")) el.append(hint(ctx, off));
+    else if (park && !save.saw("park")) el.append(parkHint(ctx, off));
   }
 
   return {
@@ -73,7 +76,7 @@ function pads(ctx, off) {
   const steer = () => game.act("steer", { x: (down.has("right") ? 1 : 0) - (down.has("left") ? 1 : 0) });
   const send = (id) => {
     if (id === "brake" || id === "tuck") game.act(id, { on: down.has(id) });
-    else if (id === "pop") { if (down.has("pop")) game.act("pop"); }
+    else if (id === "pop") { if (down.has("pop")) game.act("pop"); game.act("grab", { on: down.has("pop") }); }      // held on in the air, it is a grab
     else steer();
   };
   const pad = (id, name, sym, word) => {
@@ -85,11 +88,23 @@ function pads(ctx, off) {
       oncontextmenu: (e) => e.preventDefault() }, symbol(sym), word ? h("span.pad-word.lop-sign", null, name) : null);
     return b;
   };
-  const letGo = () => { if (!down.size) return; down.clear(); for (const b of document.querySelectorAll(".pad.is-down")) b.classList.remove("is-down"); game.act("steer", { x: 0 }); game.act("brake", { on: false }); game.act("tuck", { on: false }); };
+  const letGo = () => { if (!down.size) return; down.clear(); for (const b of document.querySelectorAll(".pad.is-down")) b.classList.remove("is-down"); game.act("steer", { x: 0 }); game.act("brake", { on: false }); game.act("tuck", { on: false }); game.act("grab", { on: false }); };
   off.push(letGo);
   off.push(game.on("pause", ({ paused }) => paused && letGo()));
   return h("div.pads", null, h("div.pads-steer", null, pad("left", "Steer left", "left"), pad("right", "Steer right", "right")),
     h("div.pads-do", null, pad("tuck", "Tuck", "tuck", true), pad("brake", "Brake", "plough", true), pad("pop", "Pop", "pop", true)));
+}
+
+// Once, the first time on the slopestyle course: the same four controls, and what they do there.
+function parkHint(ctx, off) {
+  const row = (when, what) => h("p.hint-row", null, h("b", null, when), h("span", null, what));
+  const el = h("div.hint.hint--park", { role: "note" },
+    row("In the air", "Steer to spin. Hold Pop to grab."),
+    row("On a box or rail", "Steer to turn sideways."),
+    row("Five sections", "The judges keep your best in each."));
+  const t = setTimeout(() => { ctx.save.see("park"); el.classList.add("is-gone"); }, 9000);
+  off.push(() => clearTimeout(t));
+  return el;
 }
 
 // Once, on the very first run. It goes when you start steering, or after a while.

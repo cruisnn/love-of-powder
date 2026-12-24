@@ -116,8 +116,9 @@ function pair(g, en, ja, x, y, size, { color = TOKENS.obsidianPeak, small = colo
   line(g, ja, x + we + gap, y - up, JA);
 }
 // A painted face, w by h metres. Clear faces carry lettering only and let the board in the model show through.
-function board(w, h, draw, { clear = false, lit = 0 } = {}) {
-  const k = Math.min(1024 / Math.max(w, h), 720), cv = document.createElement("canvas");
+// res: how many dots along its longer side, for the faces that are metres wide and seen from close
+function board(w, h, draw, { clear = false, lit = 0, res = 1024 } = {}) {
+  const k = Math.min(res / Math.max(w, h), 720), cv = document.createElement("canvas");
   cv.width = Math.round(w * k); cv.height = Math.round(h * k);
   const g = cv.getContext("2d"), map = new THREE.CanvasTexture(cv);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
@@ -136,6 +137,7 @@ function board(w, h, draw, { clear = false, lit = 0 } = {}) {
   boards.push(mesh);
   return mesh;
 }
+export { board, line, para, pair, inked };      // the course's banners are painted the same way (parkscene.js)
 const FACES = {
   // on the gate: the line that matters most, largest
   gate: () => board(1.2, 0.8, (g, W, H) => {
@@ -253,10 +255,12 @@ export function skier(ctx, { board = false } = {}) {
       // a fall puts you on your side for a moment
       roll += ((k.stun > 0 ? Math.min(1, k.stun * 2.2) * 1.25 : 0) - roll) * e;
       // a tuck: folded forward and small. In the air after a pop the knees come up a little as well
-      fold += (((k.tuck ? 1 : 0) + (k.air && k.stun <= 0 ? 0.35 : 0)) - fold) * (dt > 0 ? 1 - Math.exp(-dt * 8) : 1);
-      group.scale.set(1, 1 - 0.2 * Math.min(1, fold), 1);
+      // a grab: the knees come right up and a hand goes down to the ski or the board
+      fold += (((k.tuck ? 1 : 0) + (k.air && k.stun <= 0 ? (k.grab ? 1.5 : 0.35) : 0)) - fold) * (dt > 0 ? 1 - Math.exp(-dt * 8) : 1);
+      group.scale.set(1, 1 - 0.2 * Math.min(1.5, fold), 1);
       group.position.set(k.x, k.y + (k.stun > 0 ? 0.12 * roll : 0), k.z);
-      group.rotation.set(k.pitch + (onBoard ? 0 : 0.2 * Math.min(1, fold) * (k.air ? 0 : 1)), k.a, roll);   // on a board you fold down over it, not forward
+      // spin: how far round they have turned in the air or across the steel. sw: riding the other way round after an odd half turn
+      group.rotation.set(k.pitch + (onBoard ? 0 : 0.2 * Math.min(1, fold) * (k.air ? 0 : 1)), k.a + (k.spin || 0) + (k.twist || 0) + (k.sw ? Math.PI : 0), roll);   // on a board you fold down over it, not forward
     }
   };
   return part;
@@ -507,7 +511,7 @@ const LAMP_AT = {
 
 export function village(ctx) {
   const group = new THREE.Group(); group.name = "village"; ctx.scene.add(group);
-  const zones = [], lamps = [], UP = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), q = new THREE.Quaternion(), n3 = [0, 1, 0];
+  const zones = [], lamps = ctx.lamps || (ctx.lamps = []), UP = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), q = new THREE.Quaternion(), n3 = [0, 1, 0];
   let swing = null, dots = null, open = -1, screen = null;
 
   function build(root) {

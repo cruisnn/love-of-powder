@@ -191,8 +191,8 @@
 
   if (!stuck) try {
     const uiCode = q.has("noui") ? null : import("./ui/ui.js"); if (uiCode) uiCode.catch(() => {});
-    const [{ createWorld }, { createGame }, { forest }, { skier, lift, village }, content, safety, { createSave, STAMP_IDS }] = await Promise.all([
-      import("./js/world.js"), import("./js/game.js"), import("./js/forest.js"), import("./js/assets.js"),
+    const [{ createWorld }, { createGame }, { forest }, { skier, lift, village }, { course }, content, safety, { createSave, STAMP_IDS }] = await Promise.all([
+      import("./js/world.js"), import("./js/game.js"), import("./js/forest.js"), import("./js/assets.js"), import("./js/parkscene.js"),
       import("../shared/content.js"), import("../shared/safety.js"), import("../shared/save.js")
     ]);
     // ---------- the save ----------
@@ -229,7 +229,7 @@
       try { const key = "lop.powder-day.again"; if (Date.now() - sessionStorage.getItem(key) > 120000) { sessionStorage.setItem(key, Date.now()); location.reload(); } } catch { /* the words and the button are there already */ }
     });
     let world;
-    try { world = createWorld(canvas, { lite, keep: STILL, parts: [forest, (ctx) => skier(ctx, { board: save.data.rider.ride === "board" }), lift, village] }); }
+    try { world = createWorld(canvas, { lite, keep: STILL, parts: [forest, (ctx) => skier(ctx, { board: save.data.rider.ride === "board" }), lift, village, course] }); }
     catch (e) { say("WEBGL " + (e.stack || e)); sorry("Powder Day draws a whole mountain, and this browser would not start the 3D picture it needs. Opening the link in Safari or Chrome may help."); throw e; }
     let game = createGame(world, {
       save, talk: safety.LIFT_TALK, calm, canvas,

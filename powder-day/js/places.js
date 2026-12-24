@@ -2,7 +2,8 @@
 // One list feeds the scenery, the clearings in the forest and the things a skier can run into.
 // Facing downhill (+z), +x is the rider's left. A yaw of a turns a model's own +z to (sin a, cos a).
 import { clamp, smooth, fbm, LIFT } from "./land.js";
-import { mid, groomedHalf, RUNS, GATE, FINISH, ROPE_OFF, GATE_Z, FEATURES } from "./course.js";
+import { mid, groomedHalf, RUNS, GATE, FINISH, ROPE_OFF, GATE_Z } from "./course.js";
+import { DROP, JUMPS, STAGE } from "./park.js";
 
 // ---------- the lift line ----------
 const ldx = LIFT.top.x - LIFT.bottom.x, ldz = LIFT.top.z - LIFT.bottom.z;
@@ -47,15 +48,11 @@ export const GATE_POSTS = [from({ x: GATE.x, z: GATE.z, yaw: GATE.a }, 1.19, 0),
 for (let z = 140; z <= 1330; z += 38) {
   if (z > 660) put("piste_pole", mid(z) + groomedHalf(z) + 2.2, z, 0, { zone: "piste", sink: 0 });
   if (z > 650) put("piste_pole", mid(z) - groomedHalf(z) - 2.2, z, 0, { zone: "piste", sink: 0 });
-  else if (z >= 180 && z < 610) put("piste_pole", RUNS.park.centre(z) - RUNS.park.half(z) - 2.2, z, 0, { zone: "piste", sink: 0 });
 }
 
-// --- the park: steel on the boxes and the rail, flags at the way in and at every lip ---
-for (const s of [-1, 1]) put("park_flag", RUNS.park.centre(176) + s * (RUNS.park.half(176) - 1.5), 176, 0, { zone: "park", sink: 0 });
-for (const f of FEATURES) {
-  if (f.kind === "kicker") for (const s of [-1, 1]) put("park_flag", f.x + s * (f.W / 2 + 1.1), f.z - 0.4, 0, { zone: "park", sink: 0 });
-  else put(f.kind === "box" ? "park_box" : "park_rail", f.x, f.z, 0, { zone: "park", sink: 0, tilt: true });
-}
+// --- the slopestyle course: flags at the corners of the start deck and at every lip. The steel and the contest dressing are parkscene.js ---
+for (const s of [-1, 1]) put("park_flag", DROP.x + s * (DROP.half - 0.6), DROP.edge - 0.6, 0, { zone: "park", sink: 0 });
+for (const J of JUMPS) for (const s of [-1, 1]) put("park_flag", J.x + s * (J.wK / 2 + 0.9), J.lip - 0.4, 0, { zone: "park", sink: 0 });
 
 // --- the finish ---
 put("sign_post", 6.5, 1398, 0, { key: "sign-finish" });
@@ -137,6 +134,7 @@ const seg = (x, z, ax, az, bx, bz) => {
 };
 const CLEAR = LIST.filter((p) => p.r > 0).map((p) => ({ x: p.x, z: p.z, r2: (p.r + 3) ** 2 }));
 CLEAR.push({ x: LIFT.bottom.x, z: LIFT.bottom.z + 2, r2: 19 ** 2 }, { x: LIFT.top.x, z: LIFT.top.z, r2: 19 ** 2 });
+for (const s of [STAGE.tower, STAGE.screen]) CLEAR.push({ x: s.x, z: s.z, r2: (s.r + 3) ** 2 });   // the judges' tower and the scoreboard stand in the trees beside the course
 export function blocked(x, z) {
   if (z > 1350) {
     const wob = (fbm(x / 34 + 2.1, z / 34 - 7.3, 2) - 0.37) * 24;          // a ragged edge, not a ruled one

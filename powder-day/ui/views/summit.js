@@ -8,7 +8,7 @@ export function summitView(ctx, { from }) {
   const { game, content, safety, save } = ctx, s = game.state, R = runs(content), n = save.stampCount();
   const gate = ["locked", "open", "closed"].includes(s.gate) ? s.gate : "locked";
   const pick = (run) => () => game.act("choose", { run });
-  const best = (id) => { const r = save.data.runs[id]; return r && r.count ? r.count + (r.count === 1 ? " run so far" : " runs so far") : "Always open"; };
+  const best = (id) => { const r = save.data.runs[id]; return r && r.score !== undefined ? "Your best score is " + r.score.toFixed(1) : r && r.count ? r.count + (r.count === 1 ? " run so far" : " runs so far") : id === "park" ? "Slopestyle: rails and three jumps" : "Always open"; };
 
   // The plate that hangs under the gate sign. Three states that differ in words, colour and shape, not colour alone.
   const status = {

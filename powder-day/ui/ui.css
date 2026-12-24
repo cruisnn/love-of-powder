@@ -185,8 +185,9 @@
 .pd .skip { box-shadow: inset 0 0 0 2px var(--obsidian-peak), inset 0 0 0 3px var(--white-28), var(--lift-1); --focus: var(--obsidian-peak); }
 @media (min-width: 40rem) { .lift-foot .skip { position: absolute; right: 0; bottom: 0; } .talk { margin-inline: 11.5rem; } }
 
-.shout { position: absolute; left: 50%; top: 21%; translate: -50% 0; max-width: calc(100% - 2rem); padding: 0.55rem 1.1rem; background: var(--powder-white); color: var(--obsidian-peak); border-radius: var(--r-sign); box-shadow: inset 0 0 0 3px var(--powder-white), inset 0 0 0 4.5px var(--obsidian-peak), var(--lift-1); font-weight: 700; font-size: 1.25rem; line-height: 1.3; opacity: 0; transform: translateY(0.75rem); transition: opacity var(--t-quick) linear, transform var(--t-move) var(--ease); }
+.shout { position: absolute; left: 50%; top: 21%; translate: -50% 0; width: max-content; max-width: calc(100% - 2rem); padding: 0.55rem 1.1rem; background: var(--powder-white); color: var(--obsidian-peak); border-radius: var(--r-sign); box-shadow: inset 0 0 0 3px var(--powder-white), inset 0 0 0 4.5px var(--obsidian-peak), var(--lift-1); font-weight: 700; font-size: 1.25rem; line-height: 1.3; opacity: 0; transform: translateY(0.75rem); transition: opacity var(--t-quick) linear, transform var(--t-move) var(--ease); }
 .shout.is-up { opacity: 1; transform: none; }
+.shout b { white-space: nowrap; margin-left: 0.75rem; padding-left: 0.75rem; border-left: 2px solid var(--frost-line); }
 
 .pads { position: absolute; left: var(--left); right: var(--right); bottom: max(1.25rem, var(--low)); display: none; justify-content: space-between; align-items: flex-end; }
 [data-touch="yes"] .pads { display: flex; }
@@ -203,6 +204,8 @@
 
 .hint { position: absolute; left: 50%; bottom: max(2rem, var(--low)); translate: -50% 0; width: max-content; max-width: calc(100% - 2 * var(--edge)); padding: 0.875rem 1.25rem; background: var(--hokkaido-night); color: var(--powder-white); border-radius: var(--r-sign); box-shadow: inset 0 0 0 2px var(--hokkaido-night), inset 0 0 0 3px var(--white-28), var(--lift-1); transition: opacity var(--t-scene) linear; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 .hint.is-gone { opacity: 0; }
+.hint--park { flex-direction: column; gap: 0.375rem; }
+.hint--park b { min-width: 8.5rem; }
 .hint-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.375rem 0.625rem; }
 [data-touch="yes"] .hint-keys, [data-touch="no"] .hint-touch { display: none; }
 /* On a touch screen the pads fill the bottom and the rider stands just above them, so the hint goes in the open
@@ -359,7 +362,14 @@
 .stubend-paper > .torn { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 1.4rem; transform: scaleY(-1); }
 .stubend-run { display: flex; align-items: center; gap: 0.6rem; margin: 0 -1.5rem; padding: 0.875rem 1.5rem; font-size: 1.625rem; background: var(--hokkaido-night); color: var(--powder-white); }
 .stubend-time { font-size: clamp(3.5rem, 0.5rem + 15vw, 5.5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; margin-top: 1.25rem; }
+.stubend-of { margin-left: 0.625rem; font-style: normal; font-size: 1.125rem; font-weight: 600; letter-spacing: 0; color: var(--alpine-slate); }
 .stubend-mark { font-weight: 600; font-size: 1.0625rem; margin-top: 0.25rem; }
+/* the judges' card: one row for each of the five sections */
+.stubend-card { list-style: none; margin: 1rem 0 0; padding: 0.75rem 0 0; border-top: 2px dashed var(--frost-line); display: grid; gap: 0.3rem; }
+.stubend-card li { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: baseline; font-size: 1rem; line-height: 1.3; }
+.stubend-card .card-name { font-size: var(--step-fine); color: var(--alpine-slate); }
+.stubend-card .card-trick { font-weight: 600; }
+.stubend-card b { font-size: 1.125rem; }
 .stubend-ink { position: absolute; right: 0.75rem; top: 4.25rem; width: clamp(5.25rem, 27vw, 6.75rem); height: auto; aspect-ratio: 1; rotate: 11deg; mix-blend-mode: multiply; }
 .stubend-more { display: flex; flex-wrap: wrap; gap: 0.625rem 1.75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 2px dashed var(--frost-line); }
 .stubend-more dt { font-size: var(--step-fine); color: var(--alpine-slate); }
@@ -382,6 +392,9 @@
   .stubend-run { padding-block: 0.375rem; font-size: 1.25rem; }
   .stubend-time { font-size: 3.25rem; margin-top: 0.625rem; }
   .stubend-mark { margin-top: 0.125rem; }
+  .stubend-card { margin-top: 0.5rem; padding-top: 0.5rem; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  .stubend-card li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .stubend-card .card-trick { display: none; }
   .stubend-ink { top: 2.75rem; width: 5.25rem; }
   .stubend-more { margin-top: 0.625rem; padding-top: 0.5rem; }
   .stubend-more dd { font-size: 1.25rem; }

@@ -11,7 +11,7 @@ const blank = () => ({
   glasses: [],                                   // resort ids the visitor says they have skied
   stamps: { kit: 0, forecast: 0, partner: 0, beacon: 0, rules: 0 }, // time earned in ms, 0 = not yet
   rides: 0,                                      // chairlift rides taken
-  runs: {},                                      // run id -> { count, best (seconds), top (km/h) }
+  runs: {},                                      // run id -> { count, best (seconds), top (km/h), score (the course only) }
   seen: {},                                      // one-off hints already shown
   rider: { ...RIDER },                           // ride: ski | board, stance: regular | goofy, and a colour id for each part
   settings: { motion: "auto", sound: false, quality: "auto" } // motion: auto | reduced | full, quality: auto | lite | full
@@ -52,12 +52,13 @@ export function createSave(storage) {
     gateUnlocked: () => STAMP_IDS.every((id) => data.stamps[id]),
 
     ride() { data.rides++; write("rides"); },
-    recordRun(run, { time, top }) {
+    // score: only a judged run has one (the slopestyle course). The best is kept beside the best time
+    recordRun(run, { time, top, score }) {
       const r = data.runs[run] || { count: 0, best: 0, top: 0 };
-      const first = r.count === 0, faster = first || time < r.best;
-      r.count++; if (faster) r.best = time; if (top > r.top) r.top = top;
+      const first = r.count === 0, faster = first || time < r.best, judged = score !== undefined, higher = judged && !(score <= r.score);
+      r.count++; if (faster) r.best = time; if (top > r.top) r.top = top; if (higher) r.score = score;
       data.runs[run] = r; write("runs");
-      return { first, faster };
+      return judged ? { first, faster, higher } : { first, faster };
     },
 
     saw: (key) => !!data.seen[key],

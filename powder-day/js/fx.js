@@ -83,7 +83,7 @@ function createSpray(lite, groundAt) {
   }
   // what the skis throw right now: more with speed, with the edge set, in a skid and in deep snow
   function rate(k, deep) {
-    if (k.air || k.v < 2.2) return 0;
+    if (k.air || k.steel || k.v < 2.2) return 0;
     const edge = Math.abs(clamp(k.lean, -1, 1));
     return Math.min(N / 1.3, k.v * (1.5 + deep * 7 + edge * edge * 24 * lerp(0.5, 1, deep) + (k.slide ? 26 : 0)));
   }
