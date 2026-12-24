@@ -58,7 +58,7 @@ export function words(safety, content) {
       wind: { clear: P("Wind: light, north-west. Cloud lifting through the morning."), closing: P("Wind: north-west and building. Cloud lowering onto the upper mountain from late morning."), knee: P("Wind: light, north-west. Cloud lifting through the morning.") },
       today: S(st.forecast.points[0]),
       ask: P("Pencil in a turn-back time."), times: ["11:00", "12:00"], vague: P("We'll see how we feel"),
-      vagueSay: R(`${J} taps the table. "Pick a time now, while we're warm and thinking straight."`, 35),
+      vagueSay: P(`${J} taps the table. "Pick a time now, while we're warm and thinking straight."`),
       planB: P("Plan B, in pencil: if the top is in cloud, we turn at the powder line and ski the trees."),
       done: [S(st.forecast.points[1])]
     },
